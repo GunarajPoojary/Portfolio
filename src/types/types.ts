@@ -30,6 +30,7 @@ export type ProjectStatus =
 
 export type ProjectType =
   | "Game"
+  | "Gameplay System"
   | "Framework"
   | "Tool"
   | "Application";
@@ -87,10 +88,21 @@ export interface Project {
   // Portfolio
   codeSamples?: CodeSample[];
 
+  // Editor Tools
+  editorTools?: EditorTool[];
+
   // Links
   links?: ProjectLinks;
 
   awards?: string[];
+}
+
+export interface EditorTool {
+  title: string;
+  description?: string;
+  howToUse?: string;
+  screenshots?: Screenshot[];
+  videos?: Video[];
 }
 
 export interface Screenshot {

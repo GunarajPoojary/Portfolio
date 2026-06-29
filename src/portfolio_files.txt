@@ -194,6 +194,340 @@ export default function HomePage() {
   );
 }
 
+===== app/projects/[slug]/page.tsx =====
+import { notFound } from "next/navigation";
+import { getProjectBySlug, getProjects } from "@/lib/projects";
+import { Navbar } from "@/components/layout/NavBar";
+import { Footer } from "@/components/layout/Footer";
+import { CodeSampleBlock } from "@/components/project/CodeSampleBlock";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return getProjects().map((p) => ({ slug: p.slug }));
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+
+  if (!project) notFound();
+
+  return (
+    <>
+      <Navbar />
+      <main className="p-8 space-y-8">
+
+        {/* Header */}
+        <section className="border p-8 space-y-2">
+          <div className="flex justify-between items-start">
+            <div className="space-y-1">
+              <h1>{project.title}</h1>
+              {project.subtitle && (
+                <p className="text-muted-foreground">{project.subtitle}</p>
+              )}
+            </div>
+            <span className="border px-3 py-1 text-sm">{project.status}</span>
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-2">
+            {project.genres.map((genre) => (
+              <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
+            ))}
+            {project.platforms.map((platform) => (
+              <span key={platform.name} className="border px-2 py-0.5 text-xs">{platform.name}</span>
+            ))}
+          </div>
+        </section>
+
+        {/* Cover */}
+        {project.cover && (
+          <section className="border p-8 space-y-2">
+            <h2>Cover</h2>
+            <img
+              src={project.cover}
+              alt={`${project.title} cover`}
+              className="w-full object-cover"
+            />
+          </section>
+        )}
+
+        {/* Overview */}
+        <section className="border p-8 space-y-4">
+          <h2>Overview</h2>
+          <p>{project.overview}</p>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">Engine</p>
+              <p>{project.engine}</p>
+            </div>
+            <div className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">Languages</p>
+              <p>{project.languages.join(", ")}</p>
+            </div>
+            <div className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">Team Size</p>
+              <p>{project.teamSize ?? 1}</p>
+            </div>
+            <div className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">Duration</p>
+              <p>
+                {project.duration
+                  ? `${project.duration.start} — ${project.duration.end ?? "Present"}`
+                  : "—"}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section className="border p-8 space-y-4">
+          <h2>Features</h2>
+          <ul className="space-y-2">
+            {project.features.map((feature, i) => (
+              <li key={i} className="border p-3 text-sm">{feature}</li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Screenshots */}
+        {project.screenshots.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Screenshots</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {project.screenshots.map((s, i) => (
+                <div key={i} className="border space-y-1">
+                  <img
+                    src={s.image}
+                    alt={s.caption ?? `Screenshot ${i + 1}`}
+                    className="w-full object-cover"
+                  />
+                  {s.caption && (
+                    <p className="text-xs text-muted-foreground p-2">{s.caption}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Videos */}
+        {project.videos && project.videos.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Videos</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {project.videos.map((v, i) => (
+                <div key={i} className="border">
+                  {v.type === "youtube" ? (
+                    <iframe
+                      src={`https://www.youtube.com/embed/${v.url}`}
+                      title={v.title ?? `Video ${i + 1}`}
+                      className="w-full aspect-video"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <video
+                      src={v.url}
+                      controls
+                      className="w-full"
+                      title={v.title ?? `Video ${i + 1}`}
+                    />
+                  )}
+                  {v.title && (
+                    <p className="text-xs text-muted-foreground p-2">{v.title}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* My Contributions */}
+        <section className="border p-8 space-y-4">
+          <h2>My Contributions</h2>
+          <div className="space-y-4">
+            {project.contributions.map((contribution) => (
+              <div key={contribution.category} className="border p-4 space-y-2">
+                <p className="font-semibold">{contribution.category}</p>
+                <ul className="space-y-1">
+                  {contribution.items.map((item, i) => (
+                    <li key={i} className="text-sm">— {item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Technologies */}
+        <section className="border p-8 space-y-4">
+          <h2>Technologies</h2>
+          <div className="flex flex-wrap gap-2">
+            {project.technologies.map((tech) => (
+              <div key={tech.name} className="border px-3 py-2 space-y-0.5">
+                <p className="text-sm">{tech.name}</p>
+                <p className="text-xs text-muted-foreground">{tech.category}</p>
+              </div>
+            ))}
+          </div>
+
+          {project.architecture && (
+            <div className="grid grid-cols-2 gap-4 pt-2">
+              {project.architecture.principles && project.architecture.principles.length > 0 && (
+                <div className="border p-4 space-y-2">
+                  <p className="text-sm text-muted-foreground">Principles</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.architecture.principles.map((p) => (
+                      <span key={p} className="border px-2 py-0.5 text-xs">{p}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {project.architecture.patterns && project.architecture.patterns.length > 0 && (
+                <div className="border p-4 space-y-2">
+                  <p className="text-sm text-muted-foreground">Patterns</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.architecture.patterns.map((p) => (
+                      <span key={p} className="border px-2 py-0.5 text-xs">{p}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
+        {/* Editor Tools */}
+        {project.editorTools && project.editorTools.length > 0 && (
+          <section className="border p-8 space-y-6">
+            <h2>Editor Tools</h2>
+            {project.editorTools.map((tool) => (
+              <div key={tool.title} className="border p-6 space-y-4">
+                <h3>{tool.title}</h3>
+
+                {tool.description && <p className="text-sm">{tool.description}</p>}
+
+                {tool.howToUse && (
+                  <div className="border p-4 space-y-1">
+                    <p className="text-sm text-muted-foreground">How to Use</p>
+                    <p className="text-sm">{tool.howToUse}</p>
+                  </div>
+                )}
+
+                {tool.screenshots && tool.screenshots.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">Screenshots</p>
+                    <div className="grid grid-cols-2 gap-4">
+                      {tool.screenshots.map((s, i) => (
+                        <div key={i} className="border space-y-1">
+                          <img
+                            src={s.image}
+                            alt={s.caption ?? `Screenshot ${i + 1}`}
+                            className="w-full object-cover"
+                          />
+                          {s.caption && (
+                            <p className="text-xs text-muted-foreground p-2">{s.caption}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {tool.videos && tool.videos.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">Videos</p>
+                    <div className="grid grid-cols-2 gap-4">
+                      {tool.videos.map((v, i) => (
+                        <div key={i} className="border">
+                          {v.type === "youtube" ? (
+                            <iframe
+                              src={`https://www.youtube.com/embed/${v.url}`}
+                              title={v.title ?? `Video ${i + 1}`}
+                              className="w-full aspect-video"
+                              allowFullScreen
+                            />
+                          ) : (
+                            <video
+                              src={v.url}
+                              controls
+                              className="w-full"
+                              title={v.title ?? `Video ${i + 1}`}
+                            />
+                          )}
+                          {v.title && (
+                            <p className="text-xs text-muted-foreground p-2">{v.title}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+
+        {/* Code Samples */}
+        {project.codeSamples && project.codeSamples.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Code Samples</h2>
+            {project.codeSamples.map((sample) => (
+              <CodeSampleBlock key={sample.title} sample={sample} />
+            ))}
+          </section>
+        )}
+
+        {/* Lessons Learned */}
+        {project.lessonsLearned && project.lessonsLearned.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Lessons Learned</h2>
+            <ul className="space-y-2">
+              {project.lessonsLearned.map((lesson, i) => (
+                <li key={i} className="border p-3 text-sm">— {lesson}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Links */}
+        {project.links && (
+          <section className="border p-8 space-y-4">
+            <h2>Links</h2>
+            <div className="flex flex-wrap gap-3">
+              {project.links.repository?.github && (
+                <a href={project.links.repository.github} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">GitHub</button>
+                </a>
+              )}
+              {project.links.playable?.itch && (
+                <a href={project.links.playable.itch} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">itch.io</button>
+                </a>
+              )}
+              {project.links.playable?.steam && (
+                <a href={project.links.playable.steam} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">Steam</button>
+                </a>
+              )}
+              {project.links.playable?.googlePlay && (
+                <a href={project.links.playable.googlePlay} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">Google Play</button>
+                </a>
+              )}
+            </div>
+          </section>
+        )}
+
+      </main>
+      <Footer />
+    </>
+  );
+}
+
 ===== components/layout/Footer.tsx =====
 import { author } from "@/data/author";
 
@@ -237,6 +571,162 @@ export function Navbar() {
     </header>
   );
 }
+
+===== components/project/CodeSampleBlock.tsx =====
+import fs from "fs/promises";
+import path from "path";
+import { highlight } from "@/lib/shiki";
+import type { CodeSample } from "@/types";
+import { CodeSampleBlockClient } from "./Codesampleblockclient";
+
+interface Props {
+  sample: CodeSample;
+}
+
+async function readAndHighlight(filePath: string, name: string): Promise<string> {
+  try {
+    const fullPath = path.join(process.cwd(), "public", filePath);
+    console.log("[CodeSampleBlock] Reading:", fullPath);
+    const code = await fs.readFile(fullPath, "utf-8");
+    return await highlight(code, "csharp");
+  } catch (err) {
+    console.error("[CodeSampleBlock] Error loading", filePath, err);
+    return `<pre style="padding:1rem"><code>// Could not load ${name}</code></pre>`;
+  }
+}
+
+export async function CodeSampleBlock({ sample }: Props) {
+  try {
+    const highlightedFiles = await Promise.all(
+      sample.files.map(async (file) => ({
+        name: file.name,
+        html: await readAndHighlight(file.path, file.name),
+      }))
+    );
+
+    return (
+      <CodeSampleBlockClient
+        title={sample.title}
+        description={sample.description}
+        files={highlightedFiles}
+      />
+    );
+  } catch (err) {
+    console.error("[CodeSampleBlock] Fatal error:", err);
+    return (
+      <div className="border p-4">
+        <p className="text-sm text-muted-foreground">Failed to load code sample: {sample.title}</p>
+      </div>
+    );
+  }
+}
+
+===== components/project/Codesampleblockclient.tsx =====
+"use client";
+
+import { useState } from "react";
+
+interface FileEntry {
+  name: string;
+  html: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  files: FileEntry[];
+}
+
+function CodeFileEntry({ name, html }: FileEntry) {
+  const [expanded, setExpanded] = useState(false);
+
+  return (
+    <div className="border">
+      <div className="flex justify-between items-center p-3">
+        <p className="text-sm">{name}.cs</p>
+        <button
+          onClick={() => setExpanded((prev) => !prev)}
+          className="border px-3 py-0.5 text-xs"
+        >
+          {expanded ? "Collapse" : "Expand"}
+        </button>
+      </div>
+
+      {expanded && (
+        <div
+          className="text-sm overflow-x-auto border-t p-3"
+          dangerouslySetInnerHTML={{ __html: html }}
+        />
+      )}
+    </div>
+  );
+}
+
+export function CodeSampleBlockClient({ title, description, files }: Props) {
+  return (
+    <div className="border p-4 space-y-4">
+      <div className="space-y-1">
+        <p className="font-semibold">{title}</p>
+        {description && (
+          <p className="text-sm text-muted-foreground">{description}</p>
+        )}
+      </div>
+
+      <div className="space-y-2">
+        {files.map((file) => (
+          <CodeFileEntry key={file.name} name={file.name} html={file.html} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+===== components/project/ProjectCard.tsx =====
+import Link from "next/link";
+import type { Project } from "@/types";
+
+interface ProjectCardProps {
+  project: Project;
+}
+
+export function ProjectCard({ project }: ProjectCardProps) {
+  return (
+    <div className="border p-4 space-y-3">
+      <div className="flex justify-between items-start">
+        <p className="font-semibold">{project.title}</p>
+        <span className="border px-2 py-0.5 text-xs">{project.status}</span>
+      </div>
+
+      {project.subtitle && (
+        <p className="text-sm text-muted-foreground">{project.subtitle}</p>
+      )}
+
+      <div className="flex flex-wrap gap-2">
+        {project.genres.map((genre) => (
+          <span key={genre} className="border px-2 py-0.5 text-xs">
+            {genre}
+          </span>
+        ))}
+        {project.platforms.map((platform) => (
+          <span key={platform.name} className="border px-2 py-0.5 text-xs">
+            {platform.name}
+          </span>
+        ))}
+      </div>
+
+      <div className="h-28 border flex items-center justify-center text-xs text-muted-foreground">
+        [ Thumbnail Placeholder ]
+      </div>
+
+      <Link href={`/projects/${project.slug}`}>
+        <button className="border px-3 py-1 text-sm w-full">
+          View Project
+        </button>
+      </Link>
+    </div>
+  );
+}
+
 
 ===== components/sections/About.tsx =====
 import Image from "next/image";
@@ -302,81 +792,36 @@ export function Contact() {
 }
 
 ===== components/sections/FeaturedProjects.tsx =====
-interface ProjectCardProps {
-  title: string;
-  tags: string[];
-  description: string;
-  status: string;
-}
-
-function ProjectCard({ title, tags, description, status }: ProjectCardProps) {
-  return (
-    <div className="border p-4 space-y-3">
-      <div className="flex justify-between items-start">
-        <p className="font-semibold">{title}</p>
-        <span className="border px-2 py-0.5 text-xs">{status}</span>
-      </div>
-
-      <p className="text-sm text-muted-foreground">{description}</p>
-
-      <div className="flex flex-wrap gap-2">
-        {tags.map((tag) => (
-          <span key={tag} className="border px-2 py-0.5 text-xs">
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <div className="h-28 border flex items-center justify-center text-xs text-muted-foreground">
-        [ Screenshot / Video Placeholder ]
-      </div>
-
-      <button className="border px-3 py-1 text-sm w-full">View Project</button>
-    </div>
-  );
-}
-
-const projects = [
-  {
-    title: "Project Alpha",
-    tags: ["Unity", "C#", "AI"],
-    description:
-      "A third-person action game featuring a custom behaviour tree AI and dynamic combat system.",
-    status: "Completed",
-  },
-  {
-    title: "Project Beta",
-    tags: ["Unreal", "C++", "Procedural"],
-    description:
-      "Procedurally generated dungeon crawler with physics-driven interactions and emergent gameplay.",
-    status: "In Progress",
-  },
-  {
-    title: "Project Gamma",
-    tags: ["Unity", "C#", "Multiplayer"],
-    description:
-      "Real-time multiplayer prototype exploring netcode, lag compensation, and client prediction.",
-    status: "Prototype",
-  },
-];
+import Link from "next/link";
+import { getFeaturedProjects } from "@/lib/projects";
+import { ProjectCard } from "@/components/project/ProjectCard";
 
 export function FeaturedProjects() {
+  const featured = getFeaturedProjects().slice(0, 3);
+  const hasMore = getFeaturedProjects().length > 3;
+
   return (
     <section className="border p-8 space-y-6">
-      <div className="flex justify-between items-center">
-        <h2>Featured Projects</h2>
-        <button className="border px-4 py-2 text-sm">View All</button>
-      </div>
+      <h2>Featured Projects</h2>
 
       <div className="grid grid-cols-3 gap-4">
-        {projects.map((project) => (
-          <ProjectCard key={project.title} {...project} />
+        {featured.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
+
+      {hasMore && (
+        <div className="flex justify-center">
+          <Link href="/projects">
+            <button className="border px-6 py-2 text-sm">
+              View All Projects
+            </button>
+          </Link>
+        </div>
+      )}
     </section>
   );
 }
-
 
 ===== components/sections/Hero.tsx =====
 import { author } from "@/data/author";
@@ -512,7 +957,7 @@ export const author: Author = {
   name: "Gunaraj Poojary",
   title: "Unity Developer",
   bio: "Unity Developer specializing in gameplay programming, gameplay systems, editor tooling, and performance optimization.",
-  avatar: "/avatar.jpg",
+  avatar: "/profile.jpg",
   resumeUrl: "/Gunaraj Poojary Resume.pdf",
   email: "gunarajpoojary579@gmail.com",
   socials: [
@@ -530,6 +975,234 @@ export const author: Author = {
     },
   ],
 };
+
+===== data/projects.ts =====
+import type { Project } from "@/types";
+
+export const projects: Project[] = [
+  {
+    // Identity
+    slug: "this-is-blast-clone",
+    title: "This-Is-Blast!-Clone",
+    subtitle: "A 3D block-based puzzle shooter",
+    featured: true,
+    order: 1,
+
+    // Status
+    status: "Released",
+    projectType: "Game",
+
+    // Visuals
+    thumbnail: "/images/projects/thisisblast/Level17.jpg",
+    cover: "/images/projects/thisisblast/Level17.jpg",
+    screenshots: [
+      { image: "/images/projects/thisisblast/Level1.jpg" },
+      { image: "/images/projects/thisisblast/Level2.jpg" },
+      { image: "/images/projects/thisisblast/Level6.jpg" },
+      { image: "/images/projects/thisisblast/Level8.jpg" },
+      { image: "/images/projects/thisisblast/Level9.jpg" },
+      { image: "/images/projects/thisisblast/Level16.jpg" },
+      { image: "/images/projects/thisisblast/Level17.jpg" },
+      { image: "/images/projects/thisisblast/Level19.jpg" },
+    ],
+    videos: [
+      { type: "video", url: "/videos/projects/thisisblast/gameplaylevel17.mp4" }
+    ],
+
+    // Overview
+    overview:
+      "A 3D block-based puzzle shooter game where players destroy colored blocks and enemy targets using strategic color-matching mechanics, animated interactions, and dynamic grid systems.",
+    features: [
+      "Developed a casual puzzle shooter inspired by This Is Blast!, featuring color-matching mechanics, destructible blocks, enemy targets, cascading block-drop systems, and dynamic level progression.",
+      "Built a modular gameplay architecture using layered grid systems, object pooling, ScriptableObjects, and event-driven design patterns to improve scalability, maintainability, and runtime performance.",
+      "Implemented responsive visual feedback systems including DOTween animations, particle effects, wobble shaders, block destruction effects, and enemy explosion sequences to enhance player engagement.",
+      "Created a custom Unity Editor level-design tool using UI Toolkit, enabling visual block placement, multi-layer level editing, shooter configuration, and rapid content creation workflows.",
+    ],
+
+    // Classification
+    genres: ["Puzzle"],
+    platforms: [{ name: "Android" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "Unity", category: "Engine" },
+      { name: "C#", category: "Language" },
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "State Machines", category: "Pattern" },
+      { name: "DOTween", category: "Package" },
+    ],
+    architecture: {
+      principles: ["SOLID"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Gameplay Programmer" },
+    ],
+
+    // My Role
+    roles: ["Gameplay Programmer", "Tools Programmer", "Game Designer", "UI Programmer"],
+    contributions: [
+      {
+        category: "Tools",
+        items: ["Designed and developed custom level editor tool using UI Toolkit"],
+      },
+      {
+        category: "Gameplay",
+        items: ["Implemented core mechanics of the game"],
+      },
+    ],
+
+    // Engineering
+    challenges: [],
+    lessonsLearned: [
+      "Learned how to make designer-friendly tools to help boost productivity",
+    ],
+
+    // Timeline
+    duration: {
+      start: "2026-04",
+      end: "2026-05",
+    },
+
+    // Code Samples
+    codeSamples: [
+      {
+        title: "Core Game Objects",
+        description: "Core Blocks Implementation",
+        files: [
+          { name: "ColorBlock", path: "/codes/projects/thisisblast/ColorBlock.cs" },
+          { name: "Shooter", path: "/codes/projects/thisisblast/Shooter.cs" },
+        ],
+      },
+    ],
+
+    // Editor Tools
+    editorTools: [
+      {
+        title: "Level Editor",
+        description:
+          "A custom Unity Editor window built with UI Toolkit that enables visual block placement, multi-layer level editing, and shooter configuration — designed to let designers build levels without touching code.",
+        howToUse:
+          "Open the tool via Unity menu: Tools > Level Editor. Select a layer, choose a block color from the palette, and click cells in the grid to place blocks. Use the shooter panel to configure the shooter queue. Press Save to serialize the level as a ScriptableObject.",
+        screenshots: [
+          { image: "/images/projects/thisisblast/editor/screenshot1.webp", caption: "Block palette and grid view" },
+          { image: "/images/projects/thisisblast/editor/screenshot2.webp", caption: "Shooter configuration panel" },
+        ],
+        videos: [
+          { title: "Level Editor Usage Demo", type: "video", url: "/videos/thisisblast/editor/demo.mp4" },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github: "https://github.com/GunarajPoojary/Unity3D-This-Is-A-Blast",
+      },
+    },
+  },
+  {
+    // Identity
+    slug: "twisted-attraction",
+    title: "Twisted-Attraction",
+    subtitle: "A 2D Horror Sidescroller",
+    featured: true,
+    order: 2,
+
+    // Status
+    status: "Released",
+    projectType: "Game",
+
+    // Visuals
+    thumbnail: "/images/projects/twistedattraction/thumb.webp",
+    cover: "/images/projects/twistedattraction/cover.webp",
+    screenshots: [
+      { image: "/images/projects/twistedattraction/screenshot1.webp" },
+      { image: "/images/projects/twistedattraction/screenshot2.webp" },
+    ],
+    videos: [
+      { type: "video", url: "/videos/twistedattraction/gameplay1.mp4" },
+      { type: "video", url: "/videos/twistedattraction/gameplay2.mp4" },
+    ],
+
+    // Overview
+    overview:
+      "Player finds himself trapped in a gloomy circus and the goal is to find a way out.",
+    features: [
+      "2D Character Movement",
+      "Interaction system",
+    ],
+
+    // Classification
+    genres: ["Horror", "Platform"],
+    platforms: [{ name: "Windows" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "Unity", category: "Engine" },
+      { name: "C#", category: "Language" },
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "State Machines", category: "Pattern" },
+      { name: "DOTween", category: "Package" },
+    ],
+    architecture: {
+      principles: ["SOLID"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Gameplay Programmer" },
+    ],
+
+    // My Role
+    roles: ["Gameplay Programmer", "Tools Programmer", "Game Designer", "UI Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Implemented core mechanics of the game"],
+      },
+    ],
+
+    // Engineering
+    challenges: [],
+    lessonsLearned: [],
+
+    // Timeline
+    duration: {
+      start: "2025-04",
+      end: "2025-05",
+    },
+
+    // Code Samples
+    codeSamples: [
+      {
+        title: "Core Gameplay Mechanics",
+        description: "Character movement and interaction system",
+        files: [
+          { name: "CharacterController", path: "/codes/twistedattraction/CharacterController.cs" },
+          { name: "CharacterInteraction", path: "/codes/twistedattraction/CharacterInteraction.cs" },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      playable: {
+        itch: "https://servorgul.itch.io/twisted-attraction",
+      },
+    },
+  },
+];
+
 
 ===== data/skills.ts =====
 import type { SkillCategory } from "@/types/types";
@@ -584,6 +1257,47 @@ export const skills: SkillCategory[] = [
   },
 ];
 
+===== lib/projects.ts =====
+import { projects } from "@/data/projects";
+import type { Project } from "@/types";
+
+export function getProjects(): Project[] {
+  return [...projects].sort((a, b) => a.order - b.order);
+}
+
+export function getFeaturedProjects(): Project[] {
+  return getProjects().filter((p) => p.featured);
+}
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+
+===== lib/shiki.ts =====
+import { createHighlighter } from "shiki";
+
+let highlighterPromise: ReturnType<typeof createHighlighter> | null = null;
+
+function getHighlighter() {
+  if (!highlighterPromise) {
+    highlighterPromise = createHighlighter({
+      themes: ["github-dark"],
+      langs: ["csharp", "typescript", "javascript"],
+    });
+  }
+  return highlighterPromise;
+}
+
+export async function highlight(code: string, lang: string = "csharp"): Promise<string> {
+  const highlighter = await getHighlighter();
+  return highlighter.codeToHtml(code, {
+    lang,
+    theme: "github-dark",
+  });
+}
+
+
 ===== lib/utils.ts =====
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
@@ -591,6 +1305,10 @@ import { twMerge } from "tailwind-merge"
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
+
+
+===== types/index.ts =====
+export * from "./types";
 
 
 ===== types/types.ts =====
@@ -683,10 +1401,21 @@ export interface Project {
   // Portfolio
   codeSamples?: CodeSample[];
 
+  // Editor Tools
+  editorTools?: EditorTool[];
+
   // Links
   links?: ProjectLinks;
 
   awards?: string[];
+}
+
+export interface EditorTool {
+  title: string;
+  description?: string;
+  howToUse?: string;
+  screenshots?: Screenshot[];
+  videos?: Video[];
 }
 
 export interface Screenshot {
