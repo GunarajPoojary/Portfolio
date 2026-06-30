@@ -24,16 +24,21 @@ export interface Skill {
 
 export type ProjectStatus =
   | "Released"
+  | "In Progress"
   | "In Development"
   | "Prototype"
-  | "Archived";
+  | "Archived"
+  | "Cancelled";
 
 export type ProjectType =
   | "Game"
   | "Gameplay System"
+  | "Gameplay Mechanic"
+  | "Jam Game"
   | "Framework"
   | "Tool"
-  | "Application";
+  | "Application"
+  | "App";
 
 export interface Project {
   // Identity
@@ -53,15 +58,15 @@ export interface Project {
   thumbnail: string;
   cover?: string;
 
-  screenshots: Screenshot[];
+  screenshots?: Screenshot[];
   videos?: Video[];
 
   // Overview
   overview: string;
-  features: string[];
+  features?: string[];
 
   // Classification
-  genres: string[];
+  genres?: string[];
   platforms: Platform[];
 
   // Technology
@@ -72,14 +77,14 @@ export interface Project {
 
   // Team
   teamSize?: number;
-  contributors: Contributor[];
+  contributors?: Contributor[];
 
   // My Role
   roles: string[];
   contributions: Contribution[];
 
   // Engineering
-  challenges?: string[];
+  challenges?: Challenge[];
   lessonsLearned?: string[];
 
   // Timeline
@@ -95,6 +100,15 @@ export interface Project {
   links?: ProjectLinks;
 
   awards?: string[];
+
+  // Misc
+  disclaimer?: string;
+}
+
+export interface Challenge {
+  challenge: string;
+  action: string;
+  result: string;
 }
 
 export interface EditorTool {
@@ -114,22 +128,29 @@ export interface Video {
   title?: string;
   type: "youtube" | "video";
   url: string;
+  caption?: string;
 }
 
 export interface Platform {
   name: string;
 }
 
+export type TechnologyCategory =
+  | "Engine"
+  | "Language"
+  | "Architecture"
+  | "Pattern"
+  | "Package"
+  | "Tool"
+  | "SDK"
+  | "AI"
+  | "Design"
+  | "Collaboration"
+  | "Third Party API";
+
 export interface Technology {
   name: string;
-
-  category:
-    | "Engine"
-    | "Language"
-    | "Architecture"
-    | "Pattern"
-    | "Package"
-    | "Tool";
+  category: TechnologyCategory;
 }
 
 export interface Architecture {

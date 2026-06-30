@@ -2,38 +2,59 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-    // Identity
     slug: "this-is-blast-clone",
     title: "This-Is-Blast!-Clone",
     subtitle: "A 3D block-based puzzle shooter",
     featured: true,
     order: 1,
 
-    // Status
     status: "Released",
     projectType: "Game",
 
-    // Visuals
     thumbnail: "/images/projects/thisisblast/Level17.jpg",
     cover: "/images/projects/thisisblast/Level17.jpg",
     screenshots: [
-      { image: "/images/projects/thisisblast/Level1.jpg" },
-      { image: "/images/projects/thisisblast/Level2.jpg" },
-      { image: "/images/projects/thisisblast/Level6.jpg" },
-      { image: "/images/projects/thisisblast/Level8.jpg" },
-      { image: "/images/projects/thisisblast/Level9.jpg" },
-      { image: "/images/projects/thisisblast/Level16.jpg" },
-      { image: "/images/projects/thisisblast/Level17.jpg" },
-      { image: "/images/projects/thisisblast/Level19.jpg" },
+      {
+        image: "/images/projects/thisisblast/Level1.jpg",
+        caption: "Level 1",
+      },
+      {
+        image: "/images/projects/thisisblast/Level2.jpg",
+        caption: "Level 2",
+      },
+      {
+        image: "/images/projects/thisisblast/Level6.jpg",
+        caption: "Level 6",
+      },
+      {
+        image: "/images/projects/thisisblast/Level8.jpg",
+        caption: "Level 8",
+      },
+      {
+        image: "/images/projects/thisisblast/Level9.jpg",
+        caption: "Level 9",
+      },
+      {
+        image: "/images/projects/thisisblast/Level16.jpg",
+        caption: "Level 16",
+      },
+      {
+        image: "/images/projects/thisisblast/Level17.jpg",
+        caption: "Level 17",
+      },
+      {
+        image: "/images/projects/thisisblast/Level19.jpg",
+        caption: "Level 19",
+      },
     ],
     videos: [
       {
         type: "video",
         url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
+        caption: "Level 17 gameplay",
       },
     ],
 
-    // Code Samples
     codeSamples: [
       {
         title: "Core Game Objects",
@@ -48,14 +69,19 @@ export const projects: Project[] = [
       },
     ],
 
-    // Overview
     overview:
-      "A 3D block-based puzzle shooter game where players destroy colored blocks and enemy targets using strategic color-matching mechanics, animated interactions, and dynamic grid systems.",
+      "A 3D mobile puzzle shooter built in Unity featuring the complete gameplay loop, progression systems, tutorials, and polished player experience.",
     features: [
-      "Developed a casual puzzle shooter inspired by This Is Blast!, featuring color-matching mechanics, destructible blocks, enemy targets, cascading block-drop systems, and dynamic level progression.",
-      "Built a modular gameplay architecture using layered grid systems, object pooling, ScriptableObjects, and event-driven design patterns to improve scalability, maintainability, and runtime performance.",
-      "Implemented responsive visual feedback systems including DOTween animations, particle effects, wobble shaders, block destruction effects, and enemy explosion sequences to enhance player engagement.",
-      "Created a custom Unity Editor level-design tool using UI Toolkit, enabling visual block placement, multi-layer level editing, shooter configuration, and rapid content creation workflows.",
+      "Designed and developed a complete vertical slice containing the first 20 playable levels.",
+      "Created engaging color-matching puzzle gameplay with progressively challenging levels.",
+      "Implemented multiple block types with unique behaviors and mechanics to increase gameplay variety.",
+      "Designed a shooter merge mechanic that rewards strategic planning and resource management.",
+      "Built a progression system introducing new mechanics and features as players advance.",
+      "Developed an interactive tutorial system to onboard new players through gameplay.",
+      "Implemented win/lose conditions, rewards, and level progression.",
+      "Created responsive UI, animations, and visual feedback to improve game feel and player satisfaction.",
+      "Optimized gameplay systems and assets to ensure smooth performance on mobile devices.",
+      "Built reusable tools and workflows that accelerated level creation and future content development.",
     ],
 
     // Classification
@@ -69,25 +95,18 @@ export const projects: Project[] = [
       { name: "Unity", category: "Engine" },
       { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID"],
       patterns: ["Observer", "Object Pooling"],
     },
 
     // Team
     teamSize: 1,
-    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+    contributors: [{ name: "Gunaraj Poojary", role: "Game Developer" }],
 
     // My Role
-    roles: [
-      "Gameplay Programmer",
-      "Tools Programmer",
-      "Game Designer",
-      "UI Programmer",
-    ],
+    roles: ["Game Developer"],
     contributions: [
       {
         category: "Tools",
@@ -102,7 +121,13 @@ export const projects: Project[] = [
     ],
 
     // Engineering
-    challenges: [],
+    challenges: [
+      {
+        challenge: "Low FPS due to usage high poly count 3D models",
+        action: "Reduced poly counts on 3D models using Blender",
+        result: "Boosted FPS significantly",
+      },
+    ],
     lessonsLearned: [
       "Learned how to make designer-friendly tools to help boost productivity",
     ],
@@ -118,9 +143,19 @@ export const projects: Project[] = [
       {
         title: "Level Editor",
         description:
-          "A custom Unity Editor window built with UI Toolkit that enables visual block placement, multi-layer level editing, and shooter configuration — designed to let designers build levels without touching code.",
-        howToUse:
-          "Open the tool via Unity menu: Tools > Level Editor. Select a layer, choose a block color from the palette, and click cells in the grid to place blocks. Use the shooter panel to configure the shooter queue. Press Save to serialize the level as a ScriptableObject.",
+          "The Level Editor is a tool used to create and edit levels for This is Blast. It allows you to place blocks, configure shooters, adjust level settings, and organize levels without editing data manually.",
+        howToUse: `
+        Open the tool from **Tools > Level Editor**.
+        Create a new level entry or select an existing one, then assign a Level Data asset.
+        Configure the level settings such as Level Index, Block Layers, Block Rows, Docks, and Shooter Grid Size.
+        Drag Block Palette and Shooter Palette assets into their respective palette sections.
+        Select the layer you want to edit from the Layers panel.
+        Click a block or shooter palette to make it the active selection.
+        Left-click on the grid to place blocks or shooters, and right-click to erase them.
+        Use the mouse wheel to zoom the editor canvas for easier editing.
+        Check the Status panel to ensure the number of blocks matches the required shooter ammo.
+        Save the project to persist the changes made to the level assets.
+        `,
         screenshots: [
           {
             image: "/images/projects/thisisblast/BlockPalette.png",
@@ -148,6 +183,8 @@ export const projects: Project[] = [
         github: "https://github.com/GunarajPoojary/Unity3D-This-Is-A-Blast",
       },
     },
+
+    disclaimer: "This is an assessment given by game studio to test.",
   },
 
   // Dynamic Inventory System
@@ -158,23 +195,13 @@ export const projects: Project[] = [
     featured: true,
     order: 2,
 
-    // Status
     status: "Released",
     projectType: "Gameplay System",
 
-    // Visuals
-    thumbnail: "/images/projects/inventorysystem/thumb.webp",
-    cover: "/images/projects/inventorysystem/cover.webp",
-    screenshots: [
-      { image: "/images/projects/inventorysystem/screenshot1.webp" },
-      { image: "/images/projects/inventorysystem/screenshot2.webp" },
-    ],
-    videos: [
-      { type: "video", url: "/videos/inventorysystem/gameplay1.mp4" },
-      { type: "video", url: "/videos/inventorysystem/gameplay2.mp4" },
-    ],
+    thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
+    cover: "/images/projects/inventorysystem/inventory-system-preview.png",
+    videos: [{ type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" }],
 
-    // Overview
     overview:
       "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
     features: [
@@ -191,15 +218,13 @@ export const projects: Project[] = [
     ],
 
     // Classification
-    genres: ["Horror", "Platform"],
+    genres: ["RPG"],
     platforms: [{ name: "Windows" }],
 
     // Technology
     engine: "Unity",
     languages: ["C#"],
     technologies: [
-      { name: "Unity", category: "Engine" },
-      { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
       { name: "State Machines", category: "Pattern" },
       { name: "DOTween", category: "Package" },
@@ -214,12 +239,7 @@ export const projects: Project[] = [
     contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
     // My Role
-    roles: [
-      "Gameplay Programmer",
-      "Tools Programmer",
-      "Game Designer",
-      "UI Programmer",
-    ],
+    roles: ["Gameplay Programmer", "UI Programmer"],
     contributions: [
       {
         category: "Gameplay",
@@ -228,8 +248,14 @@ export const projects: Project[] = [
     ],
 
     // Engineering
-    challenges: [],
-    lessonsLearned: [],
+    challenges: [
+      {
+        challenge: "",
+        action: "",
+        result: "",
+      },
+    ],
+    lessonsLearned: ["", ""],
 
     // Timeline
     duration: {
@@ -237,7 +263,6 @@ export const projects: Project[] = [
       end: "2025-05",
     },
 
-    // Code Samples
     codeSamples: [
       {
         title: "Gameplay Mechanic",
@@ -284,45 +309,43 @@ export const projects: Project[] = [
     },
   },
 
-  // Twisted Attraction
+  // Interaction System
   {
-    slug: "twisted-attraction",
-    title: "Twisted-Attraction",
-    subtitle: "A 2D Horror Sidescroller",
-    featured: true,
+    slug: "interaction-system",
+    title: "Interaction System",
+    subtitle: "A gameplay mechanic",
+    featured: false,
     order: 3,
 
-    // Status
     status: "Released",
-    projectType: "Game",
+    projectType: "Gameplay Mechanic",
 
-    // Visuals
-    thumbnail: "/images/projects/twistedattraction/thumb.webp",
-    cover: "/images/projects/twistedattraction/cover.webp",
-    screenshots: [
-      { image: "/images/projects/twistedattraction/screenshot1.webp" },
-      { image: "/images/projects/twistedattraction/screenshot2.webp" },
-    ],
+    thumbnail: "/images/projects/interactionsystem/interaction-system-preview.png",
+    cover: "/images/projects/interactionsystem/interaction-system-preview.png",
     videos: [
-      { type: "video", url: "/videos/twistedattraction/gameplay1.mp4" },
-      { type: "video", url: "/videos/twistedattraction/gameplay2.mp4" },
+      { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
     ],
 
-    // Overview
     overview:
-      "Player finds himself trapped in a gloomy circus and the goal is to find a way out.",
-    features: ["2D Character Movement", "Interaction system"],
+      "A robust and extensible interaction system for third-person Unity games, designed to manage interactions with objects like chests, doors, NPCs, and in-world UI prompts. Built with modular architecture using ScriptableObjects for event-driven communication and clean separation between gameplay logic, input, and UI systems.",
+    features: [
+      "Third-person camera system with smooth player-controlled rotation using Cinemachine.",
+      "Modular interaction framework using IInteractable interface and ScriptableObject event channels.",
+      "Visual feedback system with outline highlights and floating UI prompts.",
+      "Event-driven architecture ensuring decoupled communication between systems.",
+      "Example interactable objects including chests, doors, computers, and NPCs.",
+      "Input handling powered by Unity's New Input System with flexible device bindings.",
+      "Billboard UI system that maintains camera-facing orientation.",
+      "Animation integration with DOTween for smooth object interactions.",
+    ],
 
     // Classification
-    genres: ["Horror", "Platform"],
     platforms: [{ name: "Windows" }],
 
     // Technology
     engine: "Unity",
     languages: ["C#"],
     technologies: [
-      { name: "Unity", category: "Engine" },
-      { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
       { name: "State Machines", category: "Pattern" },
       { name: "DOTween", category: "Package" },
@@ -337,12 +360,7 @@ export const projects: Project[] = [
     contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
     // My Role
-    roles: [
-      "Gameplay Programmer",
-      "Tools Programmer",
-      "Game Designer",
-      "UI Programmer",
-    ],
+    roles: ["Gameplay Programmer"],
     contributions: [
       {
         category: "Gameplay",
@@ -350,29 +368,36 @@ export const projects: Project[] = [
       },
     ],
 
-    // Engineering
-    challenges: [],
-    lessonsLearned: [],
-
     // Timeline
     duration: {
-      start: "2025-04",
-      end: "2025-05",
+      start: "2025-09",
+      end: "2025-09",
     },
 
-    // Code Samples
     codeSamples: [
       {
         title: "Core Gameplay Mechanics",
-        description: "Character movement and interaction system",
+        description: "Character interaction system",
         files: [
           {
-            name: "CharacterController",
-            path: "/codes/twistedattraction/CharacterController.cs",
+            name: "Chest",
+            path: "/codes/projects/interactionsystem/Chest.cs",
           },
           {
-            name: "CharacterInteraction",
-            path: "/codes/twistedattraction/CharacterInteraction.cs",
+            name: "Door",
+            path: "/codes/projects/interactionsystem/Door.cs",
+          },
+          {
+            name: "DoorComputer",
+            path: "/codes/projects/interactionsystem/DoorComputer.cs",
+          },
+          {
+            name: "IInteractable",
+            path: "/codes/projects/interactionsystem/IInteractable.cs",
+          },
+          {
+            name: "Interactor",
+            path: "/codes/projects/interactionsystem/Interactor.cs",
           },
         ],
       },
@@ -380,9 +405,399 @@ export const projects: Project[] = [
 
     // Links
     links: {
+      repository: {
+        github:
+          "https://github.com/GunarajPoojary/Unity3D-ThirdPerson_Interaction",
+      },
+    },
+  },
+
+  // Twisted Attraction
+  {
+    slug: "twisted-attraction",
+    title: "Twisted-Attraction",
+    subtitle: "A 2D Horror Sidescroller",
+    featured: true,
+    order: 4,
+
+    status: "Released",
+    projectType: "Game",
+
+    thumbnail: "/images/projects/twistedattraction/twistedattraction-preview.png",
+    cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
+
+    overview:
+      "This game was created during the Scream Jam 2025 by the team Fright Club. You play as an escape room technician trapped inside a surreal horror-themed escape room. This staged carnival play, has transformed into a haunted playground filled with living clown props, haunted marionettes and sinister puzzles that test your courage to your bones!",
+    features: [
+      "Challenge you mind by entering uniquely designed rooms, each featuring their own intricate puzzle!",
+      "Experience atmospheric and dark pixel art style paired with rich horror sound elements, pulling you deeper into this nightmare!",
+    ],
+
+    // Classification
+    genres: ["Horror", "Platform"],
+    platforms: [{ name: "Windows" }, { name: "Web" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "State Machines", category: "Pattern" },
+    ],
+    architecture: {
+      principles: ["SOLID"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 7,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Programmer" },
+      { name: "Christos Davillas", role: "Game design & Story" },
+      { name: "Zaid Alasfour", role: "Programming and Animations" },
+      { name: "Vangame", role: "Character and enemy art" },
+      { name: "Scinnahun", role: "Background, props and UI art" },
+      { name: "Mao_dev", role: "Music" },
+      { name: " Sofia Olivero", role: " Music and SFX" },
+    ],
+
+    // My Role
+    roles: ["Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: [
+          "Implemented characer movement",
+          "Implented inventory and interaction system",
+        ],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-10",
+      end: "2025-10",
+    },
+
+    // Links
+    links: {
       playable: {
         itch: "https://servorgul.itch.io/twisted-attraction",
       },
     },
+  },
+
+  // Gravity Manipulatin Puzzle
+  {
+    slug: "gravity-shift",
+    title: "Gravity Shift",
+    subtitle: "A gameplay mechanic",
+    featured: true,
+    order: 5,
+
+    status: "Released",
+    projectType: "Gameplay Mechanic",
+
+    thumbnail: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+    cover: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/gravityshift/gameplay.mp4" },
+    ],
+
+    overview:
+      "A physics-based puzzle prototype where players manipulate gravity directions to navigate challenging environments and collect objectives within time constraints. Features innovative hologram preview system for visualizing gravity shifts before applying them, demonstrating creative physics manipulation and player control mechanics within Unity.",
+    features: [
+      "Dynamic gravity shift system with real-time preview visualization using holographic projections.",
+      "Free-fall detection system that monitors player safety and triggers appropriate game states.",
+      "Collectible cube system driving game progression with score tracking and completion detection.",
+      "Event-driven architecture using ScriptableObjects for decoupled system communication.",
+      "Physics-based navigation requiring strategic planning and spatial reasoning skills.",
+    ],
+
+    // Classification
+    genres: ["Puzzle"],
+    platforms: [{ name: "Windows" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine", category: "Package" },
+      { name: "Input System", category: "Package" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Implemented core mechanic gravity shift"],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-05",
+      end: "2025-05",
+    },
+
+    codeSamples: [
+      {
+        title: "Core Gameplay Mechanics",
+        description: "Gravity Shifting",
+        files: [
+          {
+            name: "GravityShift",
+            path: "/codes/projects/gravityshift/GravityShift.cs",
+          },
+          {
+            name: "PlayerController",
+            path: "/codes/projects/gravityshift/PlayerController.cs",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github: "https://github.com/GunarajPoojary/Gravity_Manipulation_Puzzle",
+      },
+    },
+  },
+
+  // Universary
+  {
+    slug: "universary",
+    title: "Universary",
+    subtitle: "A Puzzle Adventure Jam Game",
+    featured: false,
+    order: 6,
+
+    status: "Released",
+    projectType: "Jam Game",
+
+    thumbnail: "/images/projects/universary/Universary.png",
+    cover: "/images/projects/universary/Universary.png",
+    screenshots: [
+      { image: "/images/projects/universary/image_2.png" },
+      { image: "/images/projects/universary/image_3.png" },
+      { image: "/images/projects/universary/image_4.png" },
+    ],
+
+    overview:
+      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity’s free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It’s a fast journey through Unity’s legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
+
+    // Classification
+    genres: ["Adventure", "Puzzle"],
+    platforms: [{ name: "HTML5" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine", category: "Package" },
+      { name: "Input System", category: "Package" },
+      { name: "Unity Version COntrol", category: "Collaboration" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["StateMachine"],
+    },
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: [
+          "Third-person player movement using Cinemachine and Unity's Input System.",
+          "Player Interaction System for picking up items.",
+          "Enemy behaviour which contains patrol and chase behvaiour and uses raycast based detection to detect player.",
+        ],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-11",
+      end: "2025-11",
+    },
+
+    // Links
+    links: {
+      playable: {
+        itch: "https://mepadev.itch.io/universary",
+      },
+    },
+  },
+
+  // RealFit
+  {
+    slug: "realfit",
+    title: "RealFit",
+    subtitle: "A Fitness Tracking Mobile App",
+    featured: false,
+    order: 7,
+
+    status: "Cancelled",
+    projectType: "App",
+
+    thumbnail: "/images/projects/project-preview-placeholder.png",
+    cover: "/images/projects/project-preview-placeholder.png",
+
+    screenshots: [
+      { image: "/images/projects/realfit/screenshot-1.jpg" },
+      { image: "/images/projects/realfit/screenshot-2.png" },
+      { image: "/images/projects/realfit/screenshot-3.jpg" },
+      { image: "/images/projects/realfit/screenshot-4.jpg" },
+      { image: "/images/projects/realfit/screenshot-5.jpg" },
+      { image: "/images/projects/realfit/screenshot-6.jpg" },
+      { image: "/images/projects/realfit/screenshot-7.jpg" },
+      { image: "/images/projects/realfit/screenshot-8.jpg" },
+      { image: "/images/projects/realfit/screenshot-9.jpg" },
+      { image: "/images/projects/realfit/screenshot-10.jpg" },
+    ],
+
+    overview:
+      "A fitness and wellness application designed to help users achieve health goals through interactive workouts, personalized diet plans, and AI-powered motion tracking. Built with Unity, the app integrates real-time pose estimation and gamification to keep users motivated.",
+
+    // Classification
+    genres: ["Health & Fitness"],
+    platforms: [{ name: "Android" }, { name: "IOS" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "Firebase", category: "SDK" },
+      { name: "Custom Backend API", category: "Third Party API" },
+      { name: "DOTween", category: "Package" },
+      { name: "Responsive UI Design", category: "Design" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Singleton"],
+    },
+
+    // My Role
+    roles: ["Unity Developer"],
+    contributions: [
+      {
+        category: "Developer",
+        items: [
+          "Real-time AI-powered workout tracking using MoveNet for personalized exercise recommendations.",
+          "User Health & Profile modules capturing metrics such as height, weight, BMR, health goals, and medical conditions for AI-driven personalization.",
+          "Workout & Dietary Preferences modules enabling tailored exercise and nutrition plans based on user input.",
+          "Integration with Google Fit API for syncing activity and biometric data in real-time.",
+          "Interactive UI implementation with Figma design integration, screen transitions, and DOTween animations.",
+          "Food Diary feature for logging daily meals, tracking calories, and analyzing macronutrient intake.",
+          "Performance optimization and seamless API communication through asynchronous programming and cross-functional team collaboration.",
+        ],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge:
+          "Integrating Google's MoveNet for real-time pose detection in Unity while maintaining smooth performance across Android and iOS devices. Ensuring low-latency feedback during workouts.",
+        action: "Optimized both Unity rendering and TensorFlow Lite inference.",
+        result: "Smooth performance",
+      },
+    ],
+
+    lessonsLearned: ["Team collaboration"],
+
+    // Timeline
+    duration: {
+      start: "2024-09",
+      end: "2025-03",
+    },
+  },
+
+  // Project Galactic Adventure
+  {
+    slug: "project-galactic-adventure",
+    title: "Project Galactic Adventure",
+    subtitle: "A Space Simulation Game",
+    featured: false,
+    order: 8,
+
+    status: "In Progress",
+    projectType: "Gameplay System",
+
+    thumbnail: "/images/projects/project-preview-placeholder.png",
+    cover: "/images/projects/project-preview-placeholder.png",
+
+    overview:
+      "A space-based colony simulation and strategy game where players build and manage a customizable spaceship while guiding a crew through survival challenges, resource management, and tactical combat in deep space.",
+
+    // Classification
+    genres: ["Simulation"],
+    platforms: [{ name: "PC" }],
+
+    // Technology
+    engine: "Unity 6000.0.63f1",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine 3", category: "Package" },
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "A* Pathfinding", category: "AI" },
+      { name: "Version Control System", category: "Collaboration" },
+    ],
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay Programmer",
+        items: [
+          "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
+          "Enabled seamless player navigation between star systems, planetary locations, and docking hubs with contextual transitions.",
+          "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
+          "Implemented a camera State Machine to manage transitions between map views and gameplay contexts.",
+          "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
+          "Exposed configurable parameters such as star size, orbital radius, asteroid count, planetary scale, and spatial distribution for rapid iteration.",
+          "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
+          "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
+          "Iterated on core gameplay mechanics through rapid prototyping, frequent playtesting, and feedback-driven improvements.",
+          "Collaborated closely with game designers to refine gameplay feel through parameter tuning and responsive code adjustments.",
+          "Improved system stability and performance through debugging, refactoring, and gameplay optimization.",
+        ],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge:
+          "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
+        action:
+          "Switched to StateMachine where eaxh state uses different camera behaviours using composition and camera behaviour can be added or removed.",
+        result: "Adding and removing camera behaviour became easy.",
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-12",
+      end: "2026-01",
+    },
+
+    lessonsLearned: [
+      "Learned how to collaborate with designers and QA Testers effectively.",
+    ],
+
+    // Instead, focus on your responsibilities, the technologies you used, and the engineering challenges you solved.
   },
 ];

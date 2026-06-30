@@ -18,21 +18,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
       )}
 
       <div className="flex flex-wrap gap-2">
-        {project.genres.map((genre) => (
-          <span key={genre} className="border px-2 py-0.5 text-xs">
-            {genre}
-          </span>
+        {project.genres?.map((genre) => (
+          <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
         ))}
         {project.platforms.map((platform) => (
-          <span key={platform.name} className="border px-2 py-0.5 text-xs">
-            {platform.name}
-          </span>
+          <span key={platform.name} className="border px-2 py-0.5 text-xs">{platform.name}</span>
         ))}
       </div>
 
-      <div className="h-28 border flex items-center justify-center text-xs text-muted-foreground">
-        [ Thumbnail Placeholder ]
-      </div>
+      <img
+        src={project.thumbnail}
+        alt={project.title}
+        className="w-full object-cover"
+      />
 
       <Link href={`/projects/${project.slug}`}>
         <button className="border px-3 py-1 text-sm w-full">

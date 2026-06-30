@@ -233,13 +233,20 @@ export default async function ProjectPage({ params }: Props) {
           </div>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            {project.genres.map((genre) => (
+            <span className="border px-2 py-0.5 text-xs">{project.projectType}</span>
+            {project.genres?.map((genre) => (
               <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
             ))}
             {project.platforms.map((platform) => (
               <span key={platform.name} className="border px-2 py-0.5 text-xs">{platform.name}</span>
             ))}
           </div>
+
+          {project.disclaimer && (
+            <p className="text-xs text-muted-foreground border-t pt-2 mt-2">
+              {project.disclaimer}
+            </p>
+          )}
         </section>
 
         {/* Cover */}
@@ -270,7 +277,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             <div className="border p-4 space-y-1">
               <p className="text-sm text-muted-foreground">Team Size</p>
-              <p>{project.teamSize ?? 1}</p>
+              <p>{project.teamSize ?? "—"}</p>
             </div>
             <div className="border p-4 space-y-1">
               <p className="text-sm text-muted-foreground">Duration</p>
@@ -283,18 +290,45 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </section>
 
+        {/* Team */}
+        {project.contributors && project.contributors.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Team</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {project.contributors.map((c, i) => (
+                <div key={i} className="border p-4 space-y-1">
+                  <p className="font-semibold">{c.name.trim()}</p>
+                  <p className="text-sm text-muted-foreground">{c.role.trim()}</p>
+                  {c.website && (
+                    <a
+                      href={c.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs hover:underline block pt-1"
+                    >
+                      {c.website.replace("https://", "")}
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Features */}
-        <section className="border p-8 space-y-4">
-          <h2>Features</h2>
-          <ul className="space-y-2">
-            {project.features.map((feature, i) => (
-              <li key={i} className="border p-3 text-sm">{feature}</li>
-            ))}
-          </ul>
-        </section>
+        {project.features && project.features.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Features</h2>
+            <ul className="space-y-2">
+              {project.features.map((feature, i) => (
+                <li key={i} className="border p-3 text-sm">{feature}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Screenshots */}
-        {project.screenshots.length > 0 && (
+        {project.screenshots && project.screenshots.length > 0 && (
           <section className="border p-8 space-y-4">
             <h2>Screenshots</h2>
             <div className="grid grid-cols-2 gap-4">
@@ -333,11 +367,12 @@ export default async function ProjectPage({ params }: Props) {
                       src={v.url}
                       controls
                       className="w-full"
-                      title={v.title ?? `Video ${i + 1}`}
                     />
                   )}
-                  {v.title && (
-                    <p className="text-xs text-muted-foreground p-2">{v.title}</p>
+                  {(v.title || v.caption) && (
+                    <p className="text-xs text-muted-foreground p-2">
+                      {v.title ?? v.caption}
+                    </p>
                   )}
                 </div>
               ))}
@@ -413,7 +448,7 @@ export default async function ProjectPage({ params }: Props) {
                 {tool.howToUse && (
                   <div className="border p-4 space-y-1">
                     <p className="text-sm text-muted-foreground">How to Use</p>
-                    <p className="text-sm">{tool.howToUse}</p>
+                    <p className="text-sm whitespace-pre-line">{tool.howToUse.trim()}</p>
                   </div>
                 )}
 
@@ -455,11 +490,12 @@ export default async function ProjectPage({ params }: Props) {
                               src={v.url}
                               controls
                               className="w-full"
-                              title={v.title ?? `Video ${i + 1}`}
                             />
                           )}
-                          {v.title && (
-                            <p className="text-xs text-muted-foreground p-2">{v.title}</p>
+                          {(v.title || v.caption) && (
+                            <p className="text-xs text-muted-foreground p-2">
+                              {v.title ?? v.caption}
+                            </p>
                           )}
                         </div>
                       ))}
@@ -481,14 +517,47 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         )}
 
+        {/* Engineering Challenges */}
+        {project.challenges && project.challenges.filter((c) => c.challenge.trim()).length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Engineering Challenges</h2>
+            <div className="space-y-4">
+              {project.challenges
+                .filter((c) => c.challenge.trim())
+                .map((c, i) => (
+                  <div key={i} className="border p-4 space-y-3">
+                    <div className="space-y-1">
+                      <p className="text-sm text-muted-foreground">Challenge</p>
+                      <p className="text-sm">{c.challenge}</p>
+                    </div>
+                    {c.action && (
+                      <div className="space-y-1">
+                        <p className="text-sm text-muted-foreground">Action</p>
+                        <p className="text-sm">{c.action}</p>
+                      </div>
+                    )}
+                    {c.result && (
+                      <div className="space-y-1">
+                        <p className="text-sm text-muted-foreground">Result</p>
+                        <p className="text-sm">{c.result}</p>
+                      </div>
+                    )}
+                  </div>
+                ))}
+            </div>
+          </section>
+        )}
+
         {/* Lessons Learned */}
-        {project.lessonsLearned && project.lessonsLearned.length > 0 && (
+        {project.lessonsLearned && project.lessonsLearned.filter((l) => l.trim()).length > 0 && (
           <section className="border p-8 space-y-4">
             <h2>Lessons Learned</h2>
             <ul className="space-y-2">
-              {project.lessonsLearned.map((lesson, i) => (
-                <li key={i} className="border p-3 text-sm">— {lesson}</li>
-              ))}
+              {project.lessonsLearned
+                .filter((l) => l.trim())
+                .map((lesson, i) => (
+                  <li key={i} className="border p-3 text-sm">— {lesson}</li>
+                ))}
             </ul>
           </section>
         )}
@@ -516,6 +585,11 @@ export default async function ProjectPage({ params }: Props) {
               {project.links.playable?.googlePlay && (
                 <a href={project.links.playable.googlePlay} target="_blank" rel="noopener noreferrer">
                   <button className="border px-4 py-2 text-sm">Google Play</button>
+                </a>
+              )}
+              {project.links.playable?.website && (
+                <a href={project.links.playable.website} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">Website</button>
                 </a>
               )}
             </div>
@@ -702,21 +776,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
       )}
 
       <div className="flex flex-wrap gap-2">
-        {project.genres.map((genre) => (
-          <span key={genre} className="border px-2 py-0.5 text-xs">
-            {genre}
-          </span>
+        {project.genres?.map((genre) => (
+          <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
         ))}
         {project.platforms.map((platform) => (
-          <span key={platform.name} className="border px-2 py-0.5 text-xs">
-            {platform.name}
-          </span>
+          <span key={platform.name} className="border px-2 py-0.5 text-xs">{platform.name}</span>
         ))}
       </div>
 
-      <div className="h-28 border flex items-center justify-center text-xs text-muted-foreground">
-        [ Thumbnail Placeholder ]
-      </div>
+      <img
+        src={project.thumbnail}
+        alt={project.title}
+        className="w-full object-cover"
+      />
 
       <Link href={`/projects/${project.slug}`}>
         <button className="border px-3 py-1 text-sm w-full">
@@ -726,7 +798,6 @@ export function ProjectCard({ project }: ProjectCardProps) {
     </div>
   );
 }
-
 
 ===== components/sections/About.tsx =====
 import Image from "next/image";
@@ -792,31 +863,37 @@ export function Contact() {
 }
 
 ===== components/sections/FeaturedProjects.tsx =====
-import Link from "next/link";
-import { getFeaturedProjects } from "@/lib/projects";
+"use client";
+
+import { useState } from "react";
+import { getProjects } from "@/lib/projects";
 import { ProjectCard } from "@/components/project/ProjectCard";
 
 export function FeaturedProjects() {
-  const featured = getFeaturedProjects().slice(0, 3);
-  const hasMore = getFeaturedProjects().length > 3;
+  const [showAll, setShowAll] = useState(false);
+
+  const allProjects = getProjects();
+  const visibleProjects = showAll ? allProjects : allProjects.slice(0, 3);
+  const hasMore = allProjects.length > 3;
 
   return (
     <section className="border p-8 space-y-6">
       <h2>Featured Projects</h2>
 
       <div className="grid grid-cols-3 gap-4">
-        {featured.map((project) => (
+        {visibleProjects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
 
       {hasMore && (
         <div className="flex justify-center">
-          <Link href="/projects">
-            <button className="border px-6 py-2 text-sm">
-              View All Projects
-            </button>
-          </Link>
+          <button
+            onClick={() => setShowAll((prev) => !prev)}
+            className="border px-6 py-2 text-sm"
+          >
+            {showAll ? "Show Less" : "View All Projects"}
+          </button>
         </div>
       )}
     </section>
@@ -981,42 +1058,86 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
-    // Identity
     slug: "this-is-blast-clone",
     title: "This-Is-Blast!-Clone",
     subtitle: "A 3D block-based puzzle shooter",
     featured: true,
     order: 1,
 
-    // Status
     status: "Released",
     projectType: "Game",
 
-    // Visuals
     thumbnail: "/images/projects/thisisblast/Level17.jpg",
     cover: "/images/projects/thisisblast/Level17.jpg",
     screenshots: [
-      { image: "/images/projects/thisisblast/Level1.jpg" },
-      { image: "/images/projects/thisisblast/Level2.jpg" },
-      { image: "/images/projects/thisisblast/Level6.jpg" },
-      { image: "/images/projects/thisisblast/Level8.jpg" },
-      { image: "/images/projects/thisisblast/Level9.jpg" },
-      { image: "/images/projects/thisisblast/Level16.jpg" },
-      { image: "/images/projects/thisisblast/Level17.jpg" },
-      { image: "/images/projects/thisisblast/Level19.jpg" },
+      {
+        image: "/images/projects/thisisblast/Level1.jpg",
+        caption: "Level 1",
+      },
+      {
+        image: "/images/projects/thisisblast/Level2.jpg",
+        caption: "Level 2",
+      },
+      {
+        image: "/images/projects/thisisblast/Level6.jpg",
+        caption: "Level 6",
+      },
+      {
+        image: "/images/projects/thisisblast/Level8.jpg",
+        caption: "Level 8",
+      },
+      {
+        image: "/images/projects/thisisblast/Level9.jpg",
+        caption: "Level 9",
+      },
+      {
+        image: "/images/projects/thisisblast/Level16.jpg",
+        caption: "Level 16",
+      },
+      {
+        image: "/images/projects/thisisblast/Level17.jpg",
+        caption: "Level 17",
+      },
+      {
+        image: "/images/projects/thisisblast/Level19.jpg",
+        caption: "Level 19",
+      },
     ],
     videos: [
-      { type: "video", url: "/videos/projects/thisisblast/gameplaylevel17.mp4" }
+      {
+        type: "video",
+        url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
+        caption: "Level 17 gameplay",
+      },
     ],
 
-    // Overview
+    codeSamples: [
+      {
+        title: "Core Game Objects",
+        description: "Core Blocks Implementation",
+        files: [
+          {
+            name: "ColorBlock",
+            path: "/codes/projects/thisisblast/ColorBlock.cs",
+          },
+          { name: "Shooter", path: "/codes/projects/thisisblast/Shooter.cs" },
+        ],
+      },
+    ],
+
     overview:
-      "A 3D block-based puzzle shooter game where players destroy colored blocks and enemy targets using strategic color-matching mechanics, animated interactions, and dynamic grid systems.",
+      "A 3D mobile puzzle shooter built in Unity featuring the complete gameplay loop, progression systems, tutorials, and polished player experience.",
     features: [
-      "Developed a casual puzzle shooter inspired by This Is Blast!, featuring color-matching mechanics, destructible blocks, enemy targets, cascading block-drop systems, and dynamic level progression.",
-      "Built a modular gameplay architecture using layered grid systems, object pooling, ScriptableObjects, and event-driven design patterns to improve scalability, maintainability, and runtime performance.",
-      "Implemented responsive visual feedback systems including DOTween animations, particle effects, wobble shaders, block destruction effects, and enemy explosion sequences to enhance player engagement.",
-      "Created a custom Unity Editor level-design tool using UI Toolkit, enabling visual block placement, multi-layer level editing, shooter configuration, and rapid content creation workflows.",
+      "Designed and developed a complete vertical slice containing the first 20 playable levels.",
+      "Created engaging color-matching puzzle gameplay with progressively challenging levels.",
+      "Implemented multiple block types with unique behaviors and mechanics to increase gameplay variety.",
+      "Designed a shooter merge mechanic that rewards strategic planning and resource management.",
+      "Built a progression system introducing new mechanics and features as players advance.",
+      "Developed an interactive tutorial system to onboard new players through gameplay.",
+      "Implemented win/lose conditions, rewards, and level progression.",
+      "Created responsive UI, animations, and visual feedback to improve game feel and player satisfaction.",
+      "Optimized gameplay systems and assets to ensure smooth performance on mobile devices.",
+      "Built reusable tools and workflows that accelerated level creation and future content development.",
     ],
 
     // Classification
@@ -1030,26 +1151,24 @@ export const projects: Project[] = [
       { name: "Unity", category: "Engine" },
       { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID"],
       patterns: ["Observer", "Object Pooling"],
     },
 
     // Team
     teamSize: 1,
-    contributors: [
-      { name: "Gunaraj Poojary", role: "Gameplay Programmer" },
-    ],
+    contributors: [{ name: "Gunaraj Poojary", role: "Game Developer" }],
 
     // My Role
-    roles: ["Gameplay Programmer", "Tools Programmer", "Game Designer", "UI Programmer"],
+    roles: ["Game Developer"],
     contributions: [
       {
         category: "Tools",
-        items: ["Designed and developed custom level editor tool using UI Toolkit"],
+        items: [
+          "Designed and developed custom level editor tool using UI Toolkit",
+        ],
       },
       {
         category: "Gameplay",
@@ -1058,7 +1177,13 @@ export const projects: Project[] = [
     ],
 
     // Engineering
-    challenges: [],
+    challenges: [
+      {
+        challenge: "Low FPS due to usage high poly count 3D models",
+        action: "Reduced poly counts on 3D models using Blender",
+        result: "Boosted FPS significantly",
+      },
+    ],
     lessonsLearned: [
       "Learned how to make designer-friendly tools to help boost productivity",
     ],
@@ -1069,32 +1194,41 @@ export const projects: Project[] = [
       end: "2026-05",
     },
 
-    // Code Samples
-    codeSamples: [
-      {
-        title: "Core Game Objects",
-        description: "Core Blocks Implementation",
-        files: [
-          { name: "ColorBlock", path: "/codes/projects/thisisblast/ColorBlock.cs" },
-          { name: "Shooter", path: "/codes/projects/thisisblast/Shooter.cs" },
-        ],
-      },
-    ],
-
     // Editor Tools
     editorTools: [
       {
         title: "Level Editor",
         description:
-          "A custom Unity Editor window built with UI Toolkit that enables visual block placement, multi-layer level editing, and shooter configuration — designed to let designers build levels without touching code.",
-        howToUse:
-          "Open the tool via Unity menu: Tools > Level Editor. Select a layer, choose a block color from the palette, and click cells in the grid to place blocks. Use the shooter panel to configure the shooter queue. Press Save to serialize the level as a ScriptableObject.",
+          "The Level Editor is a tool used to create and edit levels for This is Blast. It allows you to place blocks, configure shooters, adjust level settings, and organize levels without editing data manually.",
+        howToUse: `
+        Open the tool from **Tools > Level Editor**.
+        Create a new level entry or select an existing one, then assign a Level Data asset.
+        Configure the level settings such as Level Index, Block Layers, Block Rows, Docks, and Shooter Grid Size.
+        Drag Block Palette and Shooter Palette assets into their respective palette sections.
+        Select the layer you want to edit from the Layers panel.
+        Click a block or shooter palette to make it the active selection.
+        Left-click on the grid to place blocks or shooters, and right-click to erase them.
+        Use the mouse wheel to zoom the editor canvas for easier editing.
+        Check the Status panel to ensure the number of blocks matches the required shooter ammo.
+        Save the project to persist the changes made to the level assets.
+        `,
         screenshots: [
-          { image: "/images/projects/thisisblast/editor/screenshot1.webp", caption: "Block palette and grid view" },
-          { image: "/images/projects/thisisblast/editor/screenshot2.webp", caption: "Shooter configuration panel" },
-        ],
-        videos: [
-          { title: "Level Editor Usage Demo", type: "video", url: "/videos/thisisblast/editor/demo.mp4" },
+          {
+            image: "/images/projects/thisisblast/BlockPalette.png",
+            caption: "Block palette and grid view",
+          },
+          {
+            image: "/images/projects/thisisblast/EditorToolSnapshot.png",
+            caption: "Level Editow Window",
+          },
+          {
+            image: "/images/projects/thisisblast/ShooterPalette.png",
+            caption: "Shooter configuration panel",
+          },
+          {
+            image: "/images/projects/thisisblast/LevelData.png",
+            caption: "Level Data in ScriptableObject",
+          },
         ],
       },
     ],
@@ -1105,49 +1239,48 @@ export const projects: Project[] = [
         github: "https://github.com/GunarajPoojary/Unity3D-This-Is-A-Blast",
       },
     },
+
+    disclaimer: "This is an assessment given by game studio to test.",
   },
+
+  // Dynamic Inventory System
   {
-    // Identity
-    slug: "twisted-attraction",
-    title: "Twisted-Attraction",
-    subtitle: "A 2D Horror Sidescroller",
+    slug: "dynamic-inventory-system",
+    title: "Dynamic-Inventory-System",
+    subtitle: "A Gameplay System",
     featured: true,
     order: 2,
 
-    // Status
     status: "Released",
-    projectType: "Game",
+    projectType: "Gameplay System",
 
-    // Visuals
-    thumbnail: "/images/projects/twistedattraction/thumb.webp",
-    cover: "/images/projects/twistedattraction/cover.webp",
-    screenshots: [
-      { image: "/images/projects/twistedattraction/screenshot1.webp" },
-      { image: "/images/projects/twistedattraction/screenshot2.webp" },
-    ],
-    videos: [
-      { type: "video", url: "/videos/twistedattraction/gameplay1.mp4" },
-      { type: "video", url: "/videos/twistedattraction/gameplay2.mp4" },
-    ],
+    thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
+    cover: "/images/projects/inventorysystem/inventory-system-preview.png",
+    videos: [{ type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" }],
 
-    // Overview
     overview:
-      "Player finds himself trapped in a gloomy circus and the goal is to find a way out.",
+      "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
     features: [
-      "2D Character Movement",
-      "Interaction system",
+      "Three item categories: Weapons (non-stackable), Armor (non-stackable), Resources (stackable)",
+      "Stack handling for resources with ItemStack helper",
+      "Automatic compaction of inventory after removals (shifts items left)",
+      "Tab-based UI with capacity counters (e.g. 12/40)",
+      "Auto-selection of first occupied slot when opening/switching tabs",
+      "Shop generated from ScriptableObject database (SOItemDatabase)",
+      "DOTween-based UI polish: button press/hover, slot select scale, popup animations",
+      "ScriptableObject-driven animation configuration (SOTweenButtonConfig)",
+      "Event-driven communication via GameEvents (decoupled systems)",
+      "MVP (Model–View–Presenter) structure for clean separation and testability",
     ],
 
     // Classification
-    genres: ["Horror", "Platform"],
+    genres: ["RPG"],
     platforms: [{ name: "Windows" }],
 
     // Technology
     engine: "Unity",
     languages: ["C#"],
     technologies: [
-      { name: "Unity", category: "Engine" },
-      { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
       { name: "State Machines", category: "Pattern" },
       { name: "DOTween", category: "Package" },
@@ -1159,12 +1292,10 @@ export const projects: Project[] = [
 
     // Team
     teamSize: 1,
-    contributors: [
-      { name: "Gunaraj Poojary", role: "Gameplay Programmer" },
-    ],
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
     // My Role
-    roles: ["Gameplay Programmer", "Tools Programmer", "Game Designer", "UI Programmer"],
+    roles: ["Gameplay Programmer", "UI Programmer"],
     contributions: [
       {
         category: "Gameplay",
@@ -1173,8 +1304,14 @@ export const projects: Project[] = [
     ],
 
     // Engineering
-    challenges: [],
-    lessonsLearned: [],
+    challenges: [
+      {
+        challenge: "",
+        action: "",
+        result: "",
+      },
+    ],
+    lessonsLearned: ["", ""],
 
     // Timeline
     duration: {
@@ -1182,17 +1319,221 @@ export const projects: Project[] = [
       end: "2025-05",
     },
 
-    // Code Samples
     codeSamples: [
       {
-        title: "Core Gameplay Mechanics",
-        description: "Character movement and interaction system",
+        title: "Gameplay Mechanic",
+        description: "Inventory System",
         files: [
-          { name: "CharacterController", path: "/codes/twistedattraction/CharacterController.cs" },
-          { name: "CharacterInteraction", path: "/codes/twistedattraction/CharacterInteraction.cs" },
+          {
+            name: "Inventory Model",
+            path: "/codes/projects/inventorysystem/Inventory.cs",
+          },
+          {
+            name: "Inventory Presenter",
+            path: "/codes/projects/inventorysystem/InventoryPresenter.cs",
+          },
+          {
+            name: "Inventory Manager",
+            path: "/codes/projects/inventorysystem/InventoryManager.cs",
+          },
+          {
+            name: "Item Stack",
+            path: "/codes/projects/inventorysystem/ItemStack.cs",
+          },
+          {
+            name: "Item Configuration",
+            path: "/codes/projects/inventorysystem/SOItemConfig.cs",
+          },
+          {
+            name: "Inventory UI",
+            path: "/codes/projects/inventorysystem/UIInventory.cs",
+          },
+          {
+            name: "Inventory Item Slot",
+            path: "/codes/projects/inventorysystem/UIInventoryItemSlot.cs",
+          },
         ],
       },
     ],
+
+    // Links
+    links: {
+      repository: {
+        github:
+          "https://github.com/GunarajPoojary/Unity3D-Dynamic-Inventory-System",
+      },
+    },
+  },
+
+  // Interaction System
+  {
+    slug: "interaction-system",
+    title: "Interaction System",
+    subtitle: "A gameplay mechanic",
+    featured: false,
+    order: 3,
+
+    status: "Released",
+    projectType: "Gameplay Mechanic",
+
+    thumbnail: "/images/projects/interactionsystem/interaction-system-preview.png",
+    cover: "/images/projects/interactionsystem/interaction-system-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
+    ],
+
+    overview:
+      "A robust and extensible interaction system for third-person Unity games, designed to manage interactions with objects like chests, doors, NPCs, and in-world UI prompts. Built with modular architecture using ScriptableObjects for event-driven communication and clean separation between gameplay logic, input, and UI systems.",
+    features: [
+      "Third-person camera system with smooth player-controlled rotation using Cinemachine.",
+      "Modular interaction framework using IInteractable interface and ScriptableObject event channels.",
+      "Visual feedback system with outline highlights and floating UI prompts.",
+      "Event-driven architecture ensuring decoupled communication between systems.",
+      "Example interactable objects including chests, doors, computers, and NPCs.",
+      "Input handling powered by Unity's New Input System with flexible device bindings.",
+      "Billboard UI system that maintains camera-facing orientation.",
+      "Animation integration with DOTween for smooth object interactions.",
+    ],
+
+    // Classification
+    platforms: [{ name: "Windows" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "State Machines", category: "Pattern" },
+      { name: "DOTween", category: "Package" },
+    ],
+    architecture: {
+      principles: ["SOLID"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Implemented core mechanics of the game"],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-09",
+      end: "2025-09",
+    },
+
+    codeSamples: [
+      {
+        title: "Core Gameplay Mechanics",
+        description: "Character interaction system",
+        files: [
+          {
+            name: "Chest",
+            path: "/codes/projects/interactionsystem/Chest.cs",
+          },
+          {
+            name: "Door",
+            path: "/codes/projects/interactionsystem/Door.cs",
+          },
+          {
+            name: "DoorComputer",
+            path: "/codes/projects/interactionsystem/DoorComputer.cs",
+          },
+          {
+            name: "IInteractable",
+            path: "/codes/projects/interactionsystem/IInteractable.cs",
+          },
+          {
+            name: "Interactor",
+            path: "/codes/projects/interactionsystem/Interactor.cs",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github:
+          "https://github.com/GunarajPoojary/Unity3D-ThirdPerson_Interaction",
+      },
+    },
+  },
+
+  // Twisted Attraction
+  {
+    slug: "twisted-attraction",
+    title: "Twisted-Attraction",
+    subtitle: "A 2D Horror Sidescroller",
+    featured: true,
+    order: 4,
+
+    status: "Released",
+    projectType: "Game",
+
+    thumbnail: "/images/projects/twistedattraction/twistedattraction-preview.png",
+    cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
+
+    overview:
+      "This game was created during the Scream Jam 2025 by the team Fright Club. You play as an escape room technician trapped inside a surreal horror-themed escape room. This staged carnival play, has transformed into a haunted playground filled with living clown props, haunted marionettes and sinister puzzles that test your courage to your bones!",
+    features: [
+      "Challenge you mind by entering uniquely designed rooms, each featuring their own intricate puzzle!",
+      "Experience atmospheric and dark pixel art style paired with rich horror sound elements, pulling you deeper into this nightmare!",
+    ],
+
+    // Classification
+    genres: ["Horror", "Platform"],
+    platforms: [{ name: "Windows" }, { name: "Web" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "State Machines", category: "Pattern" },
+    ],
+    architecture: {
+      principles: ["SOLID"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 7,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Programmer" },
+      { name: "Christos Davillas", role: "Game design & Story" },
+      { name: "Zaid Alasfour", role: "Programming and Animations" },
+      { name: "Vangame", role: "Character and enemy art" },
+      { name: "Scinnahun", role: "Background, props and UI art" },
+      { name: "Mao_dev", role: "Music" },
+      { name: " Sofia Olivero", role: " Music and SFX" },
+    ],
+
+    // My Role
+    roles: ["Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: [
+          "Implemented characer movement",
+          "Implented inventory and interaction system",
+        ],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-10",
+      end: "2025-10",
+    },
 
     // Links
     links: {
@@ -1200,6 +1541,320 @@ export const projects: Project[] = [
         itch: "https://servorgul.itch.io/twisted-attraction",
       },
     },
+  },
+
+  // Gravity Manipulatin Puzzle
+  {
+    slug: "gravity-shift",
+    title: "Gravity Shift",
+    subtitle: "A gameplay mechanic",
+    featured: true,
+    order: 5,
+
+    status: "Released",
+    projectType: "Gameplay Mechanic",
+
+    thumbnail: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+    cover: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/gravityshift/gameplay.mp4" },
+    ],
+
+    overview:
+      "A physics-based puzzle prototype where players manipulate gravity directions to navigate challenging environments and collect objectives within time constraints. Features innovative hologram preview system for visualizing gravity shifts before applying them, demonstrating creative physics manipulation and player control mechanics within Unity.",
+    features: [
+      "Dynamic gravity shift system with real-time preview visualization using holographic projections.",
+      "Free-fall detection system that monitors player safety and triggers appropriate game states.",
+      "Collectible cube system driving game progression with score tracking and completion detection.",
+      "Event-driven architecture using ScriptableObjects for decoupled system communication.",
+      "Physics-based navigation requiring strategic planning and spatial reasoning skills.",
+    ],
+
+    // Classification
+    genres: ["Puzzle"],
+    platforms: [{ name: "Windows" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine", category: "Package" },
+      { name: "Input System", category: "Package" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Implemented core mechanic gravity shift"],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-05",
+      end: "2025-05",
+    },
+
+    codeSamples: [
+      {
+        title: "Core Gameplay Mechanics",
+        description: "Gravity Shifting",
+        files: [
+          {
+            name: "GravityShift",
+            path: "/codes/projects/gravityshift/GravityShift.cs",
+          },
+          {
+            name: "PlayerController",
+            path: "/codes/projects/gravityshift/PlayerController.cs",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github: "https://github.com/GunarajPoojary/Gravity_Manipulation_Puzzle",
+      },
+    },
+  },
+
+  // Universary
+  {
+    slug: "universary",
+    title: "Universary",
+    subtitle: "A Puzzle Adventure Jam Game",
+    featured: false,
+    order: 6,
+
+    status: "Released",
+    projectType: "Jam Game",
+
+    thumbnail: "/images/projects/universary/Universary.png",
+    cover: "/images/projects/universary/Universary.png",
+    screenshots: [
+      { image: "/images/projects/universary/image_2.png" },
+      { image: "/images/projects/universary/image_3.png" },
+      { image: "/images/projects/universary/image_4.png" },
+    ],
+
+    overview:
+      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity’s free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It’s a fast journey through Unity’s legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
+
+    // Classification
+    genres: ["Adventure", "Puzzle"],
+    platforms: [{ name: "HTML5" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine", category: "Package" },
+      { name: "Input System", category: "Package" },
+      { name: "Unity Version COntrol", category: "Collaboration" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["StateMachine"],
+    },
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: [
+          "Third-person player movement using Cinemachine and Unity's Input System.",
+          "Player Interaction System for picking up items.",
+          "Enemy behaviour which contains patrol and chase behvaiour and uses raycast based detection to detect player.",
+        ],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-11",
+      end: "2025-11",
+    },
+
+    // Links
+    links: {
+      playable: {
+        itch: "https://mepadev.itch.io/universary",
+      },
+    },
+  },
+
+  // RealFit
+  {
+    slug: "realfit",
+    title: "RealFit",
+    subtitle: "A Fitness Tracking Mobile App",
+    featured: false,
+    order: 7,
+
+    status: "Cancelled",
+    projectType: "App",
+
+    thumbnail: "/images/projects/project-preview-placeholder.png",
+    cover: "/images/projects/project-preview-placeholder.png",
+
+    screenshots: [
+      { image: "/images/projects/realfit/screenshot-1.jpg" },
+      { image: "/images/projects/realfit/screenshot-2.png" },
+      { image: "/images/projects/realfit/screenshot-3.jpg" },
+      { image: "/images/projects/realfit/screenshot-4.jpg" },
+      { image: "/images/projects/realfit/screenshot-5.jpg" },
+      { image: "/images/projects/realfit/screenshot-6.jpg" },
+      { image: "/images/projects/realfit/screenshot-7.jpg" },
+      { image: "/images/projects/realfit/screenshot-8.jpg" },
+      { image: "/images/projects/realfit/screenshot-9.jpg" },
+      { image: "/images/projects/realfit/screenshot-10.jpg" },
+    ],
+
+    overview:
+      "A fitness and wellness application designed to help users achieve health goals through interactive workouts, personalized diet plans, and AI-powered motion tracking. Built with Unity, the app integrates real-time pose estimation and gamification to keep users motivated.",
+
+    // Classification
+    genres: ["Health & Fitness"],
+    platforms: [{ name: "Android" }, { name: "IOS" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "Firebase", category: "SDK" },
+      { name: "Custom Backend API", category: "Third Party API" },
+      { name: "DOTween", category: "Package" },
+      { name: "Responsive UI Design", category: "Design" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Singleton"],
+    },
+
+    // My Role
+    roles: ["Unity Developer"],
+    contributions: [
+      {
+        category: "Developer",
+        items: [
+          "Real-time AI-powered workout tracking using MoveNet for personalized exercise recommendations.",
+          "User Health & Profile modules capturing metrics such as height, weight, BMR, health goals, and medical conditions for AI-driven personalization.",
+          "Workout & Dietary Preferences modules enabling tailored exercise and nutrition plans based on user input.",
+          "Integration with Google Fit API for syncing activity and biometric data in real-time.",
+          "Interactive UI implementation with Figma design integration, screen transitions, and DOTween animations.",
+          "Food Diary feature for logging daily meals, tracking calories, and analyzing macronutrient intake.",
+          "Performance optimization and seamless API communication through asynchronous programming and cross-functional team collaboration.",
+        ],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge:
+          "Integrating Google's MoveNet for real-time pose detection in Unity while maintaining smooth performance across Android and iOS devices. Ensuring low-latency feedback during workouts.",
+        action: "Optimized both Unity rendering and TensorFlow Lite inference.",
+        result: "Smooth performance",
+      },
+    ],
+
+    lessonsLearned: ["Team collaboration"],
+
+    // Timeline
+    duration: {
+      start: "2024-09",
+      end: "2025-03",
+    },
+  },
+
+  // Project Galactic Adventure
+  {
+    slug: "project-galactic-adventure",
+    title: "Project Galactic Adventure",
+    subtitle: "A Space Simulation Game",
+    featured: false,
+    order: 8,
+
+    status: "In Progress",
+    projectType: "Gameplay System",
+
+    thumbnail: "/images/projects/project-preview-placeholder.png",
+    cover: "/images/projects/project-preview-placeholder.png",
+
+    overview:
+      "A space-based colony simulation and strategy game where players build and manage a customizable spaceship while guiding a crew through survival challenges, resource management, and tactical combat in deep space.",
+
+    // Classification
+    genres: ["Simulation"],
+    platforms: [{ name: "PC" }],
+
+    // Technology
+    engine: "Unity 6000.0.63f1",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine 3", category: "Package" },
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "A* Pathfinding", category: "AI" },
+      { name: "Version Control System", category: "Collaboration" },
+    ],
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay Programmer",
+        items: [
+          "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
+          "Enabled seamless player navigation between star systems, planetary locations, and docking hubs with contextual transitions.",
+          "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
+          "Implemented a camera State Machine to manage transitions between map views and gameplay contexts.",
+          "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
+          "Exposed configurable parameters such as star size, orbital radius, asteroid count, planetary scale, and spatial distribution for rapid iteration.",
+          "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
+          "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
+          "Iterated on core gameplay mechanics through rapid prototyping, frequent playtesting, and feedback-driven improvements.",
+          "Collaborated closely with game designers to refine gameplay feel through parameter tuning and responsive code adjustments.",
+          "Improved system stability and performance through debugging, refactoring, and gameplay optimization.",
+        ],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge:
+          "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
+        action:
+          "Switched to StateMachine where eaxh state uses different camera behaviours using composition and camera behaviour can be added or removed.",
+        result: "Adding and removing camera behaviour became easy.",
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-12",
+      end: "2026-01",
+    },
+
+    lessonsLearned: [
+      "Learned how to collaborate with designers and QA Testers effectively.",
+    ],
+
+    // Instead, focus on your responsibilities, the technologies you used, and the engineering challenges you solved.
   },
 ];
 
@@ -1338,15 +1993,21 @@ export interface Skill {
 
 export type ProjectStatus =
   | "Released"
+  | "In Progress"
   | "In Development"
   | "Prototype"
-  | "Archived";
+  | "Archived"
+  | "Cancelled";
 
 export type ProjectType =
   | "Game"
+  | "Gameplay System"
+  | "Gameplay Mechanic"
+  | "Jam Game"
   | "Framework"
   | "Tool"
-  | "Application";
+  | "Application"
+  | "App";
 
 export interface Project {
   // Identity
@@ -1366,15 +2027,15 @@ export interface Project {
   thumbnail: string;
   cover?: string;
 
-  screenshots: Screenshot[];
+  screenshots?: Screenshot[];
   videos?: Video[];
 
   // Overview
   overview: string;
-  features: string[];
+  features?: string[];
 
   // Classification
-  genres: string[];
+  genres?: string[];
   platforms: Platform[];
 
   // Technology
@@ -1385,14 +2046,14 @@ export interface Project {
 
   // Team
   teamSize?: number;
-  contributors: Contributor[];
+  contributors?: Contributor[];
 
   // My Role
   roles: string[];
   contributions: Contribution[];
 
   // Engineering
-  challenges?: string[];
+  challenges?: Challenge[];
   lessonsLearned?: string[];
 
   // Timeline
@@ -1408,6 +2069,15 @@ export interface Project {
   links?: ProjectLinks;
 
   awards?: string[];
+
+  // Misc
+  disclaimer?: string;
+}
+
+export interface Challenge {
+  challenge: string;
+  action: string;
+  result: string;
 }
 
 export interface EditorTool {
@@ -1427,22 +2097,29 @@ export interface Video {
   title?: string;
   type: "youtube" | "video";
   url: string;
+  caption?: string;
 }
 
 export interface Platform {
   name: string;
 }
 
+export type TechnologyCategory =
+  | "Engine"
+  | "Language"
+  | "Architecture"
+  | "Pattern"
+  | "Package"
+  | "Tool"
+  | "SDK"
+  | "AI"
+  | "Design"
+  | "Collaboration"
+  | "Third Party API";
+
 export interface Technology {
   name: string;
-
-  category:
-    | "Engine"
-    | "Language"
-    | "Architecture"
-    | "Pattern"
-    | "Package"
-    | "Tool";
+  category: TechnologyCategory;
 }
 
 export interface Architecture {
@@ -1492,5 +2169,4 @@ export interface ProjectLinks {
     website?: string;
   };
 }
-
 

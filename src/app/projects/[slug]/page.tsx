@@ -36,13 +36,20 @@ export default async function ProjectPage({ params }: Props) {
           </div>
 
           <div className="flex flex-wrap gap-2 pt-2">
-            {project.genres.map((genre) => (
+            <span className="border px-2 py-0.5 text-xs">{project.projectType}</span>
+            {project.genres?.map((genre) => (
               <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
             ))}
             {project.platforms.map((platform) => (
               <span key={platform.name} className="border px-2 py-0.5 text-xs">{platform.name}</span>
             ))}
           </div>
+
+          {project.disclaimer && (
+            <p className="text-xs text-muted-foreground border-t pt-2 mt-2">
+              {project.disclaimer}
+            </p>
+          )}
         </section>
 
         {/* Cover */}
@@ -73,7 +80,7 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             <div className="border p-4 space-y-1">
               <p className="text-sm text-muted-foreground">Team Size</p>
-              <p>{project.teamSize ?? 1}</p>
+              <p>{project.teamSize ?? "—"}</p>
             </div>
             <div className="border p-4 space-y-1">
               <p className="text-sm text-muted-foreground">Duration</p>
@@ -86,18 +93,45 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         </section>
 
+        {/* Team */}
+        {project.contributors && project.contributors.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Team</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {project.contributors.map((c, i) => (
+                <div key={i} className="border p-4 space-y-1">
+                  <p className="font-semibold">{c.name.trim()}</p>
+                  <p className="text-sm text-muted-foreground">{c.role.trim()}</p>
+                  {c.website && (
+                    <a
+                      href={c.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs hover:underline block pt-1"
+                    >
+                      {c.website.replace("https://", "")}
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Features */}
-        <section className="border p-8 space-y-4">
-          <h2>Features</h2>
-          <ul className="space-y-2">
-            {project.features.map((feature, i) => (
-              <li key={i} className="border p-3 text-sm">{feature}</li>
-            ))}
-          </ul>
-        </section>
+        {project.features && project.features.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Features</h2>
+            <ul className="space-y-2">
+              {project.features.map((feature, i) => (
+                <li key={i} className="border p-3 text-sm">{feature}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {/* Screenshots */}
-        {project.screenshots.length > 0 && (
+        {project.screenshots && project.screenshots.length > 0 && (
           <section className="border p-8 space-y-4">
             <h2>Screenshots</h2>
             <div className="grid grid-cols-2 gap-4">
@@ -136,11 +170,12 @@ export default async function ProjectPage({ params }: Props) {
                       src={v.url}
                       controls
                       className="w-full"
-                      title={v.title ?? `Video ${i + 1}`}
                     />
                   )}
-                  {v.title && (
-                    <p className="text-xs text-muted-foreground p-2">{v.title}</p>
+                  {(v.title || v.caption) && (
+                    <p className="text-xs text-muted-foreground p-2">
+                      {v.title ?? v.caption}
+                    </p>
                   )}
                 </div>
               ))}
@@ -216,7 +251,7 @@ export default async function ProjectPage({ params }: Props) {
                 {tool.howToUse && (
                   <div className="border p-4 space-y-1">
                     <p className="text-sm text-muted-foreground">How to Use</p>
-                    <p className="text-sm">{tool.howToUse}</p>
+                    <p className="text-sm whitespace-pre-line">{tool.howToUse.trim()}</p>
                   </div>
                 )}
 
@@ -258,11 +293,12 @@ export default async function ProjectPage({ params }: Props) {
                               src={v.url}
                               controls
                               className="w-full"
-                              title={v.title ?? `Video ${i + 1}`}
                             />
                           )}
-                          {v.title && (
-                            <p className="text-xs text-muted-foreground p-2">{v.title}</p>
+                          {(v.title || v.caption) && (
+                            <p className="text-xs text-muted-foreground p-2">
+                              {v.title ?? v.caption}
+                            </p>
                           )}
                         </div>
                       ))}
@@ -284,14 +320,47 @@ export default async function ProjectPage({ params }: Props) {
           </section>
         )}
 
+        {/* Engineering Challenges */}
+        {project.challenges && project.challenges.filter((c) => c.challenge.trim()).length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Engineering Challenges</h2>
+            <div className="space-y-4">
+              {project.challenges
+                .filter((c) => c.challenge.trim())
+                .map((c, i) => (
+                  <div key={i} className="border p-4 space-y-3">
+                    <div className="space-y-1">
+                      <p className="text-sm text-muted-foreground">Challenge</p>
+                      <p className="text-sm">{c.challenge}</p>
+                    </div>
+                    {c.action && (
+                      <div className="space-y-1">
+                        <p className="text-sm text-muted-foreground">Action</p>
+                        <p className="text-sm">{c.action}</p>
+                      </div>
+                    )}
+                    {c.result && (
+                      <div className="space-y-1">
+                        <p className="text-sm text-muted-foreground">Result</p>
+                        <p className="text-sm">{c.result}</p>
+                      </div>
+                    )}
+                  </div>
+                ))}
+            </div>
+          </section>
+        )}
+
         {/* Lessons Learned */}
-        {project.lessonsLearned && project.lessonsLearned.length > 0 && (
+        {project.lessonsLearned && project.lessonsLearned.filter((l) => l.trim()).length > 0 && (
           <section className="border p-8 space-y-4">
             <h2>Lessons Learned</h2>
             <ul className="space-y-2">
-              {project.lessonsLearned.map((lesson, i) => (
-                <li key={i} className="border p-3 text-sm">— {lesson}</li>
-              ))}
+              {project.lessonsLearned
+                .filter((l) => l.trim())
+                .map((lesson, i) => (
+                  <li key={i} className="border p-3 text-sm">— {lesson}</li>
+                ))}
             </ul>
           </section>
         )}
@@ -319,6 +388,11 @@ export default async function ProjectPage({ params }: Props) {
               {project.links.playable?.googlePlay && (
                 <a href={project.links.playable.googlePlay} target="_blank" rel="noopener noreferrer">
                   <button className="border px-4 py-2 text-sm">Google Play</button>
+                </a>
+              )}
+              {project.links.playable?.website && (
+                <a href={project.links.playable.website} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">Website</button>
                 </a>
               )}
             </div>
