@@ -1,24 +1,43 @@
+"use client";
+
+import { useState } from "react";
 import { getProjects } from "@/lib/projects";
-import { getImageDimensions } from "@/lib/imageDimensions";
-import { RadialProjectGrid } from "@/components/project/RadialProjectGrid";
+import { ProjectCard } from "@/components/project/ProjectCard";
 
-export async function Projects() {
+export function Projects() {
+  const [showAll, setShowAll] = useState(false);
+
   const allProjects = getProjects();
+  const featured = allProjects.filter((p) => p.featured).slice(0, 3);
+  const rest = allProjects.filter((p) => !featured.includes(p));
+  const hasMore = rest.length > 0;
 
-  const dimensions = await Promise.all(
-    allProjects.map((p) => getImageDimensions(p.thumbnail))
-  );
-
-  const items = allProjects.map((project, i) => ({
-    project,
-    ratio: dimensions[i].ratio,
-  }));
+  const visible = showAll ? allProjects : featured;
 
   return (
     <section id="projects" className="border p-8 space-y-6">
       <h2>Projects</h2>
 
-      <RadialProjectGrid items={items} />
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {visible.map((project) => (
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            featured={project.featured}
+          />
+        ))}
+      </div>
+
+      {hasMore && (
+        <div className="flex justify-center">
+          <button
+            onClick={() => setShowAll((prev) => !prev)}
+            className="border px-6 py-2 text-sm"
+          >
+            {showAll ? "Show Less" : "View All Projects"}
+          </button>
+        </div>
+      )}
     </section>
   );
 }

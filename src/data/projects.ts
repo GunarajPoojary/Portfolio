@@ -655,16 +655,16 @@ export const projects: Project[] = [
     cover: "/images/projects/project-preview-placeholder.png",
 
     screenshots: [
-      { image: "/images/projects/realfit/screenshot-1.jpg" },
-      { image: "/images/projects/realfit/screenshot-2.png" },
-      { image: "/images/projects/realfit/screenshot-3.jpg" },
-      { image: "/images/projects/realfit/screenshot-4.jpg" },
-      { image: "/images/projects/realfit/screenshot-5.jpg" },
-      { image: "/images/projects/realfit/screenshot-6.jpg" },
-      { image: "/images/projects/realfit/screenshot-7.jpg" },
-      { image: "/images/projects/realfit/screenshot-8.jpg" },
-      { image: "/images/projects/realfit/screenshot-9.jpg" },
-      { image: "/images/projects/realfit/screenshot-10.jpg" },
+      { image: "/images/projects/realfit/screenshot-1.jpg", caption: "Register Screen" },
+      { image: "/images/projects/realfit/screenshot-2.png", caption: "Food Dairy Screen" },
+      { image: "/images/projects/realfit/screenshot-3.jpg", caption: "BMR Result Screen" },
+      { image: "/images/projects/realfit/screenshot-4.jpg", caption: "Home Screen" },
+      { image: "/images/projects/realfit/screenshot-5.jpg", caption: "Fitness Trackers" },
+      { image: "/images/projects/realfit/screenshot-6.jpg", caption: "Excercise Preferences Configuration" },
+      { image: "/images/projects/realfit/screenshot-7.jpg", caption: "Food Selection" },
+      { image: "/images/projects/realfit/screenshot-8.jpg", caption: "Diet Nuitrition Brief Screen" },
+      { image: "/images/projects/realfit/screenshot-9.jpg", caption: "AI Recommended Meals" },
+      { image: "/images/projects/realfit/screenshot-10.jpg", caption: "Exercise Screen" },
     ],
 
     overview:
@@ -675,12 +675,12 @@ export const projects: Project[] = [
     platforms: [{ name: "Android" }, { name: "IOS" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 2022.3",
     languages: ["C#"],
     technologies: [
-      { name: "ScriptableObjects", category: "Architecture" },
       { name: "Firebase", category: "SDK" },
       { name: "Custom Backend API", category: "Third Party API" },
+      { name: "Google REST API", category: "Third Party API" },
       { name: "DOTween", category: "Package" },
       { name: "Responsive UI Design", category: "Design" },
     ],
@@ -690,18 +690,18 @@ export const projects: Project[] = [
     },
 
     // My Role
-    roles: ["Unity Developer"],
+    roles: ["Unity Developer Intern"],
     contributions: [
       {
-        category: "Developer",
+        category: "Unity Developer",
         items: [
-          "Real-time AI-powered workout tracking using MoveNet for personalized exercise recommendations.",
-          "User Health & Profile modules capturing metrics such as height, weight, BMR, health goals, and medical conditions for AI-driven personalization.",
-          "Workout & Dietary Preferences modules enabling tailored exercise and nutrition plans based on user input.",
-          "Integration with Google Fit API for syncing activity and biometric data in real-time.",
-          "Interactive UI implementation with Figma design integration, screen transitions, and DOTween animations.",
-          "Food Diary feature for logging daily meals, tracking calories, and analyzing macronutrient intake.",
-          "Performance optimization and seamless API communication through asynchronous programming and cross-functional team collaboration.",
+          "Built a smart workout feature that tracks users' exercises in real time and provides personalized workout suggestions based on their movements.",
+          "Developed user profile and health features that collect information such as height, weight, fitness goals, and health conditions to create a more personalized fitness experience.",
+          "Created preference settings that allow users to customize their workout routines and dietary recommendations according to their individual needs and lifestyle.",
+          "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
+          "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
+          "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
+          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience."
         ],
       },
     ],
@@ -715,8 +715,6 @@ export const projects: Project[] = [
         result: "Smooth performance",
       },
     ],
-
-    lessonsLearned: ["Team collaboration"],
 
     // Timeline
     duration: {
@@ -734,13 +732,13 @@ export const projects: Project[] = [
     order: 8,
 
     status: "In Progress",
-    projectType: "Gameplay System",
+    projectType: "Game",
 
     thumbnail: "/images/projects/project-preview-placeholder.png",
     cover: "/images/projects/project-preview-placeholder.png",
 
     overview:
-      "A space-based colony simulation and strategy game where players build and manage a customizable spaceship while guiding a crew through survival challenges, resource management, and tactical combat in deep space.",
+      "A City Builder and Colony Sim game about building and running your very own space station. Cater to civilians and outlaws alike, defend your station from hostile aliens and factions, and establish a radiant beacon in the vastness of the cosmos.",
 
     // Classification
     genres: ["Simulation"],
@@ -757,22 +755,16 @@ export const projects: Project[] = [
     ],
 
     // My Role
-    roles: ["Gameplay Programmer"],
+    roles: ["Game Programmer Intern"],
     contributions: [
       {
-        category: "Gameplay Programmer",
+        category: "Game Programmer",
         items: [
           "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
-          "Enabled seamless player navigation between star systems, planetary locations, and docking hubs with contextual transitions.",
           "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
-          "Implemented a camera State Machine to manage transitions between map views and gameplay contexts.",
           "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
-          "Exposed configurable parameters such as star size, orbital radius, asteroid count, planetary scale, and spatial distribution for rapid iteration.",
           "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
           "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
-          "Iterated on core gameplay mechanics through rapid prototyping, frequent playtesting, and feedback-driven improvements.",
-          "Collaborated closely with game designers to refine gameplay feel through parameter tuning and responsive code adjustments.",
-          "Improved system stability and performance through debugging, refactoring, and gameplay optimization.",
         ],
       },
     ],
@@ -783,7 +775,7 @@ export const projects: Project[] = [
         challenge:
           "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
         action:
-          "Switched to StateMachine where eaxh state uses different camera behaviours using composition and camera behaviour can be added or removed.",
+          "Switched to StateMachine where each state uses different camera behaviours using composition and camera behaviour can be added or removed.",
         result: "Adding and removing camera behaviour became easy.",
       },
     ],

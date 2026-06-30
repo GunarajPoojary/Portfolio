@@ -10,8 +10,10 @@ interface ProjectCardProps {
 export function ProjectCard({ project, featured = false }: ProjectCardProps) {
   return (
     <Link href={`/projects/${project.slug}`} className="block group">
-      <div className="border flex flex-col">
-        {/* Fixed-ratio frame: every card is the same shape, image floats inside */}
+      <div className="border rounded-2xl overflow-hidden flex flex-col h-full">
+        {/* Fixed-ratio frame: every card is the same shape. object-contain
+            guarantees the image is never cropped — portrait images get
+            empty space on the sides, landscape images get it top/bottom. */}
         <div className="relative w-full aspect-[4/3] bg-muted/30 flex items-center justify-center overflow-hidden">
           <Image
             src={project.thumbnail}
