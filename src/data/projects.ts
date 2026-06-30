@@ -3,7 +3,7 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     slug: "this-is-blast-clone",
-    title: "This-Is-Blast!-Clone",
+    title: "This Is Blast! Clone",
     subtitle: "A 3D block-based puzzle shooter",
     featured: true,
     order: 1,
@@ -39,6 +39,10 @@ export const projects: Project[] = [
         caption: "Level 16",
       },
       {
+        image: "/images/projects/thisisblast/Level16WithGuide.jpg",
+        caption: "Connected Shooter Type Tutorial",
+      },
+      {
         image: "/images/projects/thisisblast/Level17.jpg",
         caption: "Level 17",
       },
@@ -52,6 +56,11 @@ export const projects: Project[] = [
         type: "video",
         url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
         caption: "Level 17 gameplay",
+      },
+      {
+        type: "video",
+        url: "https://drive.google.com/file/d/1WTmm501YAIn5FYw4fGZttcogTjcHBAsW/view",
+        caption: "Level 1-20 gameplay",
       },
     ],
 
@@ -92,12 +101,14 @@ export const projects: Project[] = [
     engine: "Unity",
     languages: ["C#"],
     technologies: [
-      { name: "Unity", category: "Engine" },
-      { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
+      { name: "Particle System", category: "Architecture" },
+      { name: "Editor Scripting", category: "Architecture" },
+      { name: "Unity UI(UGUI)", category: "Architecture" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
+      principles:["SOLID", "OOP"],
       patterns: ["Observer", "Object Pooling"],
     },
 
@@ -116,7 +127,7 @@ export const projects: Project[] = [
       },
       {
         category: "Gameplay",
-        items: ["Implemented core mechanics of the game"],
+        items: ["Built a vertical slice clone containing first 20 levels of This Is Blast! game"],
       },
     ],
 
@@ -184,13 +195,13 @@ export const projects: Project[] = [
       },
     },
 
-    disclaimer: "This is an assessment given by game studio to test.",
+    disclaimer: "This is an assessment given by game studio fot testing.",
   },
 
   // Dynamic Inventory System
   {
     slug: "dynamic-inventory-system",
-    title: "Dynamic-Inventory-System",
+    title: "Dynamic Inventory System",
     subtitle: "A Gameplay System",
     featured: true,
     order: 2,
@@ -200,7 +211,9 @@ export const projects: Project[] = [
 
     thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
     cover: "/images/projects/inventorysystem/inventory-system-preview.png",
-    videos: [{ type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" }],
+    videos: [
+      { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
+    ],
 
     overview:
       "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
@@ -222,16 +235,16 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
+      { name: "Unity UI(UGUI)", category: "Architecture" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID"],
-      patterns: ["Observer", "Object Pooling"],
+      principles: ["SOLID", "OOP"],
+      patterns: ["Observer", "Object Pooling", "MVP"],
     },
 
     // Team
@@ -243,19 +256,9 @@ export const projects: Project[] = [
     contributions: [
       {
         category: "Gameplay",
-        items: ["Implemented core mechanics of the game"],
+        items: ["Implemented core mechanics"],
       },
     ],
-
-    // Engineering
-    challenges: [
-      {
-        challenge: "",
-        action: "",
-        result: "",
-      },
-    ],
-    lessonsLearned: ["", ""],
 
     // Timeline
     duration: {
@@ -265,7 +268,7 @@ export const projects: Project[] = [
 
     codeSamples: [
       {
-        title: "Gameplay Mechanic",
+        title: "Gameplay System",
         description: "Inventory System",
         files: [
           {
@@ -320,7 +323,8 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Gameplay Mechanic",
 
-    thumbnail: "/images/projects/interactionsystem/interaction-system-preview.png",
+    thumbnail:
+      "/images/projects/interactionsystem/interaction-system-preview.png",
     cover: "/images/projects/interactionsystem/interaction-system-preview.png",
     videos: [
       { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
@@ -343,7 +347,7 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
@@ -415,7 +419,7 @@ export const projects: Project[] = [
   // Twisted Attraction
   {
     slug: "twisted-attraction",
-    title: "Twisted-Attraction",
+    title: "Twisted Attraction",
     subtitle: "A 2D Horror Sidescroller",
     featured: true,
     order: 4,
@@ -423,7 +427,8 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Game",
 
-    thumbnail: "/images/projects/twistedattraction/twistedattraction-preview.png",
+    thumbnail:
+      "/images/projects/twistedattraction/twistedattraction-preview.png",
     cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
 
     overview:
@@ -442,11 +447,11 @@ export const projects: Project[] = [
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
+      { name: "Input System", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID"],
-      patterns: ["Observer", "Object Pooling"],
+      principles: ["OOP"],
+      patterns: ["Singleton"],
     },
 
     // Team
@@ -519,7 +524,7 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 2020.3 LTS",
     languages: ["C#"],
     technologies: [
       { name: "Cinemachine", category: "Package" },
@@ -539,7 +544,7 @@ export const projects: Project[] = [
     contributions: [
       {
         category: "Gameplay",
-        items: ["Implemented core mechanic gravity shift"],
+        items: ["Prototyped gravity shift"],
       },
     ],
 
@@ -601,16 +606,16 @@ export const projects: Project[] = [
     platforms: [{ name: "HTML5" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
-      { name: "Cinemachine", category: "Package" },
+      { name: "Cinemachine 3", category: "Package" },
       { name: "Input System", category: "Package" },
       { name: "Unity Version COntrol", category: "Collaboration" },
     ],
     architecture: {
       principles: ["OOP"],
-      patterns: ["StateMachine"],
+      patterns: ["StateMachine", "Singleton"],
     },
 
     // My Role
@@ -619,9 +624,9 @@ export const projects: Project[] = [
       {
         category: "Gameplay",
         items: [
-          "Third-person player movement using Cinemachine and Unity's Input System.",
-          "Player Interaction System for picking up items.",
-          "Enemy behaviour which contains patrol and chase behvaiour and uses raycast based detection to detect player.",
+          "Implemented Third-person player movement using Cinemachine and Unity's Input System.",
+          "Implemented Player Interaction System for picking up items.",
+          "Implemented Enemy behaviour which contains patrol and chase behvaiour and uses raycast based detection to detect player.",
         ],
       },
     ],
@@ -655,16 +660,46 @@ export const projects: Project[] = [
     cover: "/images/projects/project-preview-placeholder.png",
 
     screenshots: [
-      { image: "/images/projects/realfit/screenshot-1.jpg", caption: "Register Screen" },
-      { image: "/images/projects/realfit/screenshot-2.png", caption: "Food Dairy Screen" },
-      { image: "/images/projects/realfit/screenshot-3.jpg", caption: "BMR Result Screen" },
-      { image: "/images/projects/realfit/screenshot-4.jpg", caption: "Home Screen" },
-      { image: "/images/projects/realfit/screenshot-5.jpg", caption: "Fitness Trackers" },
-      { image: "/images/projects/realfit/screenshot-6.jpg", caption: "Excercise Preferences Configuration" },
-      { image: "/images/projects/realfit/screenshot-7.jpg", caption: "Food Selection" },
-      { image: "/images/projects/realfit/screenshot-8.jpg", caption: "Diet Nuitrition Brief Screen" },
-      { image: "/images/projects/realfit/screenshot-9.jpg", caption: "AI Recommended Meals" },
-      { image: "/images/projects/realfit/screenshot-10.jpg", caption: "Exercise Screen" },
+      {
+        image: "/images/projects/realfit/screenshot-1.jpg",
+        caption: "Register Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-2.png",
+        caption: "Food Dairy Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-3.jpg",
+        caption: "BMR Result Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-4.jpg",
+        caption: "Home Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-5.jpg",
+        caption: "Fitness Trackers",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-6.jpg",
+        caption: "Excercise Preferences Configuration",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-7.jpg",
+        caption: "Food Selection",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-8.jpg",
+        caption: "Diet Nuitrition Brief Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-9.jpg",
+        caption: "AI Recommended Meals",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-10.jpg",
+        caption: "Exercise Screen",
+      },
     ],
 
     overview:
@@ -682,6 +717,7 @@ export const projects: Project[] = [
       { name: "Custom Backend API", category: "Third Party API" },
       { name: "Google REST API", category: "Third Party API" },
       { name: "DOTween", category: "Package" },
+      { name: "Github Desktop", category: "Tool" },
       { name: "Responsive UI Design", category: "Design" },
     ],
     architecture: {
@@ -701,7 +737,7 @@ export const projects: Project[] = [
           "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
           "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
           "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
-          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience."
+          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience.",
         ],
       },
     ],
@@ -710,9 +746,11 @@ export const projects: Project[] = [
     challenges: [
       {
         challenge:
-          "Integrating Google's MoveNet for real-time pose detection in Unity while maintaining smooth performance across Android and iOS devices. Ensuring low-latency feedback during workouts.",
-        action: "Optimized both Unity rendering and TensorFlow Lite inference.",
-        result: "Smooth performance",
+          "Build size was high due to unoptimized texture import settings and high-quality sprite assets.",
+        action:
+          "Optimized Unity texture import settings by configuring platform-specific Texture Overrides, using ASTC compression for Android and iOS, disabling unnecessary mipmaps, and selecting appropriate compression quality for sprite assets.",
+        result:
+          "Reduced build size and texture memory usage while maintaining visual quality.",
       },
     ],
 
