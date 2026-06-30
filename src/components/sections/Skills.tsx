@@ -2,7 +2,7 @@ import { skills } from "@/data/skills";
 
 export function Skills() {
   return (
-    <section className="border p-8 space-y-6">
+    <section id="skills" className="border p-8 space-y-6">
       <h2>Skills</h2>
 
       <div className="space-y-4">

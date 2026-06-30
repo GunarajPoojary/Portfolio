@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { author } from "@/data/author";
 
 export function Hero() {
@@ -15,8 +16,10 @@ export function Hero() {
       </div>
 
       <div className="flex gap-4">
-        <button className="border px-4 py-2">View Projects</button>
-        <a href={author.resumeUrl}>
+        <Link href="/#projects">
+          <button className="border px-4 py-2">View Projects</button>
+        </Link>
+        <a href={author.resumeUrl} target="_blank" rel="noopener noreferrer">
           <button className="border px-4 py-2">Resume</button>
         </a>
       </div>

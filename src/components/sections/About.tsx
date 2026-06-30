@@ -3,7 +3,7 @@ import { author } from "@/data/author";
 
 export function About() {
   return (
-    <section className="border p-8 space-y-6">
+    <section id="about" className="border p-8 space-y-6">
       <h2>About</h2>
 
       <div className="border p-6 space-y-4">
