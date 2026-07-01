@@ -58,8 +58,8 @@ export const projects: Project[] = [
         caption: "Level 17 gameplay",
       },
       {
-        type: "video",
-        url: "https://drive.google.com/file/d/1WTmm501YAIn5FYw4fGZttcogTjcHBAsW/view",
+        type: "youtube",
+        url: "1WTmm501YAIn5FYw4fGZttcogTjcHBAsW",
         caption: "Level 1-20 gameplay",
       },
     ],
@@ -102,9 +102,9 @@ export const projects: Project[] = [
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "Particle System", category: "Architecture" },
-      { name: "Editor Scripting", category: "Architecture" },
-      { name: "Unity UI(UGUI)", category: "Architecture" },
+      { name: "Particle System", category: "Package" },
+      { name: "Editor Scripting", category: "Tool" },
+      { name: "Unity UI (UGUI)", category: "Tool" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
@@ -174,7 +174,7 @@ export const projects: Project[] = [
           },
           {
             image: "/images/projects/thisisblast/EditorToolSnapshot.png",
-            caption: "Level Editow Window",
+            caption: "Level Editor Window",
           },
           {
             image: "/images/projects/thisisblast/ShooterPalette.png",
@@ -195,7 +195,7 @@ export const projects: Project[] = [
       },
     },
 
-    disclaimer: "This is an assessment given by game studio fot testing.",
+    disclaimer: "This is an assessment given by game studio for testing.",
   },
 
   // Dynamic Inventory System
@@ -239,7 +239,7 @@ export const projects: Project[] = [
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "Unity UI(UGUI)", category: "Architecture" },
+      { name: "Unity UI (UGUI)", category: "Tool" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
@@ -463,7 +463,7 @@ export const projects: Project[] = [
       { name: "Vangame", role: "Character and enemy art" },
       { name: "Scinnahun", role: "Background, props and UI art" },
       { name: "Mao_dev", role: "Music" },
-      { name: " Sofia Olivero", role: " Music and SFX" },
+      { name: "Sofia Olivero", role: "Music and SFX" },
     ],
 
     // My Role
@@ -472,8 +472,8 @@ export const projects: Project[] = [
       {
         category: "Gameplay",
         items: [
-          "Implemented characer movement",
-          "Implented inventory and interaction system",
+          "Implemented character movement",
+          "Implemented inventory and interaction system",
         ],
       },
     ],
@@ -483,6 +483,11 @@ export const projects: Project[] = [
       start: "2025-10",
       end: "2025-10",
     },
+
+    lessonsLearned: [
+      "Learned how to collaborate effectively under tight jam deadlines.",
+      "Gained experience coordinating across art, music, and programming disciplines in a remote team.",
+    ],
 
     // Links
     links: {
@@ -611,12 +616,16 @@ export const projects: Project[] = [
     technologies: [
       { name: "Cinemachine 3", category: "Package" },
       { name: "Input System", category: "Package" },
-      { name: "Unity Version COntrol", category: "Collaboration" },
+      { name: "Unity Version Control", category: "Collaboration" },
     ],
     architecture: {
       principles: ["OOP"],
       patterns: ["StateMachine", "Singleton"],
     },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
     // My Role
     roles: ["Gameplay Programmer"],
@@ -626,7 +635,7 @@ export const projects: Project[] = [
         items: [
           "Implemented Third-person player movement using Cinemachine and Unity's Input System.",
           "Implemented Player Interaction System for picking up items.",
-          "Implemented Enemy behaviour which contains patrol and chase behvaiour and uses raycast based detection to detect player.",
+          "Implemented Enemy behaviour which contains patrol and chase behaviour and uses raycast based detection to detect player.",
         ],
       },
     ],
@@ -682,7 +691,7 @@ export const projects: Project[] = [
       },
       {
         image: "/images/projects/realfit/screenshot-6.jpg",
-        caption: "Excercise Preferences Configuration",
+        caption: "Exercise Preferences Configuration",
       },
       {
         image: "/images/projects/realfit/screenshot-7.jpg",
@@ -690,7 +699,7 @@ export const projects: Project[] = [
       },
       {
         image: "/images/projects/realfit/screenshot-8.jpg",
-        caption: "Diet Nuitrition Brief Screen",
+        caption: "Diet Nutrition Brief Screen",
       },
       {
         image: "/images/projects/realfit/screenshot-9.jpg",
@@ -794,6 +803,10 @@ export const projects: Project[] = [
 
     // My Role
     roles: ["Game Programmer Intern"],
+    teamSize: 4,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Game Programmer Intern" },
+    ],
     contributions: [
       {
         category: "Game Programmer",
@@ -827,7 +840,5 @@ export const projects: Project[] = [
     lessonsLearned: [
       "Learned how to collaborate with designers and QA Testers effectively.",
     ],
-
-    // Instead, focus on your responsibilities, the technologies you used, and the engineering challenges you solved.
   },
 ];
