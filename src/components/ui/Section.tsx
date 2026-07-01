@@ -1,15 +1,47 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 interface SectionProps {
-  title?: string;
+  id?: string;
   children: ReactNode;
   className?: string;
+  dark?: boolean;
+  pattern?: "light" | "dark" | "none";
+  cornerSlice?: "dark" | "accent" | "none";
+  "data-index"?: string;
 }
 
-export function Section({ title, children, className = "" }: SectionProps) {
+export function Section({
+  id,
+  children,
+  className,
+  dark = false,
+  pattern = "none",
+  cornerSlice = "none",
+  "data-index": dataIndex,
+}: SectionProps) {
   return (
-    <section className={`border p-8 space-y-4 ${className}`}>
-      {title && <h2>{title}</h2>}
+    <section
+      id={id}
+      data-index={dataIndex}
+      className={cn(
+        "relative",
+        dark && "bg-[var(--black)] text-[var(--paper)]",
+        pattern === "light" && "bg-pattern-light",
+        pattern === "dark" && "bg-pattern-dark",
+        className
+      )}
+    >
+      {cornerSlice !== "none" && (
+        <div
+          className={cn(
+            "corner-slice",
+            cornerSlice === "dark" && "corner-slice-dark",
+            cornerSlice === "accent" && "corner-slice-accent"
+          )}
+          aria-hidden="true"
+        />
+      )}
       {children}
     </section>
   );
