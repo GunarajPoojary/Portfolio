@@ -5,144 +5,351 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-}
+/* ============================================================
+   DESIGN TOKENS
+   Every color, font, radius, and easing lives here.
+   To retheme the entire site: edit these variables only.
+   Components never hardcode colors — they reference tokens.
+   ============================================================ */
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* --- Color palette --- */
+  --black:            oklch(0.10 0 0);
+  --panel:            oklch(0.13 0 0);
+  --paper:            oklch(0.96 0.004 95);       /* warm off-white */
+  --paper-dim:        oklch(0.92 0.004 95);
+  --ink:              oklch(0.10 0 0);
+
+  --accent:           oklch(0.68 0.18 46);        /* vivid orange */
+  --accent-deep:      oklch(0.60 0.18 46);        /* deeper orange for hover */
+  --accent-subtle:    oklch(0.68 0.18 46 / 12%);  /* tinted fill */
+
+  --muted:            oklch(0.50 0 0);
+  --muted-light:      oklch(0.68 0 0);
+  --red:              oklch(0.60 0.22 22);
+
+  /* --- Semantic aliases (used by Tailwind via @theme inline) --- */
+  --background:       var(--paper);
+  --foreground:       var(--ink);
+  --card:             oklch(1 0 0);
+  --card-foreground:  var(--ink);
+  --primary:          var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary:        var(--paper-dim);
+  --secondary-foreground: var(--ink);
+  --muted-color:      var(--paper-dim);
+  --muted-foreground: var(--muted);
+  --border:           oklch(0.10 0 0 / 12%);
+  --input:            oklch(0.10 0 0 / 12%);
+  --ring:             var(--accent);
+  --destructive:      var(--red);
+  --radius:           0.375rem;
+
+  /* --- Typography --- */
+  --font-display:     'Anton', sans-serif;
+  --font-label:       'Barlow Condensed', sans-serif;
+  --font-body:        'Inter', sans-serif;
+  --font-sans:        var(--font-body);
+  --font-mono:        ui-monospace, 'Cascadia Code', monospace;
+
+  /* --- Motion --- */
+  --ease:             cubic-bezier(.2,.8,.2,1);
+  --ease-in:          cubic-bezier(.4,0,1,1);
+  --ease-out:         cubic-bezier(0,0,.2,1);
+
+  /* --- Layout --- */
+  --nav-h:            72px;
+  --container:        1240px;
+
+  /* --- Shadows --- */
+  --shadow-sm:        0 2px 8px -2px oklch(0.10 0 0 / 18%);
+  --shadow-md:        0 8px 24px -6px oklch(0.10 0 0 / 24%);
+  --shadow-lg:        0 20px 48px -12px oklch(0.10 0 0 / 32%);
+
+  /* --- Line colors --- */
+  --line:             oklch(0.10 0 0 / 12%);
+  --line-dark:        oklch(1 0 0 / 12%);
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/* ============================================================
+   TAILWIND @theme BRIDGE
+   Maps our tokens to Tailwind's CSS variable system.
+   ============================================================ */
+@theme inline {
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted-color);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--ink);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+  --color-destructive:          var(--destructive);
+
+  --font-sans:                  var(--font-body);
+  --font-mono:                  var(--font-mono);
+
+  --radius-sm:   calc(var(--radius) * 0.6);
+  --radius-md:   calc(var(--radius) * 0.8);
+  --radius-lg:   var(--radius);
+  --radius-xl:   calc(var(--radius) * 2);
+  --radius-2xl:  calc(var(--radius) * 3);
 }
 
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  *, *::before, *::after {
+    box-sizing: border-box;
   }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+
   body {
     @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
-  html {
-    @apply font-sans;
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  button {
+    font-family: var(--font-body);
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  section {
+    scroll-margin-top: var(--nav-h);
+    position: relative;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   Design-system-level utilities not in Tailwind core.
+   ============================================================ */
+@layer utilities {
+  /* Typography roles */
+  .font-display  { font-family: var(--font-display); }
+  .font-label    { font-family: var(--font-label); }
+  .font-body     { font-family: var(--font-body); }
+
+  /* Eyebrow label */
+  .eyebrow {
+    font-family: var(--font-label);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* Skewed accent section label */
+  .tag-label {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    background: var(--accent);
+    color: var(--black);
+    padding: 0.5rem 1.4rem 0.5rem 1.1rem;
+    transform: skewX(-10deg);
+    margin-bottom: 1.6rem;
+  }
+  .tag-label > span {
+    display: inline-block;
+    transform: skewX(10deg);
+  }
+  .tag-label .tag-word {
+    font-family: var(--font-label);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+  }
+  .tag-label .tag-num {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+  }
+
+  /* Section title */
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+    line-height: 0.95;
+  }
+
+  /* Diagonal corner slice decoration */
+  .corner-slice {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 140px;
+    height: 140px;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    overflow: hidden;
+    z-index: 1;
+  }
+  .corner-slice::before {
+    content: '';
+    position: absolute;
+    inset: -20% -20%;
+    background-image: repeating-linear-gradient(
+      135deg,
+      oklch(1 0 0 / 16%) 0 2px,
+      transparent 2px 13px
+    );
+  }
+  .corner-slice-dark  { background: var(--black); }
+  .corner-slice-accent { background: var(--accent); }
+  .corner-slice-accent::before {
+    background-image: repeating-linear-gradient(
+      135deg,
+      oklch(0.10 0 0 / 18%) 0 2px,
+      transparent 2px 13px
+    );
+  }
+
+  /* Film strip decoration */
+  .filmstrip {
+    height: 26px;
+    display: flex;
+    align-items: center;
+    background: var(--black);
+    gap: 10px;
+    padding: 0 12px;
+    overflow: hidden;
+  }
+  .filmstrip span {
+    width: 10px;
+    height: 10px;
+    background: var(--paper);
+    flex-shrink: 0;
+    border-radius: 1px;
+  }
+
+  /* Background texture patterns */
+  .bg-pattern-light {
+    background-image:
+      repeating-linear-gradient(
+        135deg,
+        oklch(0.10 0 0 / 7%) 0 1.5px,
+        transparent 1.5px 30px
+      ),
+      radial-gradient(circle at 85% 8%, oklch(0.68 0.18 46 / 14%), transparent 45%),
+      radial-gradient(circle at 6% 95%, oklch(0.68 0.18 46 / 8%), transparent 40%);
+  }
+  .bg-pattern-dark {
+    background-image:
+      repeating-linear-gradient(
+        135deg,
+        oklch(1 0 0 / 8%) 0 1.5px,
+        transparent 1.5px 30px
+      ),
+      radial-gradient(circle at 12% 92%, oklch(0.68 0.18 46 / 12%), transparent 45%),
+      radial-gradient(circle at 92% 6%, oklch(0.68 0.18 46 / 7%), transparent 40%);
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.7s var(--ease),
+      transform 0.7s var(--ease);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Status dot pulse */
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.8s ease-in-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.35; }
   }
 }
 
 ===== app/layout.tsx =====
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Anton, Barlow_Condensed, Inter } from "next/font/google";
 import "./globals.css";
 import { author } from "@/data/author";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const anton = Anton({
+  variable: "--font-display",
+  weight: "400",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-label",
+  weight: ["500", "600", "700"],
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-body",
   subsets: ["latin"],
 });
 
@@ -159,9 +366,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        {children}
+      </body>
     </html>
   );
 }
@@ -169,7 +378,6 @@ export default function RootLayout({
 ===== app/page.tsx =====
 import { Navbar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
-
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { About } from "@/components/sections/About";
@@ -180,15 +388,13 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-
-      <main className="space-y-8 p-8">
+      <main>
         <Hero />
         <Projects />
         <About />
         <Skills />
         <Contact />
       </main>
-
       <Footer />
     </>
   );
@@ -255,54 +461,210 @@ export default async function ProjectPage({ params }: Props) {
 ===== components/layout/Footer.tsx =====
 import { author } from "@/data/author";
 
+const initials = author.name
+  .split(" ")
+  .map((n) => n[0])
+  .join("");
+
 export function Footer() {
   return (
-    <footer className="border-t p-6">
-      <div className="flex justify-between items-center text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} {author.name}. All rights reserved.</p>
+    <footer className="bg-[var(--black)] text-[var(--paper)]">
+      <div className="max-w-[var(--container)] mx-auto px-7">
 
-        <div className="flex gap-6">
-          {author.socials.map((social) => (
+        {/* Top row: back to top + socials */}
+        <div className="flex items-center justify-between py-8 border-b border-[var(--line-dark)] flex-wrap gap-5">
+          <a
+            href="#home"
+            className="flex items-center gap-2.5 font-label font-bold tracking-[.08em] uppercase text-[.78rem] text-[var(--paper)] group"
+          >
+            <span className="w-9 h-9 rounded-full border border-[var(--line-dark)] flex items-center justify-center transition-all duration-200 group-hover:border-[var(--accent)] group-hover:-translate-y-0.5">
+              ▲
+            </span>
+            Top
+          </a>
+
+          <div className="flex gap-2.5 flex-wrap">
+            {author.socials.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="w-[42px] h-[42px] flex items-center justify-center font-label font-bold text-[.78rem] tracking-[.02em] transition-all duration-200 hover:bg-[var(--accent)] hover:text-[var(--black)] hover:-translate-y-0.5"
+                style={{
+                  background: "rgba(243,243,234,.06)",
+                  clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)",
+                }}
+              >
+                {social.label.slice(0, 2).toUpperCase()}
+              </a>
+            ))}
             <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
+              href={`mailto:${author.email}`}
+              aria-label="Email"
+              className="w-[42px] h-[42px] flex items-center justify-center font-label font-bold text-[.78rem] transition-all duration-200 hover:bg-[var(--accent)] hover:text-[var(--black)] hover:-translate-y-0.5"
+              style={{
+                background: "rgba(243,243,234,.06)",
+                clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)",
+              }}
             >
+              @
+            </a>
+          </div>
+        </div>
+
+        {/* Wordmark */}
+        <div className="text-center py-16 pb-8">
+          <strong
+            className="block font-display uppercase tracking-[.01em]"
+            style={{ fontSize: "clamp(2.2rem,6vw,3.6rem)" }}
+          >
+            {author.name.toUpperCase()}
+          </strong>
+          <small className="font-label tracking-[.22em] uppercase text-[.78rem] text-[var(--muted-light)]">
+            {author.title}
+          </small>
+        </div>
+
+        {/* Footer links */}
+        <div className="flex justify-center gap-7 flex-wrap font-label font-semibold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] mb-10">
+          <a href={author.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">Resume</a>
+          {author.socials.map((social) => (
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">
               {social.label}
             </a>
           ))}
+          <a href={`mailto:${author.email}`} className="hover:text-[var(--accent)] transition-colors">Contact</a>
         </div>
+
+        {/* Legal */}
+        <p className="text-center text-[.74rem] text-[var(--muted)] pb-9 leading-relaxed">
+          © {new Date().getFullYear()} {author.name}. All rights reserved.
+        </p>
       </div>
     </footer>
   );
 }
 
+
 ===== components/layout/NavBar.tsx =====
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
+import { author } from "@/data/author";
+import { Pill, PillArrow } from "@/components/ui/Pill";
 
 const navLinks = [
-  { label: "About", href: "/#about" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Skills", href: "/#skills" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Home",     href: "/#home",     nav: "home" },
+  { label: "Projects", href: "/#projects", nav: "projects" },
+  { label: "About",    href: "/#about",    nav: "about" },
+  { label: "Skills",   href: "/#skills",   nav: "skills" },
+  { label: "Contact",  href: "/#contact",  nav: "contact" },
 ];
 
-export function Navbar() {
-  return (
-    <header className="border-b p-4">
-      <div className="flex justify-between">
-        <Link href="/">LOGO</Link>
+// Initials from author name e.g. "Gunaraj Poojary" → "GP"
+const initials = author.name
+  .split(" ")
+  .map((n) => n[0])
+  .join("");
 
-        <nav className="flex gap-6">
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header
+      className="fixed top-0 left-0 right-0 z-50 bg-[var(--black)] border-b border-[var(--line-dark)]"
+      style={{ height: "var(--nav-h)" }}
+    >
+      <div
+        className="max-w-[var(--container)] mx-auto px-7 flex items-center justify-between gap-6 h-full"
+      >
+        {/* Brand */}
+        <Link href="/#home" className="flex items-center gap-3" aria-label={`${author.name} — home`}>
+          <span
+            className="w-[38px] h-[38px] bg-[var(--accent)] flex items-center justify-center flex-shrink-0"
+            style={{ clipPath: "polygon(15% 0,100% 0,85% 100%,0 100%)" }}
+          >
+            <span className="font-display text-[var(--black)] text-[1rem]">{initials}</span>
+          </span>
+          <span className="flex flex-col leading-none">
+            <strong className="font-label font-bold text-[var(--paper)] tracking-[.04em] text-[1rem] uppercase">
+              {author.name.toUpperCase()}
+            </strong>
+            <small className="font-label font-medium text-[var(--muted-light)] tracking-[.16em] text-[.62rem] uppercase">
+              {author.title}
+            </small>
+          </span>
+        </Link>
+
+        {/* Desktop nav */}
+        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:underline">
+            <Link
+              key={link.nav}
+              href={link.href}
+              data-nav={link.nav}
+              className="font-label font-semibold tracking-[.05em] uppercase text-[.86rem] text-[var(--muted-light)] px-4 py-2 rounded-full transition-colors duration-200 hover:text-[var(--paper)]"
+            >
               {link.label}
             </Link>
           ))}
         </nav>
+
+        {/* Right side */}
+        <div className="flex items-center gap-3">
+          <span className="hidden md:flex items-center gap-2 font-label font-semibold tracking-[.05em] uppercase text-[.72rem] text-[var(--paper)] border border-[var(--line-dark)] rounded-full px-3 py-1.5">
+            <span className="status-dot" />
+            Open to work
+          </span>
+
+          <Pill href="/#contact" variant="accent" className="group hidden sm:inline-flex">
+            Hire Me <PillArrow />
+          </Pill>
+
+          {/* Mobile burger */}
+          <button
+            className="lg:hidden flex flex-col justify-center gap-[5px] w-[38px] h-[38px]"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+          >
+            <span
+              className="block w-full h-[2px] bg-[var(--paper)] transition-transform duration-200"
+              style={open ? { transform: "translateY(7px) rotate(45deg)" } : {}}
+            />
+            <span
+              className="block w-full h-[2px] bg-[var(--paper)] transition-opacity duration-200"
+              style={open ? { opacity: 0 } : {}}
+            />
+            <span
+              className="block w-full h-[2px] bg-[var(--paper)] transition-transform duration-200"
+              style={open ? { transform: "translateY(-7px) rotate(-45deg)" } : {}}
+            />
+          </button>
+        </div>
       </div>
+
+      {/* Mobile menu */}
+      {open && (
+        <div className="lg:hidden bg-[var(--black)] border-t border-[var(--line-dark)]">
+          <ul className="flex flex-col px-7 py-2 pb-5">
+            {navLinks.map((link) => (
+              <li key={link.nav}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="block font-label font-semibold uppercase tracking-[.05em] text-[var(--paper)] py-3.5 border-b border-[var(--line-dark)] text-[1rem]"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }
@@ -496,279 +858,135 @@ export function MediaGrid({ screenshots, videos }: MediaGridProps) {
 }
 
 
-===== components/project/PackedProjectCard.tsx =====
-import Link from "next/link";
-import Image from "next/image";
-import type { Project } from "@/types";
-
-interface PackedProjectCardProps {
-  project: Project;
-  colSpan: number;
-  rowSpan: number;
-  featured: boolean;
-}
-
-export function PackedProjectCard({
-  project,
-  colSpan,
-  rowSpan,
-  featured,
-}: PackedProjectCardProps) {
-  return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="block group"
-      style={{
-        gridColumn: `span ${colSpan}`,
-        gridRow: `span ${rowSpan}`,
-      }}
-    >
-      <div className="border h-full flex flex-col">
-        <div className="relative flex-1 min-h-0 overflow-hidden">
-          <Image
-            src={project.thumbnail}
-            alt={project.title}
-            fill
-            className="object-contain"
-          />
-        </div>
-
-        <div className="p-3 border-t shrink-0 space-y-1">
-          <div className="flex justify-between items-center gap-2">
-            <p className={`font-semibold truncate ${featured ? "text-base" : "text-sm"}`}>
-              {project.title}
-            </p>
-            <span className="border px-2 py-0.5 text-xs shrink-0">
-              {project.status}
-            </span>
-          </div>
-
-          {featured && project.subtitle && (
-            <p className="text-sm text-muted-foreground truncate">
-              {project.subtitle}
-            </p>
-          )}
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-
 ===== components/project/ProjectCard.tsx =====
 import Link from "next/link";
 import Image from "next/image";
+import { Chip } from "@/components/ui/Chip";
 import type { Project } from "@/types";
 
 interface ProjectCardProps {
   project: Project;
-  featured?: boolean;
 }
 
-export function ProjectCard({ project, featured = false }: ProjectCardProps) {
+// Cycle through gradient backgrounds for cards without a thumbnail
+const gradients = [
+  "linear-gradient(135deg,#1c2415,#0b0b0c 60%)",
+  "linear-gradient(135deg,#241515,#0b0b0c 60%)",
+  "linear-gradient(135deg,#15212a,#0b0b0c 60%)",
+  "linear-gradient(135deg,#1f1c0e,#0b0b0c 60%)",
+];
+
+export function ProjectCard({ project }: ProjectCardProps) {
+  const gradient = gradients[project.order % gradients.length];
+  const initials = project.title
+    .split(/[\s-]/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
+  const startDate = project.duration?.start ?? "";
+
   return (
-    <Link href={`/projects/${project.slug}`} className="block group">
-      <div className="border flex flex-col">
-        {/* Fixed-ratio frame: every card is the same shape, image floats inside */}
-        <div className="relative w-full aspect-[4/3] bg-muted/30 flex items-center justify-center overflow-hidden">
+    <Link
+      href={`/projects/${project.slug}`}
+      className="block text-[var(--ink)] group"
+      style={{ transition: "transform .3s var(--ease)" }}
+      onMouseEnter={(e) => {
+        (e.currentTarget as HTMLElement).style.transform = "translateY(-5px)";
+      }}
+      onMouseLeave={(e) => {
+        (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
+      }}
+    >
+      {/* Thumbnail */}
+      <div
+        className="relative overflow-hidden rounded-[6px]"
+        style={{
+          aspectRatio: "16/9",
+          clipPath: "polygon(0 0,100% 0,100% 90%,91% 100%,0 100%)",
+          background: gradient,
+          boxShadow: "0 10px 22px -14px rgba(11,11,12,.35)",
+        }}
+      >
+        {project.thumbnail && !project.thumbnail.includes("placeholder") ? (
           <Image
             src={project.thumbnail}
             alt={project.title}
             fill
             className="object-contain"
           />
-        </div>
+        ) : (
+          <span
+            className="absolute inset-0 flex items-center justify-center font-display text-[4.6rem]"
+            style={{ color: "rgba(243,243,234,.18)" }}
+            aria-hidden="true"
+          >
+            {initials}
+          </span>
+        )}
 
-        <div className="p-3 border-t space-y-2">
-          <div className="flex justify-between items-center gap-2">
-            <p className={`font-semibold truncate ${featured ? "text-base" : "text-sm"}`}>
-              {project.title}
-            </p>
-            <span className="border px-2 py-0.5 text-xs shrink-0">{project.status}</span>
-          </div>
+        {/* Initials badge */}
+        <span className="absolute top-3.5 left-3.5 w-10 h-10 bg-[var(--black)] rounded-[5px] flex items-center justify-center font-display text-[.85rem] text-[var(--paper)] z-[2]">
+          GP
+        </span>
 
-          {project.subtitle && (
-            <p className="text-sm text-muted-foreground truncate">{project.subtitle}</p>
+        {/* Status flag */}
+        <span className="absolute top-3.5 right-3.5 z-[2] font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-2.5 py-1 rounded-[3px] bg-[var(--accent)] text-[var(--black)]">
+          {project.status}
+        </span>
+      </div>
+
+      {/* Metadata */}
+      <div className="pt-4">
+        <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
+          {startDate && (
+            <span className="font-label font-bold text-[.92rem] text-[var(--ink)]">
+              {startDate}
+            </span>
           )}
-
-          <div className="flex flex-wrap gap-2">
-            {project.genres?.map((genre) => (
-              <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
-            ))}
-            {project.platforms.map((platform) => (
-              <span key={platform.name} className="border px-2 py-0.5 text-xs">
-                {platform.name}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-===== components/project/RadialProjectCard.tsx =====
-"use client";
-
-import Link from "next/link";
-import Image from "next/image";
-import type { Project } from "@/types";
-import type { RadialBox } from "@/lib/radialPack";
-
-interface RadialProjectCardProps {
-  project: Project;
-  box: RadialBox;
-}
-
-export function RadialProjectCard({ project, box }: RadialProjectCardProps) {
-  return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="absolute border rounded-2xl overflow-hidden flex flex-col bg-card"
-      style={{
-        left: box.left,
-        top: box.top,
-        width: box.width,
-        height: box.height,
-        transformOrigin: "center center",
-        transition: "transform 0.18s ease-out, box-shadow 0.18s ease-out, z-index 0s",
-      }}
-      onMouseEnter={(e) => {
-        e.currentTarget.style.transform = `scale(${box.maxHoverScale})`;
-        e.currentTarget.style.zIndex = "10";
-        e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,0.18)";
-      }}
-      onMouseLeave={(e) => {
-        e.currentTarget.style.transform = "scale(1)";
-        e.currentTarget.style.zIndex = "1";
-        e.currentTarget.style.boxShadow = "none";
-      }}
-    >
-      {/* Thumbnail: image-only, no text overlay */}
-      <div className="relative w-full rounded-t-2xl overflow-hidden" style={{ height: box.imageHeight }}>
-        <Image
-          src={project.thumbnail}
-          alt={project.title}
-          fill
-          className="object-contain"
-        />
-      </div>
-
-      {/* Details: separate block below thumbnail */}
-      <div
-        className="p-2.5 space-y-1.5 overflow-hidden"
-        style={{ height: box.detailsHeight }}
-      >
-        <div className="flex justify-between items-center gap-2">
-          <span className="text-[10px] text-muted-foreground">
-            {project.duration?.start ?? ""}
-          </span>
-          <span className="border rounded-full px-2 py-0.5 text-[10px] shrink-0">
-            {project.status}
-          </span>
+          {project.roles[0] && (
+            <span className="font-label font-bold tracking-[.04em] uppercase text-[.68rem] px-2 py-[.28rem] rounded-[3px] bg-[var(--ink)] text-[var(--paper)]">
+              {project.roles[0]}
+            </span>
+          )}
         </div>
 
-        <p
-          className={`font-semibold leading-tight ${
-            box.featured ? "text-sm" : "text-xs"
-          } ${box.featured ? "line-clamp-2" : "truncate"}`}
-        >
+        <h3 className="font-sans font-semibold text-[1.04rem] leading-snug text-[var(--ink)] mb-2 uppercase tracking-normal">
           {project.title}
+          {project.subtitle && ` — ${project.subtitle}`}
+        </h3>
+
+        <p className="font-label font-semibold tracking-[.03em] uppercase text-[.74rem] text-[var(--muted)] mb-2.5">
+          {[...project.languages, project.engine].join(" · ")}
         </p>
 
-        {box.featured && (
-          <p className="text-[10px] text-muted-foreground truncate">
-            {[...(project.languages ?? []), project.engine]
-              .filter(Boolean)
-              .join(" · ")}
-          </p>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {project.genres?.map((g) => (
+            <Chip key={g}>{g}</Chip>
+          ))}
+          {project.platforms.slice(0, 2).map((p) => (
+            <Chip key={p.name}>{p.name}</Chip>
+          ))}
+        </div>
+
+        <div className="flex gap-3.5 flex-wrap mt-3">
+          {project.links?.repository?.github && (
+            <span className="font-label font-bold tracking-[.04em] uppercase text-[.74rem] text-[var(--ink)] border-b-[1.5px] border-[var(--accent)] pb-px">
+              Source →
+            </span>
+          )}
+          {project.links?.playable?.itch && (
+            <span className="font-label font-bold tracking-[.04em] uppercase text-[.74rem] text-[var(--ink)] border-b-[1.5px] border-[var(--accent)] pb-px">
+              Play →
+            </span>
+          )}
+        </div>
       </div>
     </Link>
   );
 }
 
-===== components/project/RadialProjectGrid.tsx =====
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import type { Project } from "@/types";
-import { packRadial, getBoundingSize, type RadialBox } from "@/lib/radialPack";
-import { RadialProjectCard } from "@/components/project/RadialProjectCard";
-
-interface ProjectWithRatio {
-  project: Project;
-  ratio: number;
-}
-
-interface RadialProjectGridProps {
-  items: ProjectWithRatio[];
-}
-
-export function RadialProjectGrid({ items }: RadialProjectGridProps) {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const [boxes, setBoxes] = useState<RadialBox[]>([]);
-  const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
-
-  useEffect(() => {
-    function computeLayout() {
-      const wrapperWidth = wrapperRef.current?.offsetWidth ?? 800;
-
-      // Use a generous virtual canvas wider than the visible wrapper so the
-      // radial placement has room to breathe; we center the result afterward.
-      const virtualCenterX = wrapperWidth / 2;
-      const virtualCenterY = wrapperWidth / 2.4;
-
-      const radialInputs = items.map(({ project, ratio }) => ({
-        slug: project.slug,
-        ratio,
-        featured: project.featured,
-      }));
-
-      const packed = packRadial(radialInputs, virtualCenterX, virtualCenterY);
-      const bounds = getBoundingSize(packed);
-
-      const offsetX = bounds.offsetX ?? 0;
-      const offsetY = bounds.offsetY ?? 0;
-
-      const adjusted = packed.map((box) => ({
-        ...box,
-        left: box.left + offsetX,
-        top: box.top + offsetY,
-      }));
-
-      setBoxes(adjusted);
-      setCanvasSize({ width: bounds.width, height: bounds.height });
-    }
-
-    computeLayout();
-
-    const resizeObserver = new ResizeObserver(() => computeLayout());
-    if (wrapperRef.current) resizeObserver.observe(wrapperRef.current);
-
-    return () => resizeObserver.disconnect();
-  }, [items]);
-
-  const boxBySlug = new Map(boxes.map((b) => [b.slug, b]));
-
-  return (
-    <div ref={wrapperRef} className="w-full flex justify-center">
-      <div
-        className="relative"
-        style={{
-          width: canvasSize.width || "100%",
-          height: canvasSize.height || 400,
-        }}
-      >
-        {items.map(({ project }) => {
-          const box = boxBySlug.get(project.slug);
-          if (!box) return null;
-          return <RadialProjectCard key={project.slug} project={project} box={box} />;
-        })}
-      </div>
-    </div>
-  );
-}
 
 ===== components/project/sections/ProjectChallenges.tsx =====
 import { Section } from "@/components/ui/Section";
@@ -1175,152 +1393,380 @@ export function ProjectTechnologies({ project }: { project: Project }) {
 ===== components/sections/About.tsx =====
 import Image from "next/image";
 import { author } from "@/data/author";
+import { Section } from "@/components/ui/Section";
+import { TagLabel } from "@/components/ui/TagLabel";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function About() {
   return (
-    <section id="about" className="border p-8 space-y-6">
-      <h2>About</h2>
+    <Section id="about" data-index="02" dark pattern="dark" cornerSlice="accent" className="py-28">
+      <div className="max-w-[var(--container)] mx-auto px-7">
+        <RevealOnScroll>
+          <TagLabel word="About" num="02" />
+        </RevealOnScroll>
 
-      <div className="border p-6 space-y-4">
-        <div className="flex gap-6 items-start">
-          <div className="border w-32 h-32 shrink-0 overflow-hidden">
-            <Image
-              src={author.avatar}
-              alt={author.name}
-              width={128}
-              height={128}
-              className="w-full h-full object-cover"
-            />
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Bio */}
+          <RevealOnScroll>
+            <p className="text-[var(--muted-light)] leading-[1.75] text-[1rem] mb-5">
+              {author.bio}
+            </p>
 
-          <p>{author.bio}</p>
+            <div className="grid grid-cols-2 gap-6 mt-9">
+              {[
+                { num: author.socials.length + "+", label: "Active Platforms" },
+                { num: "Unity", label: "Primary Engine" },
+                { num: "C#", label: "Primary Language" },
+                { num: "Open", label: "To Opportunities" },
+              ].map(({ num, label }) => (
+                <div key={label} className="border-t border-[var(--line-dark)] pt-3.5">
+                  <p className="font-display text-[2.6rem] text-[var(--accent)] leading-none">
+                    {num}
+                  </p>
+                  <p className="font-label tracking-[.06em] uppercase text-[.74rem] text-[var(--muted-light)] mt-1">
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </RevealOnScroll>
+
+          {/* Avatar */}
+          <RevealOnScroll>
+            <div
+              className="relative overflow-hidden rounded-[6px] bg-[linear-gradient(150deg,#1e1e16,#0b0b0c_65%)] flex items-center justify-center"
+              style={{
+                aspectRatio: "4/5",
+                clipPath: "polygon(0 0,100% 0,100% 92%,88% 100%,0 100%)",
+              }}
+            >
+              {author.avatar ? (
+                <Image
+                  src={author.avatar}
+                  alt={author.name}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <span
+                  className="font-display text-[8rem]"
+                  style={{ color: "rgba(243,243,234,.08)" }}
+                  aria-hidden="true"
+                >
+                  GP
+                </span>
+              )}
+            </div>
+          </RevealOnScroll>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
 
 ===== components/sections/Contact.tsx =====
 import { author } from "@/data/author";
+import { Section } from "@/components/ui/Section";
+import { Pill, PillArrow } from "@/components/ui/Pill";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Contact() {
   return (
-    <section id="contact" className="border p-8 space-y-6">
-      <h2>Contact</h2>
+    <Section id="contact" data-index="04" dark pattern="dark" cornerSlice="accent" className="py-28">
+      <div className="max-w-[var(--container)] mx-auto px-7">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-14 border-b border-[var(--line-dark)]">
+          <RevealOnScroll>
+            <h3
+              className="font-display uppercase text-[var(--paper)] mb-3"
+              style={{ fontSize: "clamp(1.7rem,3vw,2.3rem)" }}
+            >
+              Let&apos;s build something
+            </h3>
+            <p className="text-[var(--muted-light)] leading-relaxed max-w-[420px] text-[.95rem]">
+              Open to full-time roles, contract gameplay work, and the occasional jam team.
+              Reach out with a project or a question.
+            </p>
+          </RevealOnScroll>
 
-      <div className="border p-6 space-y-4">
-        <div className="grid grid-cols-2 gap-4">
-          <div className="border p-4 space-y-1">
-            <p className="text-sm text-muted-foreground">Email</p>
-            <a href={`mailto:${author.email}`} className="hover:underline">
-              {author.email}
-            </a>
-          </div>
-          {author.socials.map((social) => (
-            <div key={social.label} className="border p-4 space-y-1">
-              <p className="text-sm text-muted-foreground">{social.label}</p>
+          <RevealOnScroll>
+            <div className="flex flex-col gap-4">
               <a
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline"
+                href={`mailto:${author.email}`}
+                className="flex items-center gap-3 text-[var(--paper)] group"
               >
-                {social.href.replace("https://", "")}
+                <span className="font-label font-bold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] group-hover:text-[var(--accent)] transition-colors">
+                  Email
+                </span>
+                <span className="text-[var(--paper)] group-hover:text-[var(--accent)] transition-colors">
+                  {author.email}
+                </span>
               </a>
+
+              <div className="flex flex-wrap gap-3 mt-2">
+                {author.socials.map((social) => (
+                  <Pill
+                    key={social.label}
+                    href={social.href}
+                    variant="dark"
+                    external
+                    className="border border-[var(--line-dark)]"
+                  >
+                    {social.label} →
+                  </Pill>
+                ))}
+              </div>
             </div>
-          ))}
+          </RevealOnScroll>
         </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
 
 ===== components/sections/Hero.tsx =====
-import Link from "next/link";
 import { author } from "@/data/author";
+import { getFeaturedProjects } from "@/lib/projects";
+import { Pill, PillArrow } from "@/components/ui/Pill";
+import { FilmStrip } from "@/components/ui/FilmStrip";
 
 export function Hero() {
+  const featured = getFeaturedProjects().slice(0, 4);
+
   return (
-    <section className="border p-8 space-y-4">
-      <h1>Hero</h1>
+    <section
+      id="home"
+      data-index="00"
+      className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col min-h-[92vh]"
+      style={{ paddingTop: "var(--nav-h)" }}
+    >
+      {/* Diagonal orange accent panel */}
+      <div
+        className="absolute top-0 right-0 w-[46%] h-full bg-[var(--accent)] z-0"
+        style={{ clipPath: "polygon(38% 0,100% 0,100% 100%,8% 100%)" }}
+        aria-hidden="true"
+      />
 
-      <div className="border p-6 space-y-1">
-        <p className="text-2xl font-bold">{author.name}</p>
-        <p className="text-muted-foreground">{author.title}</p>
+      {/* Diagonal grid lines */}
+      <div
+        className="absolute inset-0 z-0 opacity-[.05] pointer-events-none"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(135deg, var(--paper) 0 1px, transparent 1px 38px)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Ghost number */}
+      <span
+        className="absolute right-[-1.5rem] bottom-[-3.2rem] font-display text-[var(--paper)] z-[1] pointer-events-none select-none leading-[.8]"
+        style={{ fontSize: "clamp(7rem,22vw,15rem)", opacity: 0.06 }}
+        aria-hidden="true"
+      >
+        00
+      </span>
+
+      {/* Main content */}
+      <div className="relative z-[2] flex-1 flex items-center py-12">
+        <div className="max-w-[var(--container)] mx-auto px-7 w-full">
+          <div className="max-w-[680px]">
+            <p className="eyebrow text-[var(--accent)] mb-2">
+              Portfolio — {author.title}
+            </p>
+
+            <h1
+              className="font-display text-[var(--paper)] my-4 uppercase"
+              style={{ fontSize: "clamp(3.6rem,9vw,7.2rem)", lineHeight: 0.92 }}
+            >
+              {author.name.split(" ").map((word, i) => (
+                <span
+                  key={i}
+                  className={`block ${i > 0 ? "text-[var(--accent)]" : ""}`}
+                >
+                  {word.toUpperCase()}
+                </span>
+              ))}
+            </h1>
+
+            <p
+              className="text-[var(--muted-light)] leading-relaxed mb-7 max-w-[520px]"
+              style={{ fontSize: "1.08rem" }}
+            >
+              {author.bio}
+            </p>
+
+            <p className="flex items-center gap-2 font-label font-semibold tracking-[.04em] uppercase text-[.82rem] text-[var(--paper)] mb-8">
+              <span className="status-dot" />
+              Available for new projects
+            </p>
+
+            <div className="flex flex-wrap gap-3 items-center">
+              <Pill href="/#projects" variant="accent" className="group">
+                View Projects <PillArrow />
+              </Pill>
+              <Pill href="/#contact" variant="outline" className="border-[var(--line-dark)] text-[var(--paper)] hover:border-[var(--accent)] hover:text-[var(--accent)]">
+                Get in Touch <PillArrow />
+              </Pill>
+              {author.resumeUrl && (
+                <Pill href={author.resumeUrl} variant="dark" external>
+                  Resume ↓
+                </Pill>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div className="border p-6">
-        <p>{author.bio}</p>
-      </div>
+      {/* Featured project strip */}
+      {featured.length > 0 && (
+        <div className="relative z-[2] border-t border-[var(--line-dark)] bg-[rgba(0,0,0,.35)]">
+          <div className="max-w-[var(--container)] mx-auto px-7 flex items-center gap-5 py-4 flex-wrap">
+            <span className="font-label font-bold tracking-[.14em] uppercase text-[.74rem] text-[var(--muted-light)] flex-shrink-0">
+              Featured
+            </span>
+            <div className="flex gap-2 flex-wrap">
+              {featured.map((project) => (
+                <a
+                  key={project.slug}
+                  href={`/projects/${project.slug}`}
+                  className="font-label font-bold text-[.82rem] tracking-[.04em] border border-[var(--line-dark)] rounded-lg px-4 py-2 text-[var(--muted-light)] transition-all duration-200 hover:text-[var(--paper)] hover:border-[var(--paper)]"
+                >
+                  {project.title.slice(0, 12)}
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
-      <div className="flex gap-4">
-        <Link href="/#projects">
-          <button className="border px-4 py-2">View Projects</button>
-        </Link>
-        <a href={author.resumeUrl} target="_blank" rel="noopener noreferrer">
-          <button className="border px-4 py-2">Resume</button>
-        </a>
-      </div>
-
-      <div className="h-48 border flex items-center justify-center text-muted-foreground text-sm">
-        [ Hero Image / Gameplay Reel Placeholder ]
-      </div>
+      <FilmStrip />
     </section>
   );
 }
 
 
 ===== components/sections/Projects.tsx =====
+"use client";
+
+import { useState } from "react";
 import { getProjects } from "@/lib/projects";
-import { getImageDimensions } from "@/lib/imageDimensions";
-import { RadialProjectGrid } from "@/components/project/RadialProjectGrid";
+import { ProjectCard } from "@/components/project/ProjectCard";
+import { TagLabel } from "@/components/ui/TagLabel";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+import { Section } from "@/components/ui/Section";
+import { Pill, PillArrow } from "@/components/ui/Pill";
 
-export async function Projects() {
+export function Projects() {
+  const [showAll, setShowAll] = useState(false);
   const allProjects = getProjects();
-
-  const dimensions = await Promise.all(
-    allProjects.map((p) => getImageDimensions(p.thumbnail))
-  );
-
-  const items = allProjects.map((project, i) => ({
-    project,
-    ratio: dimensions[i].ratio,
-  }));
+  const featured = allProjects.filter((p) => p.featured).slice(0, 3);
+  const rest = allProjects.filter((p) => !featured.includes(p));
+  const visible = showAll ? allProjects : featured;
+  const hasMore = rest.length > 0;
 
   return (
-    <section id="projects" className="border p-8 space-y-6">
-      <h2>Projects</h2>
+    <Section id="projects" data-index="01" pattern="light" cornerSlice="dark" className="py-28">
+      <div className="max-w-[var(--container)] mx-auto px-7">
+        <RevealOnScroll className="mb-10">
+          <TagLabel word="Projects" num="01" />
+          <h2 className="section-title text-[var(--ink)]">Shipped &amp; in progress</h2>
+          <p className="text-[var(--muted)] leading-relaxed max-w-[560px] mt-2">
+            Games, tools, and systems — spanning gameplay programming, editor tooling, and performance engineering.
+          </p>
+        </RevealOnScroll>
 
-      <RadialProjectGrid items={items} />
-    </section>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {visible.map((project) => (
+            <RevealOnScroll key={project.slug}>
+              <ProjectCard project={project} />
+            </RevealOnScroll>
+          ))}
+        </div>
+
+        {hasMore && (
+          <div className="flex justify-center mt-12">
+            <Pill
+              variant="dark"
+              onClick={() => setShowAll((v) => !v)}
+              className="group"
+            >
+              {showAll ? "Show Less" : "View All Projects"} <PillArrow />
+            </Pill>
+          </div>
+        )}
+      </div>
+    </Section>
   );
 }
 
+
 ===== components/sections/Skills.tsx =====
 import { skills } from "@/data/skills";
+import { Section } from "@/components/ui/Section";
+import { TagLabel } from "@/components/ui/TagLabel";
+import { Chip } from "@/components/ui/Chip";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Skills() {
-  return (
-    <section id="skills" className="border p-8 space-y-6">
-      <h2>Skills</h2>
+  // Split categories: first two in left column with chips, rest in the dark card
+  const chipCategories = skills.slice(0, 2);
+  const cardCategories = skills.slice(2);
 
-      <div className="space-y-4">
-        {skills.map((category) => (
-          <div key={category.category} className="border p-4 space-y-3">
-            <p className="font-semibold">{category.category}</p>
-            <div className="flex flex-wrap gap-2">
-              {category.skills.map((skill) => (
-                <span key={skill.name} className="border px-3 py-1 text-sm">
-                  {skill.name}
-                </span>
+  return (
+    <Section id="skills" data-index="03" pattern="light" cornerSlice="dark" className="py-28">
+      <div className="max-w-[var(--container)] mx-auto px-7">
+        <RevealOnScroll className="mb-10">
+          <TagLabel word="Skills" num="03" />
+          <h2 className="section-title text-[var(--ink)]">What I bring to a team</h2>
+          <p className="text-[var(--muted)] leading-relaxed max-w-[560px] mt-2">
+            Core technologies and the tools I rely on day to day.
+          </p>
+        </RevealOnScroll>
+
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-16">
+          {/* Left: chip categories */}
+          <RevealOnScroll>
+            {chipCategories.map((category) => (
+              <div key={category.category} className="mb-8">
+                <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--muted)] mb-4">
+                  {category.category}
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {category.skills.map((skill) => (
+                    <Chip key={skill.name}>{skill.name}</Chip>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </RevealOnScroll>
+
+          {/* Right: dark skill card */}
+          <RevealOnScroll>
+            <div
+              className="bg-[var(--black)] text-[var(--paper)] rounded-[8px] p-8"
+              style={{ clipPath: "polygon(0 0,100% 0,100% 92%,90% 100%,0 100%)" }}
+            >
+              {cardCategories.map((category) => (
+                <div key={category.category} className="mb-6 last:mb-0">
+                  <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-4">
+                    {category.category}
+                  </h4>
+                  {category.skills.map((skill) => (
+                    <div
+                      key={skill.name}
+                      className="flex justify-between items-center py-3 border-b border-[var(--line-dark)] last:border-0 font-label"
+                    >
+                      <span className="font-semibold text-[.95rem]">{skill.name}</span>
+                    </div>
+                  ))}
+                </div>
               ))}
             </div>
-          </div>
-        ))}
+          </RevealOnScroll>
+        </div>
       </div>
-    </section>
+    </Section>
   );
 }
 
@@ -1395,21 +1841,213 @@ function Button({
 export { Button, buttonVariants }
 
 
-===== components/ui/Section.tsx =====
-import type { ReactNode } from "react";
+===== components/ui/Chip.tsx =====
+import { cn } from "@/lib/utils";
 
-interface SectionProps {
-  title?: string;
-  children: ReactNode;
+interface ChipProps {
+  children: React.ReactNode;
   className?: string;
 }
 
-export function Section({ title, children, className = "" }: SectionProps) {
+export function Chip({ children, className }: ChipProps) {
   return (
-    <section className={`border p-8 space-y-4 ${className}`}>
-      {title && <h2>{title}</h2>}
+    <span
+      className={cn(
+        "inline-block font-label font-semibold tracking-[.04em] uppercase text-[.72rem]",
+        "px-[.7rem] py-[.35rem] border border-[var(--line)] rounded-[3px] text-[var(--muted)]",
+        className
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+
+===== components/ui/FilmStrip.tsx =====
+"use client";
+
+import { useEffect, useRef } from "react";
+
+export function FilmStrip() {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!ref.current) return;
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 80; i++) {
+      const s = document.createElement("span");
+      frag.appendChild(s);
+    }
+    ref.current.appendChild(frag);
+  }, []);
+
+  return <div ref={ref} className="filmstrip" aria-hidden="true" />;
+}
+
+
+===== components/ui/Pill.tsx =====
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
+
+interface PillProps {
+  children: ReactNode;
+  variant?: "accent" | "dark" | "outline";
+  href?: string;
+  onClick?: () => void;
+  className?: string;
+  external?: boolean;
+}
+
+const variantClasses = {
+  accent:  "bg-[var(--accent)] text-[var(--black)] hover:bg-[var(--accent-deep)]",
+  dark:    "bg-[var(--black)] text-[var(--paper)] hover:shadow-[0_0_0_2px_var(--accent)_inset]",
+  outline: "bg-transparent border-2 border-current hover:border-[var(--accent)] hover:text-[var(--accent)]",
+};
+
+const baseClasses =
+  "inline-flex items-center gap-2 font-label font-bold uppercase tracking-[.06em] text-[.85rem] px-6 py-3 rounded-full transition-all duration-200 ease-[var(--ease)] whitespace-nowrap hover:-translate-y-0.5";
+
+export function Pill({
+  children,
+  variant = "accent",
+  href,
+  onClick,
+  className,
+  external = false,
+}: PillProps) {
+  const classes = cn(baseClasses, variantClasses[variant], className);
+
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className={classes}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      >
+        {children}
+      </Link>
+    );
+  }
+
+  return (
+    <button onClick={onClick} className={classes}>
+      {children}
+    </button>
+  );
+}
+
+export function PillArrow() {
+  return (
+    <span className="text-[1.05em] transition-transform duration-200 group-hover:translate-x-0.5">
+      →
+    </span>
+  );
+}
+
+
+===== components/ui/RevealOnScroll.tsx =====
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
+
+export function RevealOnScroll({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("is-visible");
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry], obs) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className={`reveal ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+
+===== components/ui/Section.tsx =====
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+interface SectionProps {
+  id?: string;
+  children: ReactNode;
+  className?: string;
+  dark?: boolean;
+  pattern?: "light" | "dark" | "none";
+  cornerSlice?: "dark" | "accent" | "none";
+  "data-index"?: string;
+}
+
+export function Section({
+  id,
+  children,
+  className,
+  dark = false,
+  pattern = "none",
+  cornerSlice = "none",
+  "data-index": dataIndex,
+}: SectionProps) {
+  return (
+    <section
+      id={id}
+      data-index={dataIndex}
+      className={cn(
+        "relative",
+        dark && "bg-[var(--black)] text-[var(--paper)]",
+        pattern === "light" && "bg-pattern-light",
+        pattern === "dark" && "bg-pattern-dark",
+        className
+      )}
+    >
+      {cornerSlice !== "none" && (
+        <div
+          className={cn(
+            "corner-slice",
+            cornerSlice === "dark" && "corner-slice-dark",
+            cornerSlice === "accent" && "corner-slice-accent"
+          )}
+          aria-hidden="true"
+        />
+      )}
       {children}
     </section>
+  );
+}
+
+===== components/ui/TagLabel.tsx =====
+interface TagLabelProps {
+  word: string;
+  num: string;
+}
+
+export function TagLabel({ word, num }: TagLabelProps) {
+  return (
+    <div className="tag-label">
+      <span className="tag-word">{word}</span>
+      <span className="tag-num">{num}</span>
+    </div>
   );
 }
 
@@ -1446,7 +2084,7 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     slug: "this-is-blast-clone",
-    title: "This-Is-Blast!-Clone",
+    title: "This Is Blast! Clone",
     subtitle: "A 3D block-based puzzle shooter",
     featured: true,
     order: 1,
@@ -1482,6 +2120,10 @@ export const projects: Project[] = [
         caption: "Level 16",
       },
       {
+        image: "/images/projects/thisisblast/Level16WithGuide.jpg",
+        caption: "Connected Shooter Type Tutorial",
+      },
+      {
         image: "/images/projects/thisisblast/Level17.jpg",
         caption: "Level 17",
       },
@@ -1495,6 +2137,11 @@ export const projects: Project[] = [
         type: "video",
         url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
         caption: "Level 17 gameplay",
+      },
+      {
+        type: "youtube",
+        url: "1WTmm501YAIn5FYw4fGZttcogTjcHBAsW",
+        caption: "Level 1-20 gameplay",
       },
     ],
 
@@ -1535,12 +2182,14 @@ export const projects: Project[] = [
     engine: "Unity",
     languages: ["C#"],
     technologies: [
-      { name: "Unity", category: "Engine" },
-      { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
+      { name: "Particle System", category: "Package" },
+      { name: "Editor Scripting", category: "Tool" },
+      { name: "Unity UI (UGUI)", category: "Tool" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
+      principles:["SOLID", "OOP"],
       patterns: ["Observer", "Object Pooling"],
     },
 
@@ -1559,7 +2208,7 @@ export const projects: Project[] = [
       },
       {
         category: "Gameplay",
-        items: ["Implemented core mechanics of the game"],
+        items: ["Built a vertical slice clone containing first 20 levels of This Is Blast! game"],
       },
     ],
 
@@ -1606,7 +2255,7 @@ export const projects: Project[] = [
           },
           {
             image: "/images/projects/thisisblast/EditorToolSnapshot.png",
-            caption: "Level Editow Window",
+            caption: "Level Editor Window",
           },
           {
             image: "/images/projects/thisisblast/ShooterPalette.png",
@@ -1627,13 +2276,13 @@ export const projects: Project[] = [
       },
     },
 
-    disclaimer: "This is an assessment given by game studio to test.",
+    disclaimer: "This is an assessment given by game studio for testing.",
   },
 
   // Dynamic Inventory System
   {
     slug: "dynamic-inventory-system",
-    title: "Dynamic-Inventory-System",
+    title: "Dynamic Inventory System",
     subtitle: "A Gameplay System",
     featured: true,
     order: 2,
@@ -1643,7 +2292,9 @@ export const projects: Project[] = [
 
     thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
     cover: "/images/projects/inventorysystem/inventory-system-preview.png",
-    videos: [{ type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" }],
+    videos: [
+      { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
+    ],
 
     overview:
       "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
@@ -1665,16 +2316,16 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
+      { name: "Unity UI (UGUI)", category: "Tool" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID"],
-      patterns: ["Observer", "Object Pooling"],
+      principles: ["SOLID", "OOP"],
+      patterns: ["Observer", "Object Pooling", "MVP"],
     },
 
     // Team
@@ -1686,19 +2337,9 @@ export const projects: Project[] = [
     contributions: [
       {
         category: "Gameplay",
-        items: ["Implemented core mechanics of the game"],
+        items: ["Implemented core mechanics"],
       },
     ],
-
-    // Engineering
-    challenges: [
-      {
-        challenge: "",
-        action: "",
-        result: "",
-      },
-    ],
-    lessonsLearned: ["", ""],
 
     // Timeline
     duration: {
@@ -1708,7 +2349,7 @@ export const projects: Project[] = [
 
     codeSamples: [
       {
-        title: "Gameplay Mechanic",
+        title: "Gameplay System",
         description: "Inventory System",
         files: [
           {
@@ -1763,7 +2404,8 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Gameplay Mechanic",
 
-    thumbnail: "/images/projects/interactionsystem/interaction-system-preview.png",
+    thumbnail:
+      "/images/projects/interactionsystem/interaction-system-preview.png",
     cover: "/images/projects/interactionsystem/interaction-system-preview.png",
     videos: [
       { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
@@ -1786,7 +2428,7 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
@@ -1858,7 +2500,7 @@ export const projects: Project[] = [
   // Twisted Attraction
   {
     slug: "twisted-attraction",
-    title: "Twisted-Attraction",
+    title: "Twisted Attraction",
     subtitle: "A 2D Horror Sidescroller",
     featured: true,
     order: 4,
@@ -1866,7 +2508,8 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Game",
 
-    thumbnail: "/images/projects/twistedattraction/twistedattraction-preview.png",
+    thumbnail:
+      "/images/projects/twistedattraction/twistedattraction-preview.png",
     cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
 
     overview:
@@ -1885,11 +2528,11 @@ export const projects: Project[] = [
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
+      { name: "Input System", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID"],
-      patterns: ["Observer", "Object Pooling"],
+      principles: ["OOP"],
+      patterns: ["Singleton"],
     },
 
     // Team
@@ -1901,7 +2544,7 @@ export const projects: Project[] = [
       { name: "Vangame", role: "Character and enemy art" },
       { name: "Scinnahun", role: "Background, props and UI art" },
       { name: "Mao_dev", role: "Music" },
-      { name: " Sofia Olivero", role: " Music and SFX" },
+      { name: "Sofia Olivero", role: "Music and SFX" },
     ],
 
     // My Role
@@ -1910,8 +2553,8 @@ export const projects: Project[] = [
       {
         category: "Gameplay",
         items: [
-          "Implemented characer movement",
-          "Implented inventory and interaction system",
+          "Implemented character movement",
+          "Implemented inventory and interaction system",
         ],
       },
     ],
@@ -1921,6 +2564,11 @@ export const projects: Project[] = [
       start: "2025-10",
       end: "2025-10",
     },
+
+    lessonsLearned: [
+      "Learned how to collaborate effectively under tight jam deadlines.",
+      "Gained experience coordinating across art, music, and programming disciplines in a remote team.",
+    ],
 
     // Links
     links: {
@@ -1962,7 +2610,7 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 2020.3 LTS",
     languages: ["C#"],
     technologies: [
       { name: "Cinemachine", category: "Package" },
@@ -1982,7 +2630,7 @@ export const projects: Project[] = [
     contributions: [
       {
         category: "Gameplay",
-        items: ["Implemented core mechanic gravity shift"],
+        items: ["Prototyped gravity shift"],
       },
     ],
 
@@ -2044,17 +2692,21 @@ export const projects: Project[] = [
     platforms: [{ name: "HTML5" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
-      { name: "Cinemachine", category: "Package" },
+      { name: "Cinemachine 3", category: "Package" },
       { name: "Input System", category: "Package" },
-      { name: "Unity Version COntrol", category: "Collaboration" },
+      { name: "Unity Version Control", category: "Collaboration" },
     ],
     architecture: {
       principles: ["OOP"],
-      patterns: ["StateMachine"],
+      patterns: ["StateMachine", "Singleton"],
     },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
     // My Role
     roles: ["Gameplay Programmer"],
@@ -2062,9 +2714,9 @@ export const projects: Project[] = [
       {
         category: "Gameplay",
         items: [
-          "Third-person player movement using Cinemachine and Unity's Input System.",
-          "Player Interaction System for picking up items.",
-          "Enemy behaviour which contains patrol and chase behvaiour and uses raycast based detection to detect player.",
+          "Implemented Third-person player movement using Cinemachine and Unity's Input System.",
+          "Implemented Player Interaction System for picking up items.",
+          "Implemented Enemy behaviour which contains patrol and chase behaviour and uses raycast based detection to detect player.",
         ],
       },
     ],
@@ -2098,16 +2750,46 @@ export const projects: Project[] = [
     cover: "/images/projects/project-preview-placeholder.png",
 
     screenshots: [
-      { image: "/images/projects/realfit/screenshot-1.jpg", caption: "Register Screen" },
-      { image: "/images/projects/realfit/screenshot-2.png", caption: "Food Dairy Screen" },
-      { image: "/images/projects/realfit/screenshot-3.jpg", caption: "BMR Result Screen" },
-      { image: "/images/projects/realfit/screenshot-4.jpg", caption: "Home Screen" },
-      { image: "/images/projects/realfit/screenshot-5.jpg", caption: "Fitness Trackers" },
-      { image: "/images/projects/realfit/screenshot-6.jpg", caption: "Excercise Preferences Configuration" },
-      { image: "/images/projects/realfit/screenshot-7.jpg", caption: "Food Selection" },
-      { image: "/images/projects/realfit/screenshot-8.jpg", caption: "Diet Nuitrition Brief Screen" },
-      { image: "/images/projects/realfit/screenshot-9.jpg", caption: "AI Recommended Meals" },
-      { image: "/images/projects/realfit/screenshot-10.jpg", caption: "Exercise Screen" },
+      {
+        image: "/images/projects/realfit/screenshot-1.jpg",
+        caption: "Register Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-2.png",
+        caption: "Food Dairy Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-3.jpg",
+        caption: "BMR Result Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-4.jpg",
+        caption: "Home Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-5.jpg",
+        caption: "Fitness Trackers",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-6.jpg",
+        caption: "Exercise Preferences Configuration",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-7.jpg",
+        caption: "Food Selection",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-8.jpg",
+        caption: "Diet Nutrition Brief Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-9.jpg",
+        caption: "AI Recommended Meals",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-10.jpg",
+        caption: "Exercise Screen",
+      },
     ],
 
     overview:
@@ -2125,6 +2807,7 @@ export const projects: Project[] = [
       { name: "Custom Backend API", category: "Third Party API" },
       { name: "Google REST API", category: "Third Party API" },
       { name: "DOTween", category: "Package" },
+      { name: "Github Desktop", category: "Tool" },
       { name: "Responsive UI Design", category: "Design" },
     ],
     architecture: {
@@ -2144,7 +2827,7 @@ export const projects: Project[] = [
           "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
           "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
           "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
-          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience."
+          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience.",
         ],
       },
     ],
@@ -2153,9 +2836,11 @@ export const projects: Project[] = [
     challenges: [
       {
         challenge:
-          "Integrating Google's MoveNet for real-time pose detection in Unity while maintaining smooth performance across Android and iOS devices. Ensuring low-latency feedback during workouts.",
-        action: "Optimized both Unity rendering and TensorFlow Lite inference.",
-        result: "Smooth performance",
+          "Build size was high due to unoptimized texture import settings and high-quality sprite assets.",
+        action:
+          "Optimized Unity texture import settings by configuring platform-specific Texture Overrides, using ASTC compression for Android and iOS, disabling unnecessary mipmaps, and selecting appropriate compression quality for sprite assets.",
+        result:
+          "Reduced build size and texture memory usage while maintaining visual quality.",
       },
     ],
 
@@ -2199,6 +2884,10 @@ export const projects: Project[] = [
 
     // My Role
     roles: ["Game Programmer Intern"],
+    teamSize: 4,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Game Programmer Intern" },
+    ],
     contributions: [
       {
         category: "Game Programmer",
@@ -2232,11 +2921,8 @@ export const projects: Project[] = [
     lessonsLearned: [
       "Learned how to collaborate with designers and QA Testers effectively.",
     ],
-
-    // Instead, focus on your responsibilities, the technologies you used, and the engineering challenges you solved.
   },
 ];
-
 
 ===== data/skills.ts =====
 import type { SkillCategory } from "@/types/types";
@@ -2291,84 +2977,6 @@ export const skills: SkillCategory[] = [
   },
 ];
 
-===== lib/imageDimensions.ts =====
-import fs from "fs/promises";
-import path from "path";
-import { imageSize } from "image-size";
-
-export interface ImageDimensions {
-  width: number;
-  height: number;
-  ratio: number; // width / height
-}
-
-const FALLBACK: ImageDimensions = { width: 16, height: 9, ratio: 16 / 9 };
-
-export async function getImageDimensions(publicPath: string): Promise<ImageDimensions> {
-  try {
-    const fullPath = path.join(process.cwd(), "public", publicPath);
-    const buffer = await fs.readFile(fullPath);
-    const dimensions = imageSize(buffer);
-
-    if (!dimensions.width || !dimensions.height) return FALLBACK;
-
-    return {
-      width: dimensions.width,
-      height: dimensions.height,
-      ratio: dimensions.width / dimensions.height,
-    };
-  } catch {
-    return FALLBACK;
-  }
-}
-
-
-===== lib/packGrid.ts =====
-export interface PackInput {
-  slug: string;
-  ratio: number; // width / height
-  featured: boolean;
-}
-
-export interface PackedTile {
-  slug: string;
-  colSpan: number;
-  rowSpan: number;
-}
-
-const GRID_COLUMNS = 12;
-const BASE_ROW_UNIT = 60; // px, matches grid-auto-rows in the component
-
-const FEATURED_COL_SPAN = 6; // half the grid width
-const REGULAR_COL_SPAN = 3; // quarter the grid width
-
-/**
- * Computes col/row spans for each project tile so that:
- * - featured tiles are placed first, larger (FEATURED_COL_SPAN wide)
- * - regular tiles fill remaining space at a smaller fixed width
- * - every tile's row-span is derived from its real image aspect ratio,
- *   so the image area never crops and never leaves extra blank space
- *   (the card's shape always matches the image's shape)
- */
-export function packProjects(items: PackInput[]): PackedTile[] {
-  return items.map((item) => {
-    const colSpan = item.featured ? FEATURED_COL_SPAN : REGULAR_COL_SPAN;
-    const colWidthUnits = colSpan; // 1 grid column ~= 1 unit of width for ratio math
-
-    // image height in row-units, given its width in col-units and real aspect ratio
-    const heightUnits = colWidthUnits / item.ratio;
-    const rowSpan = Math.max(1, Math.round(heightUnits));
-
-    return { slug: item.slug, colSpan, rowSpan };
-  });
-}
-
-export const PACK_CONFIG = {
-  columns: GRID_COLUMNS,
-  rowUnit: BASE_ROW_UNIT,
-};
-
-
 ===== lib/projects.ts =====
 import { projects } from "@/data/projects";
 import type { Project } from "@/types";
@@ -2385,231 +2993,6 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-
-===== lib/radialPack.ts =====
-export interface RadialInput {
-  slug: string;
-  ratio: number; // width / height
-  featured: boolean;
-}
-
-export interface RadialBox {
-  slug: string;
-  left: number;
-  top: number;
-  width: number;
-  height: number; // total card height = imageHeight + detailsHeight
-  imageHeight: number;
-  detailsHeight: number;
-  maxHoverScale: number;
-  featured: boolean;
-}
-
-interface InternalBox {
-  slug: string;
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
-  width: number;
-  height: number;
-  imageHeight: number;
-  detailsHeight: number;
-  featured: boolean;
-}
-
-// Target AREA (px^2) for the IMAGE portion only, per role. The details
-// block height is added on top of this afterward, so featured cards stay
-// visually bigger overall regardless of their own image's aspect ratio.
-const FEATURED_IMAGE_AREA = 64000; // e.g. ~290 x 220
-const REGULAR_IMAGE_AREA = 22000; // e.g. ~165 x 135
-
-const FEATURED_DETAILS_HEIGHT = 92;
-const REGULAR_DETAILS_HEIGHT = 56;
-
-const GAP = 18;
-const MAX_HOVER_SCALE = 1.15;
-const HOVER_STEP = 0.01;
-const HOVER_PAD = 4;
-
-// Golden angle, used to scatter placement order so items don't align into
-// visible rings/rows — this is what breaks the "looks like a grid" effect.
-const GOLDEN_ANGLE = 137.50776;
-
-function overlaps(a: InternalBox, b: InternalBox, pad: number): boolean {
-  return !(
-    a.right + pad < b.left ||
-    a.left - pad > b.right ||
-    a.bottom + pad < b.top ||
-    a.top - pad > b.bottom
-  );
-}
-
-function dimsFor(ratio: number, targetImageArea: number, detailsHeight: number) {
-  // image area = width * imageHeight = (imageHeight * ratio) * imageHeight
-  const imageHeight = Math.sqrt(targetImageArea / ratio);
-  const width = imageHeight * ratio;
-  const height = imageHeight + detailsHeight;
-  return { width, imageHeight, detailsHeight, height };
-}
-
-function findPlacement(
-  width: number,
-  height: number,
-  centerX: number,
-  centerY: number,
-  placed: InternalBox[],
-  startAngleDeg: number
-): { left: number; top: number } {
-  if (placed.length === 0) {
-    return { left: centerX - width / 2, top: centerY - height / 2 };
-  }
-
-  for (let radius = 10; radius < 1400; radius += 4) {
-    for (let step = 0; step < 90; step++) {
-      const angleDeg = (startAngleDeg + step * 4) % 360;
-      const angle = (Math.PI / 180) * angleDeg;
-      const left = centerX + radius * Math.cos(angle) - width / 2;
-      const top = centerY + radius * Math.sin(angle) * 0.82 - height / 2;
-      const candidate: InternalBox = {
-        slug: "",
-        left,
-        top,
-        right: left + width,
-        bottom: top + height,
-        width,
-        height,
-        imageHeight: 0,
-        detailsHeight: 0,
-        featured: false,
-      };
-      const collides = placed.some((box) => overlaps(candidate, box, GAP));
-      if (!collides) return { left, top };
-    }
-  }
-
-  const maxRight = Math.max(...placed.map((b) => b.right), centerX);
-  return { left: maxRight + GAP, top: centerY - height / 2 };
-}
-
-function computeMaxHoverScale(box: InternalBox, all: InternalBox[]): number {
-  const cx = (box.left + box.right) / 2;
-  const cy = (box.top + box.bottom) / 2;
-  let safeScale = 1.0;
-
-  for (let s = 1.0; s <= MAX_HOVER_SCALE + HOVER_STEP; s += HOVER_STEP) {
-    const w = box.width * s;
-    const h = box.height * s;
-    const test: InternalBox = {
-      slug: "",
-      left: cx - w / 2,
-      top: cy - h / 2,
-      right: cx + w / 2,
-      bottom: cy + h / 2,
-      width: w,
-      height: h,
-      imageHeight: 0,
-      detailsHeight: 0,
-      featured: false,
-    };
-    const collides = all.some(
-      (other) => other !== box && overlaps(test, other, HOVER_PAD)
-    );
-    if (collides) break;
-    safeScale = s;
-  }
-
-  return Math.min(safeScale, MAX_HOVER_SCALE);
-}
-
-/**
- * Places featured items first, centered as a cluster, then radially places
- * regular items outward around them. Each card's IMAGE area is fixed per
- * role (featured vs regular) so featured items are always visually larger
- * regardless of their own image's aspect ratio. A fixed-height details
- * block is appended below the image, and collision detection accounts for
- * the full card height (image + details), not just the image.
- */
-export function packRadial(
-  items: RadialInput[],
-  centerX: number,
-  centerY: number
-): RadialBox[] {
-  const featured = items.filter((i) => i.featured);
-  const regular = items.filter((i) => !i.featured);
-
-  const placed: InternalBox[] = [];
-  let angleCursor = 0;
-
-  function placeItem(
-    item: RadialInput,
-    targetImageArea: number,
-    detailsHeight: number
-  ) {
-    const { width, imageHeight, height } = dimsFor(
-      item.ratio,
-      targetImageArea,
-      detailsHeight
-    );
-    const startAngle = (angleCursor * GOLDEN_ANGLE) % 360;
-    angleCursor++;
-    const { left, top } = findPlacement(
-      width,
-      height,
-      centerX,
-      centerY,
-      placed,
-      startAngle
-    );
-    placed.push({
-      slug: item.slug,
-      left,
-      top,
-      right: left + width,
-      bottom: top + height,
-      width,
-      height,
-      imageHeight,
-      detailsHeight,
-      featured: item.featured,
-    });
-  }
-
-  featured.forEach((item) =>
-    placeItem(item, FEATURED_IMAGE_AREA, FEATURED_DETAILS_HEIGHT)
-  );
-  regular.forEach((item) =>
-    placeItem(item, REGULAR_IMAGE_AREA, REGULAR_DETAILS_HEIGHT)
-  );
-
-  return placed.map((box) => ({
-    slug: box.slug,
-    left: box.left,
-    top: box.top,
-    width: box.width,
-    height: box.height,
-    imageHeight: box.imageHeight,
-    detailsHeight: box.detailsHeight,
-    featured: box.featured,
-    maxHoverScale: computeMaxHoverScale(box, placed),
-  }));
-}
-
-export function getBoundingSize(boxes: RadialBox[]) {
-  if (boxes.length === 0) return { width: 0, height: 0 };
-
-  const minLeft = Math.min(...boxes.map((b) => b.left));
-  const maxRight = Math.max(...boxes.map((b) => b.left + b.width));
-  const minTop = Math.min(...boxes.map((b) => b.top));
-  const maxBottom = Math.max(...boxes.map((b) => b.top + b.height));
-
-  return {
-    width: maxRight - minLeft,
-    height: maxBottom - minTop,
-    offsetX: -minLeft,
-    offsetY: -minTop,
-  };
-}
 
 ===== lib/shiki.ts =====
 import { createHighlighter } from "shiki";

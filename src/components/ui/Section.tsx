@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 interface SectionProps {
   id?: string;
+  title?: string;                 // ← add this
   children: ReactNode;
   className?: string;
   dark?: boolean;
@@ -13,6 +14,7 @@ interface SectionProps {
 
 export function Section({
   id,
+  title,                          // ← add this
   children,
   className,
   dark = false,
@@ -42,6 +44,7 @@ export function Section({
           aria-hidden="true"
         />
       )}
+      {title && <h2 className="section-title">{title}</h2>}   {/* ← add this */}
       {children}
     </section>
   );
