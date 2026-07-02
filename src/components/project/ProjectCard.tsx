@@ -1,10 +1,10 @@
-import Link from "next/link";
-import Image from "next/image";
-import { Chip } from "@/components/ui/Chip";
-import type { Project } from "@/types";
+import Link from "next/link"
+import Image from "next/image"
+import { Chip } from "@/components/ui/Chip"
+import type { Project } from "@/types"
 
 interface ProjectCardProps {
-  project: Project;
+  project: Project
 }
 
 // Cycle through gradient backgrounds for cards without a thumbnail
@@ -13,30 +13,23 @@ const gradients = [
   "linear-gradient(135deg,#241515,#0b0b0c 60%)",
   "linear-gradient(135deg,#15212a,#0b0b0c 60%)",
   "linear-gradient(135deg,#1f1c0e,#0b0b0c 60%)",
-];
+]
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const gradient = gradients[project.order % gradients.length];
+  const gradient = gradients[project.order % gradients.length]
   const initials = project.title
     .split(/[\s-]/)
     .slice(0, 2)
     .map((w) => w[0])
     .join("")
-    .toUpperCase();
+    .toUpperCase()
 
-  const startDate = project.duration?.start ?? "";
+  const startDate = project.duration?.start ?? ""
 
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="block text-[var(--ink)] group"
-      style={{ transition: "transform .3s var(--ease)" }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.transform = "translateY(-5px)";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
-      }}
+      className="group block text-[var(--ink)] transition-transform duration-300 hover:-translate-y-[5px]"
     >
       {/* Thumbnail */}
       <div
@@ -49,12 +42,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         }}
       >
         {project.thumbnail && !project.thumbnail.includes("placeholder") ? (
-          <Image
-            src={project.thumbnail}
-            alt={project.title}
-            fill
-            className="object-contain"
-          />
+          <Image src={project.thumbnail || "/placeholder.svg"} alt={project.title} fill className="object-contain" />
         ) : (
           <span
             className="absolute inset-0 flex items-center justify-center font-display text-[4.6rem]"
@@ -66,37 +54,33 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
 
         {/* Initials badge */}
-        <span className="absolute top-3.5 left-3.5 w-10 h-10 bg-[var(--black)] rounded-[5px] flex items-center justify-center font-display text-[.85rem] text-[var(--paper)] z-[2]">
+        <span className="absolute top-3.5 left-3.5 z-[2] flex h-10 w-10 items-center justify-center rounded-[5px] bg-[var(--black)] font-display text-[.85rem] text-[var(--paper)]">
           GP
         </span>
 
         {/* Status flag */}
-        <span className="absolute top-3.5 right-3.5 z-[2] font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-2.5 py-1 rounded-[3px] bg-[var(--accent)] text-[var(--black)]">
+        <span className="font-label absolute top-3.5 right-3.5 z-[2] rounded-[3px] bg-[var(--accent)] px-2.5 py-1 text-[.68rem] font-bold tracking-[.05em] uppercase text-[var(--black)]">
           {project.status}
         </span>
       </div>
 
       {/* Metadata */}
       <div className="pt-4">
-        <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
-          {startDate && (
-            <span className="font-label font-bold text-[.92rem] text-[var(--ink)]">
-              {startDate}
-            </span>
-          )}
+        <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
+          {startDate && <span className="font-label text-[.92rem] font-bold text-[var(--ink)]">{startDate}</span>}
           {project.roles[0] && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.68rem] px-2 py-[.28rem] rounded-[3px] bg-[var(--ink)] text-[var(--paper)]">
+            <span className="font-label rounded-[3px] bg-[var(--ink)] px-2 py-[.28rem] text-[.68rem] font-bold tracking-[.04em] uppercase text-[var(--paper)]">
               {project.roles[0]}
             </span>
           )}
         </div>
 
-        <h3 className="font-sans font-semibold text-[1.04rem] leading-snug text-[var(--ink)] mb-2 uppercase tracking-normal">
+        <h3 className="mb-2 font-sans text-[1.04rem] font-semibold uppercase leading-snug tracking-normal text-[var(--ink)]">
           {project.title}
           {project.subtitle && ` — ${project.subtitle}`}
         </h3>
 
-        <p className="font-label font-semibold tracking-[.03em] uppercase text-[.74rem] text-[var(--muted)] mb-2.5">
+        <p className="font-label mb-2.5 text-[.74rem] font-semibold tracking-[.03em] uppercase text-[var(--muted)]">
           {[...project.languages, project.engine].join(" · ")}
         </p>
 
@@ -109,19 +93,19 @@ export function ProjectCard({ project }: ProjectCardProps) {
           ))}
         </div>
 
-        <div className="flex gap-3.5 flex-wrap mt-3">
+        <div className="mt-3 flex flex-wrap gap-3.5">
           {project.links?.repository?.github && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.74rem] text-[var(--ink)] border-b-[1.5px] border-[var(--accent)] pb-px">
-              Source →
+            <span className="font-label border-b-[1.5px] border-[var(--accent)] pb-px text-[.74rem] font-bold tracking-[.04em] uppercase text-[var(--ink)]">
+              {"Source →"}
             </span>
           )}
           {project.links?.playable?.itch && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.74rem] text-[var(--ink)] border-b-[1.5px] border-[var(--accent)] pb-px">
-              Play →
+            <span className="font-label border-b-[1.5px] border-[var(--accent)] pb-px text-[.74rem] font-bold tracking-[.04em] uppercase text-[var(--ink)]">
+              {"Play →"}
             </span>
           )}
         </div>
       </div>
     </Link>
-  );
+  )
 }

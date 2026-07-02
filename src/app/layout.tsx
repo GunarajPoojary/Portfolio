@@ -33,7 +33,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased`}
+      className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased bg-background`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

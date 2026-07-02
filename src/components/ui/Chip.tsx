@@ -11,10 +11,11 @@ export function Chip({ children, className }: ChipProps) {
       className={cn(
         "inline-block font-label font-semibold tracking-[.04em] uppercase text-[.72rem]",
         "px-[.7rem] py-[.35rem] border border-[var(--line)] rounded-[3px] text-[var(--muted)]",
+        "-skew-x-6",
         className
       )}
     >
-      {children}
+      <span className="inline-block skew-x-6">{children}</span>
     </span>
   );
 }

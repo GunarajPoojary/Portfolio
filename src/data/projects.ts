@@ -108,7 +108,7 @@ export const projects: Project[] = [
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles:["SOLID", "OOP"],
+      principles: ["SOLID", "OOP"],
       patterns: ["Observer", "Object Pooling"],
     },
 
@@ -604,7 +604,7 @@ export const projects: Project[] = [
     ],
 
     overview:
-      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity’s free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It’s a fast journey through Unity’s legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
+      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity's free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It's a fast journey through Unity's legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
 
     // Classification
     genres: ["Adventure", "Puzzle"],

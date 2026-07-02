@@ -1,15 +1,12 @@
 import { author } from "@/data/author";
 
-const initials = author.name
-  .split(" ")
-  .map((n) => n[0])
-  .join("");
-
 export function Footer() {
   return (
     <footer className="bg-[var(--black)] text-[var(--paper)]">
-      <div className="max-w-[var(--container)] mx-auto px-7">
+      {/* ZZZ hazard tape divider */}
+      <div className="hazard-strip" aria-hidden="true" />
 
+      <div className="max-w-[var(--container)] mx-auto px-7">
         {/* Top row: back to top + socials */}
         <div className="flex items-center justify-between py-8 border-b border-[var(--line-dark)] flex-wrap gap-5">
           <a
@@ -64,17 +61,38 @@ export function Footer() {
           <small className="font-label tracking-[.22em] uppercase text-[.78rem] text-[var(--muted-light)]">
             {author.title}
           </small>
+          <div className="flex justify-center mt-4">
+            <span className="barcode text-[var(--paper)]" aria-hidden="true" />
+          </div>
         </div>
 
         {/* Footer links */}
         <div className="flex justify-center gap-7 flex-wrap font-label font-semibold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] mb-10">
-          <a href={author.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">Resume</a>
+          <a
+            href={author.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--accent)] transition-colors"
+          >
+            Resume
+          </a>
           {author.socials.map((social) => (
-            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--accent)] transition-colors"
+            >
               {social.label}
             </a>
           ))}
-          <a href={`mailto:${author.email}`} className="hover:text-[var(--accent)] transition-colors">Contact</a>
+          <a
+            href={`mailto:${author.email}`}
+            className="hover:text-[var(--accent)] transition-colors"
+          >
+            Contact
+          </a>
         </div>
 
         {/* Legal */}

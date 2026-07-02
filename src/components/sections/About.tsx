@@ -6,7 +6,14 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function About() {
   return (
-    <Section id="about" data-index="02" dark pattern="dark" cornerSlice="accent" className="py-28">
+    <Section
+      id="about"
+      data-index="02"
+      dark
+      pattern="dark"
+      cornerSlice="accent"
+      className="py-28"
+    >
       <div className="max-w-[var(--container)] mx-auto px-7">
         <RevealOnScroll>
           <TagLabel word="About" num="02" />
@@ -26,7 +33,10 @@ export function About() {
                 { num: "C#", label: "Primary Language" },
                 { num: "Open", label: "To Opportunities" },
               ].map(({ num, label }) => (
-                <div key={label} className="border-t border-[var(--line-dark)] pt-3.5">
+                <div
+                  key={label}
+                  className="border-t-2 border-[var(--accent)] pt-3.5"
+                >
                   <p className="font-display text-[2.6rem] text-[var(--accent)] leading-none">
                     {num}
                   </p>
@@ -41,7 +51,7 @@ export function About() {
           {/* Avatar */}
           <RevealOnScroll>
             <div
-              className="relative overflow-hidden rounded-[6px] bg-[linear-gradient(150deg,#1e1e16,#0b0b0c_65%)] flex items-center justify-center"
+              className="relative overflow-hidden bg-[linear-gradient(150deg,#1c2412,#0d0e12_65%)] flex items-center justify-center"
               style={{
                 aspectRatio: "4/5",
                 clipPath: "polygon(0 0,100% 0,100% 92%,88% 100%,0 100%)",
@@ -56,13 +66,17 @@ export function About() {
                 />
               ) : (
                 <span
-                  className="font-display text-[8rem]"
-                  style={{ color: "rgba(243,243,234,.08)" }}
+                  className="font-display text-[8rem] text-outline-accent"
                   aria-hidden="true"
                 >
                   GP
                 </span>
               )}
+              {/* Hazard tape corner */}
+              <div
+                className="hazard-strip hazard-strip--thin absolute bottom-0 left-0 right-0"
+                aria-hidden="true"
+              />
             </div>
           </RevealOnScroll>
         </div>

@@ -36,7 +36,7 @@ export default async function ProjectPage({ params }: Props) {
       <Navbar />
       <main className="p-8 space-y-8">
         <ProjectHeader project={project} />
-        <ProjectCover project={project} />
+        <ProjectCover />
         <ProjectOverview project={project} />
         <ProjectTeam project={project} />
         <ProjectFeatures project={project} />
@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
         <ProjectCodeSamples project={project} />
         <ProjectChallenges project={project} />
         <ProjectLessonsLearned project={project} />
-        <ProjectLinks project={project} />
+        <ProjectLinks />
       </main>
       <Footer />
     </>

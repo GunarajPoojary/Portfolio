@@ -12,13 +12,16 @@ interface PillProps {
 }
 
 const variantClasses = {
-  accent:  "bg-[var(--accent)] text-[var(--black)] hover:bg-[var(--accent-deep)]",
-  dark:    "bg-[var(--black)] text-[var(--paper)] hover:shadow-[0_0_0_2px_var(--accent)_inset]",
-  outline: "bg-transparent border-2 border-current hover:border-[var(--accent)] hover:text-[var(--accent)]",
+  accent:
+    "bg-[var(--accent)] text-[var(--black)] hover:bg-[var(--accent-deep)] shadow-[4px_4px_0_0_var(--black)] hover:shadow-[2px_2px_0_0_var(--black)] hover:translate-x-0.5 hover:translate-y-0.5",
+  dark: "bg-[var(--black)] text-[var(--paper)] hover:shadow-[0_0_0_2px_var(--accent)_inset]",
+  outline:
+    "bg-transparent border-2 border-current hover:border-[var(--accent)] hover:text-[var(--accent)]",
 };
 
+// ZZZ style: angular parallelogram pills instead of rounded ones
 const baseClasses =
-  "inline-flex items-center gap-2 font-label font-bold uppercase tracking-[.06em] text-[.85rem] px-6 py-3 rounded-full transition-all duration-200 ease-[var(--ease)] whitespace-nowrap hover:-translate-y-0.5";
+  "inline-flex items-center gap-2 font-label font-bold uppercase tracking-[.06em] text-[.85rem] px-6 py-3 transition-all duration-200 ease-[var(--ease)] whitespace-nowrap [clip-path:polygon(8%_0,100%_0,92%_100%,0_100%)]";
 
 export function Pill({
   children,

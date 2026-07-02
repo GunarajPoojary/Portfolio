@@ -6,26 +6,28 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   DESIGN TOKENS
-   Every color, font, radius, and easing lives here.
+   DESIGN TOKENS — "NEW ERIDU" THEME
+   Zenless Zone Zero–inspired: near-black base, acid-lime
+   accent, hazard stripes, halftone dots, skewed stickers.
    To retheme the entire site: edit these variables only.
    Components never hardcode colors — they reference tokens.
    ============================================================ */
 
 :root {
   /* --- Color palette --- */
-  --black:            oklch(0.10 0 0);
-  --panel:            oklch(0.13 0 0);
-  --paper:            oklch(0.96 0.004 95);       /* warm off-white */
-  --paper-dim:        oklch(0.92 0.004 95);
-  --ink:              oklch(0.10 0 0);
+  --black:            oklch(0.14 0.01 260);          /* blue-tinted near black */
+  --panel:            oklch(0.18 0.012 260);
+  --paper:            oklch(0.97 0.005 100);         /* off-white */
+  --paper-dim:        oklch(0.92 0.008 100);
+  --ink:              oklch(0.14 0.01 260);
 
-  --accent:           oklch(0.68 0.18 46);        /* vivid orange */
-  --accent-deep:      oklch(0.60 0.18 46);        /* deeper orange for hover */
-  --accent-subtle:    oklch(0.68 0.18 46 / 12%);  /* tinted fill */
+  --accent:           oklch(0.91 0.22 122);          /* acid lime */
+  --accent-deep:      oklch(0.82 0.20 122);          /* pressed / hover lime */
+  --accent-ink:       oklch(0.48 0.12 122);          /* olive — "lime" for text on light bg */
+  --accent-subtle:    oklch(0.91 0.22 122 / 12%);    /* tinted fill */
 
-  --muted:            oklch(0.50 0 0);
-  --muted-light:      oklch(0.68 0 0);
+  --muted:            oklch(0.48 0.01 260);
+  --muted-light:      oklch(0.70 0.01 260);
   --red:              oklch(0.60 0.22 22);
 
   /* --- Semantic aliases (used by Tailwind via @theme inline) --- */
@@ -39,11 +41,11 @@
   --secondary-foreground: var(--ink);
   --muted-color:      var(--paper-dim);
   --muted-foreground: var(--muted);
-  --border:           oklch(0.10 0 0 / 12%);
-  --input:            oklch(0.10 0 0 / 12%);
+  --border:           oklch(0.14 0.01 260 / 14%);
+  --input:            oklch(0.14 0.01 260 / 14%);
   --ring:             var(--accent);
   --destructive:      var(--red);
-  --radius:           0.375rem;
+  --radius:           0.25rem;                       /* ZZZ is angular — tight radius */
 
   /* --- Typography --- */
   --font-display:     'Anton', sans-serif;
@@ -62,13 +64,13 @@
   --container:        1240px;
 
   /* --- Shadows --- */
-  --shadow-sm:        0 2px 8px -2px oklch(0.10 0 0 / 18%);
-  --shadow-md:        0 8px 24px -6px oklch(0.10 0 0 / 24%);
-  --shadow-lg:        0 20px 48px -12px oklch(0.10 0 0 / 32%);
+  --shadow-sm:        0 2px 8px -2px oklch(0.14 0.01 260 / 18%);
+  --shadow-md:        0 8px 24px -6px oklch(0.14 0.01 260 / 24%);
+  --shadow-lg:        0 20px 48px -12px oklch(0.14 0.01 260 / 32%);
 
   /* --- Line colors --- */
-  --line:             oklch(0.10 0 0 / 12%);
-  --line-dark:        oklch(1 0 0 / 12%);
+  --line:             oklch(0.14 0.01 260 / 14%);
+  --line-dark:        oklch(1 0 0 / 14%);
 }
 
 /* ============================================================
@@ -176,8 +178,7 @@
 }
 
 /* ============================================================
-   UTILITY CLASSES
-   Design-system-level utilities not in Tailwind core.
+   UTILITY CLASSES — ZZZ design language
    ============================================================ */
 @layer utilities {
   /* Typography roles */
@@ -195,20 +196,21 @@
     color: var(--muted);
   }
 
-  /* Skewed accent section label */
+  /* Skewed acid-lime sticker label with hard offset shadow */
   .tag-label {
     display: inline-flex;
     align-items: baseline;
     gap: 0.6rem;
     background: var(--accent);
     color: var(--black);
-    padding: 0.5rem 1.4rem 0.5rem 1.1rem;
-    transform: skewX(-10deg);
+    padding: 0.5rem 1.5rem 0.5rem 1.1rem;
+    transform: skewX(-14deg);
     margin-bottom: 1.6rem;
+    box-shadow: 6px 6px 0 0 var(--black);
   }
   .tag-label > span {
     display: inline-block;
-    transform: skewX(10deg);
+    transform: skewX(14deg);
   }
   .tag-label .tag-word {
     font-family: var(--font-label);
@@ -229,6 +231,29 @@
     text-transform: uppercase;
     margin-bottom: 0.6rem;
     line-height: 0.95;
+  }
+
+  /* Outlined ghost display type (hollow letters) */
+  .text-outline-paper {
+    color: transparent;
+    -webkit-text-stroke: 2px oklch(1 0 0 / 22%);
+  }
+  .text-outline-accent {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent);
+  }
+
+  /* Hazard stripe band — caution-tape divider */
+  .hazard-strip {
+    height: 22px;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--accent) 0 16px,
+      var(--black) 16px 32px
+    );
+  }
+  .hazard-strip--thin {
+    height: 8px;
   }
 
   /* Diagonal corner slice decoration */
@@ -257,7 +282,7 @@
   .corner-slice-accent::before {
     background-image: repeating-linear-gradient(
       135deg,
-      oklch(0.10 0 0 / 18%) 0 2px,
+      oklch(0.14 0.01 260 / 22%) 0 2px,
       transparent 2px 13px
     );
   }
@@ -280,26 +305,61 @@
     border-radius: 1px;
   }
 
-  /* Background texture patterns */
+  /* Background texture patterns — halftone dots + lime glow */
   .bg-pattern-light {
     background-image:
-      repeating-linear-gradient(
-        135deg,
-        oklch(0.10 0 0 / 7%) 0 1.5px,
-        transparent 1.5px 30px
-      ),
-      radial-gradient(circle at 85% 8%, oklch(0.68 0.18 46 / 14%), transparent 45%),
-      radial-gradient(circle at 6% 95%, oklch(0.68 0.18 46 / 8%), transparent 40%);
+      radial-gradient(oklch(0.14 0.01 260 / 8%) 1.2px, transparent 1.2px),
+      radial-gradient(circle at 88% 6%, var(--accent-subtle), transparent 42%);
+    background-size: 22px 22px, auto;
   }
   .bg-pattern-dark {
     background-image:
-      repeating-linear-gradient(
-        135deg,
-        oklch(1 0 0 / 8%) 0 1.5px,
-        transparent 1.5px 30px
-      ),
-      radial-gradient(circle at 12% 92%, oklch(0.68 0.18 46 / 12%), transparent 45%),
-      radial-gradient(circle at 92% 6%, oklch(0.68 0.18 46 / 7%), transparent 40%);
+      radial-gradient(oklch(1 0 0 / 7%) 1.2px, transparent 1.2px),
+      radial-gradient(circle at 10% 94%, oklch(0.91 0.22 122 / 10%), transparent 42%),
+      radial-gradient(circle at 92% 4%, oklch(0.91 0.22 122 / 6%), transparent 38%);
+    background-size: 22px 22px, auto, auto;
+  }
+
+  /* Glitch flicker for hero display type */
+  .glitch {
+    animation: glitch-shadow 4s steps(1) infinite;
+  }
+  @keyframes glitch-shadow {
+    0%, 92%, 100% {
+      text-shadow: none;
+      transform: none;
+    }
+    93% {
+      text-shadow:
+        3px 0 0 var(--accent),
+        -3px 0 0 oklch(0.65 0.25 350 / 70%);
+      transform: translateX(-1px);
+    }
+    95% {
+      text-shadow:
+        -3px 0 0 var(--accent),
+        3px 0 0 oklch(0.65 0.25 350 / 70%);
+      transform: translateX(1px);
+    }
+    97% {
+      text-shadow: 2px 2px 0 var(--accent);
+      transform: none;
+    }
+  }
+
+  /* Barcode tick decoration */
+  .barcode {
+    display: inline-block;
+    height: 22px;
+    width: 84px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      currentColor 0 2px,
+      transparent 2px 5px,
+      currentColor 5px 8px,
+      transparent 8px 12px
+    );
+    opacity: 0.5;
   }
 
   /* Scroll reveal */
@@ -329,6 +389,7 @@
     50%       { opacity: 0.35; }
   }
 }
+
 
 ===== app/layout.tsx =====
 import type { Metadata } from "next";
@@ -366,7 +427,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased`}
+      className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased bg-background`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
@@ -375,14 +436,15 @@ export default function RootLayout({
   );
 }
 
+
 ===== app/page.tsx =====
-import { Navbar } from "@/components/layout/NavBar";
-import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/sections/Hero";
-import { Projects } from "@/components/sections/Projects";
-import { About } from "@/components/sections/About";
-import { Skills } from "@/components/sections/Skills";
-import { Contact } from "@/components/sections/Contact";
+import { Navbar } from "@/components/layout/NavBar"
+import { Footer } from "@/components/layout/Footer"
+import { Hero } from "@/components/sections/Hero"
+import { Projects } from "@/components/sections/Projects"
+import { About } from "@/components/sections/About"
+import { Skills } from "@/components/sections/Skills"
+import { Contact } from "@/components/sections/Contact"
 
 export default function HomePage() {
   return (
@@ -397,8 +459,9 @@ export default function HomePage() {
       </main>
       <Footer />
     </>
-  );
+  )
 }
+
 
 ===== app/projects/[slug]/page.tsx =====
 import { notFound } from "next/navigation";
@@ -439,7 +502,7 @@ export default async function ProjectPage({ params }: Props) {
       <Navbar />
       <main className="p-8 space-y-8">
         <ProjectHeader project={project} />
-        <ProjectCover project={project} />
+        <ProjectCover />
         <ProjectOverview project={project} />
         <ProjectTeam project={project} />
         <ProjectFeatures project={project} />
@@ -450,7 +513,7 @@ export default async function ProjectPage({ params }: Props) {
         <ProjectCodeSamples project={project} />
         <ProjectChallenges project={project} />
         <ProjectLessonsLearned project={project} />
-        <ProjectLinks project={project} />
+        <ProjectLinks />
       </main>
       <Footer />
     </>
@@ -461,16 +524,13 @@ export default async function ProjectPage({ params }: Props) {
 ===== components/layout/Footer.tsx =====
 import { author } from "@/data/author";
 
-const initials = author.name
-  .split(" ")
-  .map((n) => n[0])
-  .join("");
-
 export function Footer() {
   return (
     <footer className="bg-[var(--black)] text-[var(--paper)]">
-      <div className="max-w-[var(--container)] mx-auto px-7">
+      {/* ZZZ hazard tape divider */}
+      <div className="hazard-strip" aria-hidden="true" />
 
+      <div className="max-w-[var(--container)] mx-auto px-7">
         {/* Top row: back to top + socials */}
         <div className="flex items-center justify-between py-8 border-b border-[var(--line-dark)] flex-wrap gap-5">
           <a
@@ -525,17 +585,38 @@ export function Footer() {
           <small className="font-label tracking-[.22em] uppercase text-[.78rem] text-[var(--muted-light)]">
             {author.title}
           </small>
+          <div className="flex justify-center mt-4">
+            <span className="barcode text-[var(--paper)]" aria-hidden="true" />
+          </div>
         </div>
 
         {/* Footer links */}
         <div className="flex justify-center gap-7 flex-wrap font-label font-semibold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] mb-10">
-          <a href={author.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">Resume</a>
+          <a
+            href={author.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[var(--accent)] transition-colors"
+          >
+            Resume
+          </a>
           {author.socials.map((social) => (
-            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--accent)] transition-colors"
+            >
               {social.label}
             </a>
           ))}
-          <a href={`mailto:${author.email}`} className="hover:text-[var(--accent)] transition-colors">Contact</a>
+          <a
+            href={`mailto:${author.email}`}
+            className="hover:text-[var(--accent)] transition-colors"
+          >
+            Contact
+          </a>
         </div>
 
         {/* Legal */}
@@ -557,11 +638,11 @@ import { author } from "@/data/author";
 import { Pill, PillArrow } from "@/components/ui/Pill";
 
 const navLinks = [
-  { label: "Home",     href: "/#home",     nav: "home" },
+  { label: "Home", href: "/#home", nav: "home" },
   { label: "Projects", href: "/#projects", nav: "projects" },
-  { label: "About",    href: "/#about",    nav: "about" },
-  { label: "Skills",   href: "/#skills",   nav: "skills" },
-  { label: "Contact",  href: "/#contact",  nav: "contact" },
+  { label: "About", href: "/#about", nav: "about" },
+  { label: "Skills", href: "/#skills", nav: "skills" },
+  { label: "Contact", href: "/#contact", nav: "contact" },
 ];
 
 // Initials from author name e.g. "Gunaraj Poojary" → "GP"
@@ -578,16 +659,20 @@ export function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 bg-[var(--black)] border-b border-[var(--line-dark)]"
       style={{ height: "var(--nav-h)" }}
     >
-      <div
-        className="max-w-[var(--container)] mx-auto px-7 flex items-center justify-between gap-6 h-full"
-      >
+      <div className="max-w-[var(--container)] mx-auto px-7 flex items-center justify-between gap-6 h-full">
         {/* Brand */}
-        <Link href="/#home" className="flex items-center gap-3" aria-label={`${author.name} — home`}>
+        <Link
+          href="/#home"
+          className="flex items-center gap-3"
+          aria-label={`${author.name} — home`}
+        >
           <span
             className="w-[38px] h-[38px] bg-[var(--accent)] flex items-center justify-center flex-shrink-0"
             style={{ clipPath: "polygon(15% 0,100% 0,85% 100%,0 100%)" }}
           >
-            <span className="font-display text-[var(--black)] text-[1rem]">{initials}</span>
+            <span className="font-display text-[var(--black)] text-[1rem]">
+              {initials}
+            </span>
           </span>
           <span className="flex flex-col leading-none">
             <strong className="font-label font-bold text-[var(--paper)] tracking-[.04em] text-[1rem] uppercase">
@@ -606,7 +691,7 @@ export function Navbar() {
               key={link.nav}
               href={link.href}
               data-nav={link.nav}
-              className="font-label font-semibold tracking-[.05em] uppercase text-[.86rem] text-[var(--muted-light)] px-4 py-2 rounded-full transition-colors duration-200 hover:text-[var(--paper)]"
+              className="font-label font-semibold tracking-[.05em] uppercase text-[.86rem] text-[var(--muted-light)] px-4 py-2 transition-colors duration-200 hover:text-[var(--accent)]"
             >
               {link.label}
             </Link>
@@ -671,23 +756,23 @@ export function Navbar() {
 
 
 ===== components/project/CodeSampleBlock.tsx =====
-import fs from "fs/promises";
-import path from "path";
-import { highlight } from "@/lib/shiki";
-import type { CodeSample } from "@/types";
-import { CodeSampleBlockClient } from "./CodeSampleBlockClient";
+import fs from "fs/promises"
+import path from "path"
+import { highlight } from "@/lib/shiki"
+import type { CodeSample } from "@/types"
+import { CodeSampleBlockClient } from "./CodeSampleBlockClient"
 
 interface Props {
-  sample: CodeSample;
+  sample: CodeSample
 }
 
 async function readAndHighlight(filePath: string, name: string): Promise<string> {
   try {
-    const fullPath = path.join(process.cwd(), "public", filePath);
-    const code = await fs.readFile(fullPath, "utf-8");
-    return await highlight(code, "csharp");
+    const fullPath = path.join(process.cwd(), "public", filePath)
+    const code = await fs.readFile(fullPath, "utf-8")
+    return await highlight(code, "csharp")
   } catch {
-    return `<pre style="padding:1rem"><code>// Could not load ${name}</code></pre>`;
+    return `<pre style="padding:1rem"><code>// Could not load ${name}</code></pre>`
   }
 }
 
@@ -697,162 +782,137 @@ export async function CodeSampleBlock({ sample }: Props) {
       sample.files.map(async (file) => ({
         name: file.name,
         html: await readAndHighlight(file.path, file.name),
-      }))
-    );
+      })),
+    )
 
-    return (
-      <CodeSampleBlockClient
-        title={sample.title}
-        description={sample.description}
-        files={highlightedFiles}
-      />
-    );
+    return <CodeSampleBlockClient title={sample.title} description={sample.description} files={highlightedFiles} />
   } catch {
     return (
       <div className="border p-4">
-        <p className="text-sm text-muted-foreground">
-          Failed to load code sample: {sample.title}
-        </p>
+        <p className="text-sm text-muted-foreground">Failed to load code sample: {sample.title}</p>
       </div>
-    );
+    )
   }
 }
 
 
 ===== components/project/CodeSampleBlockClient.tsx =====
-"use client";
+"use client"
 
-import { useState } from "react";
+import { useState } from "react"
 
 interface FileEntry {
-  name: string;
-  html: string;
+  name: string
+  html: string
 }
 
 interface Props {
-  title: string;
-  description?: string;
-  files: FileEntry[];
+  title: string
+  description?: string
+  files: FileEntry[]
 }
 
 function CodeFileEntry({ name, html }: FileEntry) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(false)
 
   return (
-    <div
-      className="overflow-hidden rounded-[6px]"
-      style={{ background: "rgba(243,243,234,.04)" }}
-    >
-      <div className="flex justify-between items-center px-5 py-3 border-b border-[var(--line-dark)]">
+    <div className="overflow-hidden rounded-[6px]" style={{ background: "rgba(243,243,234,.04)" }}>
+      <div className="flex items-center justify-between border-b border-[var(--line-dark)] px-5 py-3">
         <span className="font-mono text-[.82rem] text-[var(--muted-light)]">{name}.cs</span>
         <button
           onClick={() => setExpanded((v) => !v)}
-          className="font-label font-bold tracking-[.06em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)] transition-colors hover:bg-[var(--accent-deep)]"
+          className="font-label rounded-[3px] bg-[var(--accent)] px-3 py-1.5 text-[.68rem] font-bold tracking-[.06em] uppercase text-[var(--black)] transition-colors hover:bg-[var(--accent-deep)]"
         >
           {expanded ? "Collapse" : "Expand"}
         </button>
       </div>
 
-      {expanded && (
-        <div
-          className="text-sm overflow-x-auto p-4"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
-      )}
+      {expanded && <div className="overflow-x-auto p-4 text-sm" dangerouslySetInnerHTML={{ __html: html }} />}
     </div>
-  );
+  )
 }
 
 export function CodeSampleBlockClient({ title, description, files }: Props) {
   return (
-    <div
-      className="rounded-[6px] overflow-hidden"
-      style={{ background: "rgba(243,243,234,.06)" }}
-    >
-      <div className="px-6 py-4 border-b border-[var(--line-dark)]">
-        <p className="font-label font-bold text-[.95rem] text-[var(--paper)]">{title}</p>
-        {description && (
-          <p className="font-label text-[.78rem] text-[var(--muted-light)] mt-1">{description}</p>
-        )}
+    <div className="overflow-hidden rounded-[6px]" style={{ background: "rgba(243,243,234,.06)" }}>
+      <div className="border-b border-[var(--line-dark)] px-6 py-4">
+        <p className="font-label text-[.95rem] font-bold text-[var(--paper)]">{title}</p>
+        {description && <p className="font-label mt-1 text-[.78rem] text-[var(--muted-light)]">{description}</p>}
       </div>
 
-      <div className="p-4 space-y-3">
+      <div className="space-y-3 p-4">
         {files.map((file) => (
           <CodeFileEntry key={file.name} {...file} />
         ))}
       </div>
     </div>
-  );
+  )
 }
 
 
 ===== components/project/MediaGrid.tsx =====
-import type { Screenshot, Video } from "@/types";
+import type { Screenshot, Video } from "@/types"
 
 interface MediaGridProps {
-  screenshots?: Screenshot[];
-  videos?: Video[];
+  screenshots?: Screenshot[]
+  videos?: Video[]
 }
 
 function ScreenshotItem({ s, index }: { s: Screenshot; index: number }) {
   return (
-    <div className="border space-y-1">
+    <div className="space-y-1 overflow-hidden rounded-[6px] border border-[var(--line-dark)]">
       <img
-        src={s.image}
+        src={s.image || "/placeholder.svg"}
         alt={s.caption ?? `Screenshot ${index + 1}`}
         className="w-full object-cover"
       />
-      {s.caption && (
-        <p className="text-xs text-muted-foreground p-2">{s.caption}</p>
-      )}
+      {s.caption && <p className="font-label p-2 text-xs text-[var(--muted-light)]">{s.caption}</p>}
     </div>
-  );
+  )
 }
 
 function VideoItem({ v, index }: { v: Video; index: number }) {
   return (
-    <div className="border">
+    <div className="overflow-hidden rounded-[6px] border border-[var(--line-dark)]">
       {v.type === "youtube" ? (
         <iframe
           src={`https://www.youtube.com/embed/${v.url}`}
           title={v.title ?? `Video ${index + 1}`}
-          className="w-full aspect-video"
+          className="aspect-video w-full"
           allowFullScreen
         />
       ) : (
         <video src={v.url} controls className="w-full" />
       )}
       {(v.title || v.caption) && (
-        <p className="text-xs text-muted-foreground p-2">
-          {v.title ?? v.caption}
-        </p>
+        <p className="font-label p-2 text-xs text-[var(--muted-light)]">{v.title ?? v.caption}</p>
       )}
     </div>
-  );
+  )
 }
 
 export function ScreenshotGrid({ screenshots }: { screenshots?: Screenshot[] }) {
-  if (!screenshots || screenshots.length === 0) return null;
+  if (!screenshots || screenshots.length === 0) return null
 
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {screenshots.map((s, i) => (
         <ScreenshotItem key={i} s={s} index={i} />
       ))}
     </div>
-  );
+  )
 }
 
 export function VideoGrid({ videos }: { videos?: Video[] }) {
-  if (!videos || videos.length === 0) return null;
+  if (!videos || videos.length === 0) return null
 
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {videos.map((v, i) => (
         <VideoItem key={i} v={v} index={i} />
       ))}
     </div>
-  );
+  )
 }
 
 export function MediaGrid({ screenshots, videos }: MediaGridProps) {
@@ -861,18 +921,18 @@ export function MediaGrid({ screenshots, videos }: MediaGridProps) {
       <ScreenshotGrid screenshots={screenshots} />
       <VideoGrid videos={videos} />
     </>
-  );
+  )
 }
 
 
 ===== components/project/ProjectCard.tsx =====
-import Link from "next/link";
-import Image from "next/image";
-import { Chip } from "@/components/ui/Chip";
-import type { Project } from "@/types";
+import Link from "next/link"
+import Image from "next/image"
+import { Chip } from "@/components/ui/Chip"
+import type { Project } from "@/types"
 
 interface ProjectCardProps {
-  project: Project;
+  project: Project
 }
 
 // Cycle through gradient backgrounds for cards without a thumbnail
@@ -881,30 +941,23 @@ const gradients = [
   "linear-gradient(135deg,#241515,#0b0b0c 60%)",
   "linear-gradient(135deg,#15212a,#0b0b0c 60%)",
   "linear-gradient(135deg,#1f1c0e,#0b0b0c 60%)",
-];
+]
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const gradient = gradients[project.order % gradients.length];
+  const gradient = gradients[project.order % gradients.length]
   const initials = project.title
     .split(/[\s-]/)
     .slice(0, 2)
     .map((w) => w[0])
     .join("")
-    .toUpperCase();
+    .toUpperCase()
 
-  const startDate = project.duration?.start ?? "";
+  const startDate = project.duration?.start ?? ""
 
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="block text-[var(--ink)] group"
-      style={{ transition: "transform .3s var(--ease)" }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.transform = "translateY(-5px)";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
-      }}
+      className="group block text-[var(--ink)] transition-transform duration-300 hover:-translate-y-[5px]"
     >
       {/* Thumbnail */}
       <div
@@ -917,12 +970,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         }}
       >
         {project.thumbnail && !project.thumbnail.includes("placeholder") ? (
-          <Image
-            src={project.thumbnail}
-            alt={project.title}
-            fill
-            className="object-contain"
-          />
+          <Image src={project.thumbnail || "/placeholder.svg"} alt={project.title} fill className="object-contain" />
         ) : (
           <span
             className="absolute inset-0 flex items-center justify-center font-display text-[4.6rem]"
@@ -934,37 +982,33 @@ export function ProjectCard({ project }: ProjectCardProps) {
         )}
 
         {/* Initials badge */}
-        <span className="absolute top-3.5 left-3.5 w-10 h-10 bg-[var(--black)] rounded-[5px] flex items-center justify-center font-display text-[.85rem] text-[var(--paper)] z-[2]">
+        <span className="absolute top-3.5 left-3.5 z-[2] flex h-10 w-10 items-center justify-center rounded-[5px] bg-[var(--black)] font-display text-[.85rem] text-[var(--paper)]">
           GP
         </span>
 
         {/* Status flag */}
-        <span className="absolute top-3.5 right-3.5 z-[2] font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-2.5 py-1 rounded-[3px] bg-[var(--accent)] text-[var(--black)]">
+        <span className="font-label absolute top-3.5 right-3.5 z-[2] rounded-[3px] bg-[var(--accent)] px-2.5 py-1 text-[.68rem] font-bold tracking-[.05em] uppercase text-[var(--black)]">
           {project.status}
         </span>
       </div>
 
       {/* Metadata */}
       <div className="pt-4">
-        <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
-          {startDate && (
-            <span className="font-label font-bold text-[.92rem] text-[var(--ink)]">
-              {startDate}
-            </span>
-          )}
+        <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
+          {startDate && <span className="font-label text-[.92rem] font-bold text-[var(--ink)]">{startDate}</span>}
           {project.roles[0] && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.68rem] px-2 py-[.28rem] rounded-[3px] bg-[var(--ink)] text-[var(--paper)]">
+            <span className="font-label rounded-[3px] bg-[var(--ink)] px-2 py-[.28rem] text-[.68rem] font-bold tracking-[.04em] uppercase text-[var(--paper)]">
               {project.roles[0]}
             </span>
           )}
         </div>
 
-        <h3 className="font-sans font-semibold text-[1.04rem] leading-snug text-[var(--ink)] mb-2 uppercase tracking-normal">
+        <h3 className="mb-2 font-sans text-[1.04rem] font-semibold uppercase leading-snug tracking-normal text-[var(--ink)]">
           {project.title}
           {project.subtitle && ` — ${project.subtitle}`}
         </h3>
 
-        <p className="font-label font-semibold tracking-[.03em] uppercase text-[.74rem] text-[var(--muted)] mb-2.5">
+        <p className="font-label mb-2.5 text-[.74rem] font-semibold tracking-[.03em] uppercase text-[var(--muted)]">
           {[...project.languages, project.engine].join(" · ")}
         </p>
 
@@ -977,21 +1021,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
           ))}
         </div>
 
-        <div className="flex gap-3.5 flex-wrap mt-3">
+        <div className="mt-3 flex flex-wrap gap-3.5">
           {project.links?.repository?.github && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.74rem] text-[var(--ink)] border-b-[1.5px] border-[var(--accent)] pb-px">
-              Source →
+            <span className="font-label border-b-[1.5px] border-[var(--accent)] pb-px text-[.74rem] font-bold tracking-[.04em] uppercase text-[var(--ink)]">
+              {"Source →"}
             </span>
           )}
           {project.links?.playable?.itch && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.74rem] text-[var(--ink)] border-b-[1.5px] border-[var(--accent)] pb-px">
-              Play →
+            <span className="font-label border-b-[1.5px] border-[var(--accent)] pb-px text-[.74rem] font-bold tracking-[.04em] uppercase text-[var(--ink)]">
+              {"Play →"}
             </span>
           )}
         </div>
       </div>
     </Link>
-  );
+  )
 }
 
 
@@ -1114,7 +1158,7 @@ export function ProjectContributions({ project }: { project: Project }) {
 // Cover image is rendered inside ProjectHeader for visual hierarchy.
 // This file is kept as a no-op stub so the page.tsx import doesn't break.
 export function ProjectCover() {
-  return null;
+  return null
 }
 
 
@@ -1237,46 +1281,38 @@ export function ProjectFeatures({ project }: { project: Project }) {
 
 
 ===== components/project/sections/ProjectHeader.tsx =====
-import Image from "next/image";
-import Link from "next/link";
-import { Chip } from "@/components/ui/Chip";
-import { Pill, PillArrow } from "@/components/ui/Pill";
-import { FilmStrip } from "@/components/ui/FilmStrip";
-import type { Project } from "@/types";
+import Image from "next/image"
+import Link from "next/link"
+import { Chip } from "@/components/ui/Chip"
+import { Pill, PillArrow } from "@/components/ui/Pill"
+import { FilmStrip } from "@/components/ui/FilmStrip"
+import type { Project } from "@/types"
 
 export function ProjectHeader({ project }: { project: Project }) {
-  const initials = project.title
-    .split(/[\s-]/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-
   return (
     <div
-      className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col"
+      className="relative flex flex-col overflow-hidden bg-[var(--black)] text-[var(--paper)]"
       style={{ paddingTop: "var(--nav-h)" }}
     >
       {/* Diagonal accent panel */}
       <div
-        className="absolute top-0 right-0 w-[40%] h-full bg-[var(--accent)] z-0 opacity-[.96]"
+        className="absolute top-0 right-0 z-0 h-full w-[40%] bg-[var(--accent)] opacity-[.96]"
         style={{ clipPath: "polygon(42% 0,100% 0,100% 100%,10% 100%)" }}
         aria-hidden="true"
       />
 
       {/* Grid lines */}
       <div
-        className="absolute inset-0 z-0 opacity-[.04] pointer-events-none"
+        className="pointer-events-none absolute inset-0 z-0 opacity-[.04]"
         style={{
-          backgroundImage:
-            "repeating-linear-gradient(135deg,var(--paper) 0 1px,transparent 1px 38px)",
+          backgroundImage: "repeating-linear-gradient(135deg,var(--paper) 0 1px,transparent 1px 38px)",
         }}
         aria-hidden="true"
       />
 
       {/* Ghost number */}
       <span
-        className="absolute right-[-1rem] bottom-[-2rem] font-display z-[1] pointer-events-none select-none leading-[.8] text-[var(--paper)]"
+        className="pointer-events-none absolute right-[-1rem] bottom-[-2rem] z-[1] select-none font-display leading-[.8] text-[var(--paper)]"
         style={{ fontSize: "clamp(6rem,18vw,12rem)", opacity: 0.05 }}
         aria-hidden="true"
       >
@@ -1285,58 +1321,57 @@ export function ProjectHeader({ project }: { project: Project }) {
 
       {/* Main content */}
       <div className="relative z-[2] flex-1 py-16">
-        <div className="max-w-[var(--container)] mx-auto px-7">
+        <div className="mx-auto max-w-[var(--container)] px-7">
           {/* Back link */}
           <Link
             href="/#projects"
-            className="inline-flex items-center gap-2 font-label font-semibold tracking-[.05em] uppercase text-[.78rem] text-[var(--muted-light)] hover:text-[var(--accent)] transition-colors mb-8"
+            className="font-label mb-8 inline-flex items-center gap-2 text-[.78rem] font-semibold tracking-[.05em] uppercase text-[var(--muted-light)] transition-colors hover:text-[var(--accent)]"
           >
-            ← Back to Projects
+            {"← Back to Projects"}
           </Link>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-start">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_auto]">
             <div className="max-w-[680px]">
               {/* Eyebrow */}
-              <p className="eyebrow text-[var(--accent)] mb-3">
+              <p className="eyebrow mb-3 text-[var(--accent)]">
                 {project.projectType} · {project.engine}
               </p>
 
               <h1
-                className="font-display text-[var(--paper)] uppercase mb-4"
+                className="mb-4 font-display uppercase text-[var(--paper)]"
                 style={{ fontSize: "clamp(2.4rem,6vw,4.8rem)", lineHeight: 0.92 }}
               >
                 {project.title}
               </h1>
 
               {project.subtitle && (
-                <p
-                  className="text-[var(--muted-light)] leading-relaxed mb-6"
-                  style={{ fontSize: "1.05rem" }}
-                >
+                <p className="mb-6 leading-relaxed text-[var(--muted-light)]" style={{ fontSize: "1.05rem" }}>
                   {project.subtitle}
                 </p>
               )}
 
               {/* Meta row */}
-              <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span
-                  className="font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)]"
-                >
+              <div className="mb-6 flex flex-wrap items-center gap-3">
+                <span className="font-label rounded-[3px] bg-[var(--accent)] px-3 py-1.5 text-[.68rem] font-bold tracking-[.05em] uppercase text-[var(--black)]">
                   {project.status}
                 </span>
 
                 {project.duration?.start && (
-                  <span className="font-label font-bold text-[.88rem] text-[var(--muted-light)]">
+                  <span className="font-label text-[.88rem] font-bold text-[var(--muted-light)]">
                     {project.duration.start}
                     {project.duration.end ? ` — ${project.duration.end}` : " — Present"}
                   </span>
                 )}
 
                 {project.genres?.map((g) => (
-                  <Chip key={g} className="border-[var(--line-dark)] text-[var(--muted-light)]">{g}</Chip>
+                  <Chip key={g} className="border-[var(--line-dark)] text-[var(--muted-light)]">
+                    {g}
+                  </Chip>
                 ))}
                 {project.platforms.map((p) => (
-                  <Chip key={p.name} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p.name}</Chip>
+                  <Chip key={p.name} className="border-[var(--line-dark)] text-[var(--muted-light)]">
+                    {p.name}
+                  </Chip>
                 ))}
               </div>
 
@@ -1348,29 +1383,49 @@ export function ProjectHeader({ project }: { project: Project }) {
                   </Pill>
                 )}
                 {project.links?.playable?.itch && (
-                  <Pill href={project.links.playable.itch} variant="dark" external className="group border border-[var(--line-dark)]">
+                  <Pill
+                    href={project.links.playable.itch}
+                    variant="dark"
+                    external
+                    className="group border border-[var(--line-dark)]"
+                  >
                     itch.io <PillArrow />
                   </Pill>
                 )}
                 {project.links?.playable?.steam && (
-                  <Pill href={project.links.playable.steam} variant="dark" external className="group border border-[var(--line-dark)]">
+                  <Pill
+                    href={project.links.playable.steam}
+                    variant="dark"
+                    external
+                    className="group border border-[var(--line-dark)]"
+                  >
                     Steam <PillArrow />
                   </Pill>
                 )}
                 {project.links?.playable?.googlePlay && (
-                  <Pill href={project.links.playable.googlePlay} variant="dark" external className="group border border-[var(--line-dark)]">
+                  <Pill
+                    href={project.links.playable.googlePlay}
+                    variant="dark"
+                    external
+                    className="group border border-[var(--line-dark)]"
+                  >
                     Google Play <PillArrow />
                   </Pill>
                 )}
                 {project.links?.playable?.website && (
-                  <Pill href={project.links.playable.website} variant="dark" external className="group border border-[var(--line-dark)]">
+                  <Pill
+                    href={project.links.playable.website}
+                    variant="dark"
+                    external
+                    className="group border border-[var(--line-dark)]"
+                  >
                     Website <PillArrow />
                   </Pill>
                 )}
               </div>
 
               {project.disclaimer && (
-                <p className="mt-5 text-[.78rem] text-[var(--muted)] border-t border-[var(--line-dark)] pt-4">
+                <p className="mt-5 border-t border-[var(--line-dark)] pt-4 text-[.78rem] text-[var(--muted)]">
                   {project.disclaimer}
                 </p>
               )}
@@ -1379,7 +1434,7 @@ export function ProjectHeader({ project }: { project: Project }) {
             {/* Cover image */}
             {project.cover && (
               <div
-                className="relative overflow-hidden rounded-[6px] w-full lg:w-[360px] flex-shrink-0"
+                className="relative w-full flex-shrink-0 overflow-hidden rounded-[6px] lg:w-[360px]"
                 style={{
                   aspectRatio: "16/9",
                   background: "linear-gradient(135deg,#1c2415,#0b0b0c 60%)",
@@ -1387,7 +1442,7 @@ export function ProjectHeader({ project }: { project: Project }) {
                 }}
               >
                 <Image
-                  src={project.cover}
+                  src={project.cover || "/placeholder.svg"}
                   alt={`${project.title} cover`}
                   fill
                   className="object-contain"
@@ -1400,7 +1455,7 @@ export function ProjectHeader({ project }: { project: Project }) {
 
       <FilmStrip />
     </div>
-  );
+  )
 }
 
 
@@ -1436,7 +1491,7 @@ export function ProjectLessonsLearned({ project }: { project: Project }) {
 // Links are rendered directly in ProjectHeader for visual hierarchy.
 // This file is kept as a no-op stub so the page.tsx import doesn't break.
 export function ProjectLinks() {
-  return null;
+  return null
 }
 
 
@@ -1550,46 +1605,39 @@ export function ProjectOverview({ project }: { project: Project }) {
 
 
 ===== components/project/sections/ProjectSection.tsx =====
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
-import { TagLabel } from "@/components/ui/TagLabel";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+import type { ReactNode } from "react"
+import { cn } from "@/lib/utils"
+import { TagLabel } from "@/components/ui/TagLabel"
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll"
 
 interface ProjectSectionProps {
-  title: string;
-  num: string;
-  children: ReactNode;
-  dark?: boolean;
-  pattern?: "light" | "dark" | "none";
-  className?: string;
+  title: string
+  num: string
+  children: ReactNode
+  dark?: boolean
+  pattern?: "light" | "dark" | "none"
+  className?: string
 }
 
-export function ProjectSection({
-  title,
-  num,
-  children,
-  dark = false,
-  pattern = "none",
-  className,
-}: ProjectSectionProps) {
+export function ProjectSection({ title, num, children, dark = false, pattern = "none", className }: ProjectSectionProps) {
   return (
     <div
       className={cn(
-        "py-20 relative",
+        "relative py-20",
         dark ? "bg-[var(--black)] text-[var(--paper)]" : "bg-[var(--paper)] text-[var(--ink)]",
         pattern === "light" && "bg-pattern-light",
         pattern === "dark" && "bg-pattern-dark",
-        className
+        className,
       )}
     >
-      <div className="max-w-[var(--container)] mx-auto px-7">
+      <div className="mx-auto max-w-[var(--container)] px-7">
         <RevealOnScroll className="mb-10">
           <TagLabel word={title} num={num} />
         </RevealOnScroll>
         {children}
       </div>
     </div>
-  );
+  )
 }
 
 
@@ -1734,7 +1782,14 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function About() {
   return (
-    <Section id="about" data-index="02" dark pattern="dark" cornerSlice="accent" className="py-28">
+    <Section
+      id="about"
+      data-index="02"
+      dark
+      pattern="dark"
+      cornerSlice="accent"
+      className="py-28"
+    >
       <div className="max-w-[var(--container)] mx-auto px-7">
         <RevealOnScroll>
           <TagLabel word="About" num="02" />
@@ -1754,7 +1809,10 @@ export function About() {
                 { num: "C#", label: "Primary Language" },
                 { num: "Open", label: "To Opportunities" },
               ].map(({ num, label }) => (
-                <div key={label} className="border-t border-[var(--line-dark)] pt-3.5">
+                <div
+                  key={label}
+                  className="border-t-2 border-[var(--accent)] pt-3.5"
+                >
                   <p className="font-display text-[2.6rem] text-[var(--accent)] leading-none">
                     {num}
                   </p>
@@ -1769,7 +1827,7 @@ export function About() {
           {/* Avatar */}
           <RevealOnScroll>
             <div
-              className="relative overflow-hidden rounded-[6px] bg-[linear-gradient(150deg,#1e1e16,#0b0b0c_65%)] flex items-center justify-center"
+              className="relative overflow-hidden bg-[linear-gradient(150deg,#1c2412,#0d0e12_65%)] flex items-center justify-center"
               style={{
                 aspectRatio: "4/5",
                 clipPath: "polygon(0 0,100% 0,100% 92%,88% 100%,0 100%)",
@@ -1784,13 +1842,17 @@ export function About() {
                 />
               ) : (
                 <span
-                  className="font-display text-[8rem]"
-                  style={{ color: "rgba(243,243,234,.08)" }}
+                  className="font-display text-[8rem] text-outline-accent"
                   aria-hidden="true"
                 >
                   GP
                 </span>
               )}
+              {/* Hazard tape corner */}
+              <div
+                className="hazard-strip hazard-strip--thin absolute bottom-0 left-0 right-0"
+                aria-hidden="true"
+              />
             </div>
           </RevealOnScroll>
         </div>
@@ -1803,12 +1865,19 @@ export function About() {
 ===== components/sections/Contact.tsx =====
 import { author } from "@/data/author";
 import { Section } from "@/components/ui/Section";
-import { Pill, PillArrow } from "@/components/ui/Pill";
+import { Pill } from "@/components/ui/Pill";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Contact() {
   return (
-    <Section id="contact" data-index="04" dark pattern="dark" cornerSlice="accent" className="py-28">
+    <Section
+      id="contact"
+      data-index="04"
+      dark
+      pattern="dark"
+      cornerSlice="accent"
+      className="py-28"
+    >
       <div className="max-w-[var(--container)] mx-auto px-7">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-14 border-b border-[var(--line-dark)]">
           <RevealOnScroll>
@@ -1816,11 +1885,11 @@ export function Contact() {
               className="font-display uppercase text-[var(--paper)] mb-3"
               style={{ fontSize: "clamp(1.7rem,3vw,2.3rem)" }}
             >
-              Let&apos;s build something
+              Let&apos;s build <span className="text-[var(--accent)]">something</span>
             </h3>
             <p className="text-[var(--muted-light)] leading-relaxed max-w-[420px] text-[.95rem]">
-              Open to full-time roles, contract gameplay work, and the occasional jam team.
-              Reach out with a project or a question.
+              Open to full-time roles, contract gameplay work, and the
+              occasional jam team. Reach out with a project or a question.
             </p>
           </RevealOnScroll>
 
@@ -1864,7 +1933,6 @@ export function Contact() {
 import { author } from "@/data/author";
 import { getFeaturedProjects } from "@/lib/projects";
 import { Pill, PillArrow } from "@/components/ui/Pill";
-import { FilmStrip } from "@/components/ui/FilmStrip";
 
 export function Hero() {
   const featured = getFeaturedProjects().slice(0, 4);
@@ -1873,13 +1941,25 @@ export function Hero() {
     <section
       id="home"
       data-index="00"
-      className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col min-h-[92vh]"
+      className="bg-[var(--black)] text-[var(--paper)] bg-pattern-dark relative overflow-hidden flex flex-col min-h-[92vh]"
       style={{ paddingTop: "var(--nav-h)" }}
     >
-      {/* Diagonal orange accent panel */}
+      {/* Diagonal acid-lime accent panel */}
       <div
         className="absolute top-0 right-0 w-[46%] h-full bg-[var(--accent)] z-0"
         style={{ clipPath: "polygon(38% 0,100% 0,100% 100%,8% 100%)" }}
+        aria-hidden="true"
+      />
+
+      {/* Halftone dots over the accent panel — ZZZ signature texture */}
+      <div
+        className="absolute top-0 right-0 w-[46%] h-full z-0 pointer-events-none"
+        style={{
+          clipPath: "polygon(38% 0,100% 0,100% 100%,8% 100%)",
+          backgroundImage:
+            "radial-gradient(oklch(0.14 0.01 260 / 22%) 1.6px, transparent 1.6px)",
+          backgroundSize: "14px 14px",
+        }}
         aria-hidden="true"
       />
 
@@ -1893,10 +1973,10 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Ghost number */}
+      {/* Ghost hollow number */}
       <span
-        className="absolute right-[-1.5rem] bottom-[-3.2rem] font-display text-[var(--paper)] z-[1] pointer-events-none select-none leading-[.8]"
-        style={{ fontSize: "clamp(7rem,22vw,15rem)", opacity: 0.06 }}
+        className="absolute right-[-1.5rem] bottom-[-3.2rem] font-display text-outline-paper z-[1] pointer-events-none select-none leading-[.8]"
+        style={{ fontSize: "clamp(7rem,22vw,15rem)" }}
         aria-hidden="true"
       >
         00
@@ -1911,7 +1991,7 @@ export function Hero() {
             </p>
 
             <h1
-              className="font-display text-[var(--paper)] my-4 uppercase"
+              className="font-display text-[var(--paper)] my-4 uppercase glitch"
               style={{ fontSize: "clamp(3.6rem,9vw,7.2rem)", lineHeight: 0.92 }}
             >
               {author.name.split(" ").map((word, i) => (
@@ -1940,7 +2020,11 @@ export function Hero() {
               <Pill href="/#projects" variant="accent" className="group">
                 View Projects <PillArrow />
               </Pill>
-              <Pill href="/#contact" variant="outline" className="border-[var(--line-dark)] text-[var(--paper)] hover:border-[var(--accent)] hover:text-[var(--accent)]">
+              <Pill
+                href="/#contact"
+                variant="outline"
+                className="border-[var(--line-dark)] text-[var(--paper)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
                 Get in Touch <PillArrow />
               </Pill>
               {author.resumeUrl && (
@@ -1957,15 +2041,15 @@ export function Hero() {
       {featured.length > 0 && (
         <div className="relative z-[2] border-t border-[var(--line-dark)] bg-[rgba(0,0,0,.35)]">
           <div className="max-w-[var(--container)] mx-auto px-7 flex items-center gap-5 py-4 flex-wrap">
-            <span className="font-label font-bold tracking-[.14em] uppercase text-[.74rem] text-[var(--muted-light)] flex-shrink-0">
-              Featured
+            <span className="font-label font-bold tracking-[.14em] uppercase text-[.74rem] text-[var(--accent)] flex-shrink-0">
+              {"// Featured"}
             </span>
             <div className="flex gap-2 flex-wrap">
               {featured.map((project) => (
                 <a
                   key={project.slug}
                   href={`/projects/${project.slug}`}
-                  className="font-label font-bold text-[.82rem] tracking-[.04em] border border-[var(--line-dark)] rounded-lg px-4 py-2 text-[var(--muted-light)] transition-all duration-200 hover:text-[var(--paper)] hover:border-[var(--paper)]"
+                  className="font-label font-bold text-[.82rem] tracking-[.04em] border border-[var(--line-dark)] px-4 py-2 text-[var(--muted-light)] transition-all duration-200 hover:text-[var(--black)] hover:bg-[var(--accent)] hover:border-[var(--accent)] [clip-path:polygon(6%_0,100%_0,94%_100%,0_100%)]"
                 >
                   {project.title.slice(0, 12)}
                 </a>
@@ -1975,7 +2059,8 @@ export function Hero() {
         </div>
       )}
 
-      <FilmStrip />
+      {/* ZZZ hazard tape divider */}
+      <div className="hazard-strip relative z-[2]" aria-hidden="true" />
     </section>
   );
 }
@@ -2001,13 +2086,22 @@ export function Projects() {
   const hasMore = rest.length > 0;
 
   return (
-    <Section id="projects" data-index="01" pattern="light" cornerSlice="dark" className="py-28">
+    <Section
+      id="projects"
+      data-index="01"
+      pattern="light"
+      cornerSlice="dark"
+      className="py-28"
+    >
       <div className="max-w-[var(--container)] mx-auto px-7">
         <RevealOnScroll className="mb-10">
           <TagLabel word="Projects" num="01" />
-          <h2 className="section-title text-[var(--ink)]">Shipped &amp; in progress</h2>
+          <h2 className="section-title text-[var(--ink)]">
+            Shipped &amp; in progress
+          </h2>
           <p className="text-[var(--muted)] leading-relaxed max-w-[560px] mt-2">
-            Games, tools, and systems — spanning gameplay programming, editor tooling, and performance engineering.
+            Games, tools, and systems — spanning gameplay programming, editor
+            tooling, and performance engineering.
           </p>
         </RevealOnScroll>
 
@@ -2021,11 +2115,7 @@ export function Projects() {
 
         {hasMore && (
           <div className="flex justify-center mt-12">
-            <Pill
-              variant="dark"
-              onClick={() => setShowAll((v) => !v)}
-              className="group"
-            >
+            <Pill variant="dark" onClick={() => setShowAll((v) => !v)} className="group">
               {showAll ? "Show Less" : "View All Projects"} <PillArrow />
             </Pill>
           </div>
@@ -2049,11 +2139,19 @@ export function Skills() {
   const cardCategories = skills.slice(2);
 
   return (
-    <Section id="skills" data-index="03" pattern="light" cornerSlice="dark" className="py-28">
+    <Section
+      id="skills"
+      data-index="03"
+      pattern="light"
+      cornerSlice="dark"
+      className="py-28"
+    >
       <div className="max-w-[var(--container)] mx-auto px-7">
         <RevealOnScroll className="mb-10">
           <TagLabel word="Skills" num="03" />
-          <h2 className="section-title text-[var(--ink)]">What I bring to a team</h2>
+          <h2 className="section-title text-[var(--ink)]">
+            What I bring to a team
+          </h2>
           <p className="text-[var(--muted)] leading-relaxed max-w-[560px] mt-2">
             Core technologies and the tools I rely on day to day.
           </p>
@@ -2079,7 +2177,7 @@ export function Skills() {
           {/* Right: dark skill card */}
           <RevealOnScroll>
             <div
-              className="bg-[var(--black)] text-[var(--paper)] rounded-[8px] p-8"
+              className="bg-[var(--black)] text-[var(--paper)] p-8 shadow-[8px_8px_0_0_var(--accent)]"
               style={{ clipPath: "polygon(0 0,100% 0,100% 92%,90% 100%,0 100%)" }}
             >
               {cardCategories.map((category) => (
@@ -2092,7 +2190,9 @@ export function Skills() {
                       key={skill.name}
                       className="flex justify-between items-center py-3 border-b border-[var(--line-dark)] last:border-0 font-label"
                     >
-                      <span className="font-semibold text-[.95rem]">{skill.name}</span>
+                      <span className="font-semibold text-[.95rem]">
+                        {skill.name}
+                      </span>
                     </div>
                   ))}
                 </div>
@@ -2107,66 +2207,57 @@ export function Skills() {
 
 
 ===== components/ui/Button.tsx =====
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { Slot } from "radix-ui"
+import { Button as ButtonPrimitive } from '@base-ui/react/button'
+import { cva, type VariantProps } from 'class-variance-authority'
 
-import { cn } from "@/lib/utils"
+import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
   "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default: 'bg-primary text-primary-foreground [a]:hover:bg-primary/80',
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          'border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          'bg-secondary text-secondary-foreground hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
         ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+          'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
         destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
+          'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
+        link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
         default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+          'h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
         sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-xs":
+        lg: 'h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
+        icon: 'size-8',
+        'icon-xs':
           "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-lg": "size-9",
+        'icon-sm':
+          'size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg',
+        'icon-lg': 'size-9',
       },
     },
     defaultVariants: {
-      variant: "default",
-      size: "default",
+      variant: 'default',
+      size: 'default',
     },
-  }
+  },
 )
 
 function Button({
   className,
-  variant = "default",
-  size = "default",
-  asChild = false,
+  variant = 'default',
+  size = 'default',
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }) {
-  const Comp = asChild ? Slot.Root : "button"
-
+}: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
-    <Comp
+    <ButtonPrimitive
       data-slot="button"
-      data-variant={variant}
-      data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
@@ -2190,10 +2281,11 @@ export function Chip({ children, className }: ChipProps) {
       className={cn(
         "inline-block font-label font-semibold tracking-[.04em] uppercase text-[.72rem]",
         "px-[.7rem] py-[.35rem] border border-[var(--line)] rounded-[3px] text-[var(--muted)]",
+        "-skew-x-6",
         className
       )}
     >
-      {children}
+      <span className="inline-block skew-x-6">{children}</span>
     </span>
   );
 }
@@ -2236,13 +2328,16 @@ interface PillProps {
 }
 
 const variantClasses = {
-  accent:  "bg-[var(--accent)] text-[var(--black)] hover:bg-[var(--accent-deep)]",
-  dark:    "bg-[var(--black)] text-[var(--paper)] hover:shadow-[0_0_0_2px_var(--accent)_inset]",
-  outline: "bg-transparent border-2 border-current hover:border-[var(--accent)] hover:text-[var(--accent)]",
+  accent:
+    "bg-[var(--accent)] text-[var(--black)] hover:bg-[var(--accent-deep)] shadow-[4px_4px_0_0_var(--black)] hover:shadow-[2px_2px_0_0_var(--black)] hover:translate-x-0.5 hover:translate-y-0.5",
+  dark: "bg-[var(--black)] text-[var(--paper)] hover:shadow-[0_0_0_2px_var(--accent)_inset]",
+  outline:
+    "bg-transparent border-2 border-current hover:border-[var(--accent)] hover:text-[var(--accent)]",
 };
 
+// ZZZ style: angular parallelogram pills instead of rounded ones
 const baseClasses =
-  "inline-flex items-center gap-2 font-label font-bold uppercase tracking-[.06em] text-[.85rem] px-6 py-3 rounded-full transition-all duration-200 ease-[var(--ease)] whitespace-nowrap hover:-translate-y-0.5";
+  "inline-flex items-center gap-2 font-label font-bold uppercase tracking-[.06em] text-[.85rem] px-6 py-3 transition-all duration-200 ease-[var(--ease)] whitespace-nowrap [clip-path:polygon(8%_0,100%_0,92%_100%,0_100%)]";
 
 export function Pill({
   children,
@@ -2287,7 +2382,13 @@ export function PillArrow() {
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-export function RevealOnScroll({ children, className = "" }: { children: ReactNode; className?: string }) {
+export function RevealOnScroll({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -2327,7 +2428,7 @@ import { cn } from "@/lib/utils";
 
 interface SectionProps {
   id?: string;
-  title?: string;                 // ← add this
+  title?: string;
   children: ReactNode;
   className?: string;
   dark?: boolean;
@@ -2338,7 +2439,7 @@ interface SectionProps {
 
 export function Section({
   id,
-  title,                          // ← add this
+  title,
   children,
   className,
   dark = false,
@@ -2368,11 +2469,95 @@ export function Section({
           aria-hidden="true"
         />
       )}
-      {title && <h2 className="section-title">{title}</h2>}   {/* ← add this */}
+      {title && <h2 className="section-title">{title}</h2>}
       {children}
     </section>
   );
 }
+
+
+===== components/ui/SectionRail.tsx =====
+"use client";
+
+import { useActiveSection } from "@/hooks/useActiveSection";
+
+interface SectionRailProps {
+  sections: { index: string; href: string }[];
+}
+
+/**
+ * Fixed vertical rail on the right edge of the homepage showing which
+ * section is in view — e.g. "00 / 01 / 02 / 03 / 04" with the active
+ * one lit up in signal lime, plus prev/next arrows.
+ *
+ * This mirrors the counter on the right edge of the ZZZ homepage
+ * (screenshots show "03", "04", "05" ticking up as the page scrolls).
+ * It only belongs on the homepage because the homepage sections are a
+ * genuine ordered sequence — the same reasoning ProjectSection already
+ * uses for its "num" prop.
+ *
+ * Hidden below the lg breakpoint: on narrow viewports it would collide
+ * with content, and mobile visitors scroll by touch, not by rail.
+ */
+export function SectionRail({ sections }: SectionRailProps) {
+  const indices = sections.map((s) => s.index);
+  const active = useActiveSection(indices);
+  const activeIdx = Math.max(indices.indexOf(active), 0);
+
+  const goTo = (i: number) => {
+    const clamped = Math.min(Math.max(i, 0), sections.length - 1);
+    const href = sections[clamped]?.href;
+    if (href) {
+      document.querySelector(href.replace(window.location.pathname, ""))
+        ?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  return (
+    <nav
+      className="section-rail hidden lg:flex"
+      aria-label="Homepage section index"
+    >
+      <button
+        type="button"
+        className="rail-arrow"
+        onClick={() => goTo(activeIdx - 1)}
+        aria-label="Previous section"
+        disabled={activeIdx === 0}
+      >
+        ▲
+      </button>
+
+      <span className="rail-track" aria-hidden="true" />
+
+      <ul className="flex flex-col items-center gap-2.5">
+        {sections.map((s, i) => (
+          <li key={s.index}>
+            <a
+              href={s.href}
+              className={`rail-num ${i === activeIdx ? "is-active" : ""}`}
+            >
+              {s.index}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <span className="rail-track" aria-hidden="true" />
+
+      <button
+        type="button"
+        className="rail-arrow"
+        onClick={() => goTo(activeIdx + 1)}
+        aria-label="Next section"
+        disabled={activeIdx === sections.length - 1}
+      >
+        ▼
+      </button>
+    </nav>
+  );
+}
+
 
 ===== components/ui/TagLabel.tsx =====
 interface TagLabelProps {
@@ -2415,6 +2600,7 @@ export const author: Author = {
     },
   ],
 };
+
 
 ===== data/projects.ts =====
 import type { Project } from "@/types";
@@ -2527,7 +2713,7 @@ export const projects: Project[] = [
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles:["SOLID", "OOP"],
+      principles: ["SOLID", "OOP"],
       patterns: ["Observer", "Object Pooling"],
     },
 
@@ -3023,7 +3209,7 @@ export const projects: Project[] = [
     ],
 
     overview:
-      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity’s free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It’s a fast journey through Unity’s legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
+      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity's free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It's a fast journey through Unity's legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
 
     // Classification
     genres: ["Adventure", "Puzzle"],
@@ -3262,6 +3448,7 @@ export const projects: Project[] = [
   },
 ];
 
+
 ===== data/skills.ts =====
 import type { SkillCategory } from "@/types/types";
 
@@ -3314,6 +3501,52 @@ export const skills: SkillCategory[] = [
     ],
   },
 ];
+
+
+===== hooks/useActiveSection.ts =====
+"use client";
+
+import { useEffect, useState } from "react";
+
+/**
+ * Tracks which section (identified by its `data-index` attribute, e.g. "00")
+ * is currently most visible in the viewport.
+ *
+ * Used by SectionRail (the fixed chapter counter) and by the Navbar (to
+ * highlight the matching nav link) so both stay in sync with real scroll
+ * position rather than duplicating observer logic.
+ */
+export function useActiveSection(indices: string[]): string {
+  const [active, setActive] = useState(indices[0] ?? "00");
+
+  useEffect(() => {
+    const sections = indices
+      .map((index) => document.querySelector(`[data-index="${index}"]`))
+      .filter((el): el is Element => el !== null);
+
+    if (sections.length === 0 || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+        if (visible) {
+          const index = visible.target.getAttribute("data-index");
+          if (index) setActive(index);
+        }
+      },
+      { threshold: [0.25, 0.5, 0.75], rootMargin: "-72px 0px 0px 0px" }
+    );
+
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [indices]);
+
+  return active;
+}
+
 
 ===== lib/projects.ts =====
 import { projects } from "@/data/projects";
@@ -3572,4 +3805,5 @@ export interface ProjectLinks {
     website?: string;
   };
 }
+
 

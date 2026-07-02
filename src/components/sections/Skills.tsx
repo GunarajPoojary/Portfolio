@@ -10,11 +10,19 @@ export function Skills() {
   const cardCategories = skills.slice(2);
 
   return (
-    <Section id="skills" data-index="03" pattern="light" cornerSlice="dark" className="py-28">
+    <Section
+      id="skills"
+      data-index="03"
+      pattern="light"
+      cornerSlice="dark"
+      className="py-28"
+    >
       <div className="max-w-[var(--container)] mx-auto px-7">
         <RevealOnScroll className="mb-10">
           <TagLabel word="Skills" num="03" />
-          <h2 className="section-title text-[var(--ink)]">What I bring to a team</h2>
+          <h2 className="section-title text-[var(--ink)]">
+            What I bring to a team
+          </h2>
           <p className="text-[var(--muted)] leading-relaxed max-w-[560px] mt-2">
             Core technologies and the tools I rely on day to day.
           </p>
@@ -40,7 +48,7 @@ export function Skills() {
           {/* Right: dark skill card */}
           <RevealOnScroll>
             <div
-              className="bg-[var(--black)] text-[var(--paper)] rounded-[8px] p-8"
+              className="bg-[var(--black)] text-[var(--paper)] p-8 shadow-[8px_8px_0_0_var(--accent)]"
               style={{ clipPath: "polygon(0 0,100% 0,100% 92%,90% 100%,0 100%)" }}
             >
               {cardCategories.map((category) => (
@@ -53,7 +61,9 @@ export function Skills() {
                       key={skill.name}
                       className="flex justify-between items-center py-3 border-b border-[var(--line-dark)] last:border-0 font-label"
                     >
-                      <span className="font-semibold text-[.95rem]">{skill.name}</span>
+                      <span className="font-semibold text-[.95rem]">
+                        {skill.name}
+                      </span>
                     </div>
                   ))}
                 </div>

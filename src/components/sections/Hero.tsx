@@ -1,7 +1,6 @@
 import { author } from "@/data/author";
 import { getFeaturedProjects } from "@/lib/projects";
 import { Pill, PillArrow } from "@/components/ui/Pill";
-import { FilmStrip } from "@/components/ui/FilmStrip";
 
 export function Hero() {
   const featured = getFeaturedProjects().slice(0, 4);
@@ -10,13 +9,25 @@ export function Hero() {
     <section
       id="home"
       data-index="00"
-      className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col min-h-[92vh]"
+      className="bg-[var(--black)] text-[var(--paper)] bg-pattern-dark relative overflow-hidden flex flex-col min-h-[92vh]"
       style={{ paddingTop: "var(--nav-h)" }}
     >
-      {/* Diagonal orange accent panel */}
+      {/* Diagonal acid-lime accent panel */}
       <div
         className="absolute top-0 right-0 w-[46%] h-full bg-[var(--accent)] z-0"
         style={{ clipPath: "polygon(38% 0,100% 0,100% 100%,8% 100%)" }}
+        aria-hidden="true"
+      />
+
+      {/* Halftone dots over the accent panel — ZZZ signature texture */}
+      <div
+        className="absolute top-0 right-0 w-[46%] h-full z-0 pointer-events-none"
+        style={{
+          clipPath: "polygon(38% 0,100% 0,100% 100%,8% 100%)",
+          backgroundImage:
+            "radial-gradient(oklch(0.14 0.01 260 / 22%) 1.6px, transparent 1.6px)",
+          backgroundSize: "14px 14px",
+        }}
         aria-hidden="true"
       />
 
@@ -30,10 +41,10 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      {/* Ghost number */}
+      {/* Ghost hollow number */}
       <span
-        className="absolute right-[-1.5rem] bottom-[-3.2rem] font-display text-[var(--paper)] z-[1] pointer-events-none select-none leading-[.8]"
-        style={{ fontSize: "clamp(7rem,22vw,15rem)", opacity: 0.06 }}
+        className="absolute right-[-1.5rem] bottom-[-3.2rem] font-display text-outline-paper z-[1] pointer-events-none select-none leading-[.8]"
+        style={{ fontSize: "clamp(7rem,22vw,15rem)" }}
         aria-hidden="true"
       >
         00
@@ -48,7 +59,7 @@ export function Hero() {
             </p>
 
             <h1
-              className="font-display text-[var(--paper)] my-4 uppercase"
+              className="font-display text-[var(--paper)] my-4 uppercase glitch"
               style={{ fontSize: "clamp(3.6rem,9vw,7.2rem)", lineHeight: 0.92 }}
             >
               {author.name.split(" ").map((word, i) => (
@@ -77,7 +88,11 @@ export function Hero() {
               <Pill href="/#projects" variant="accent" className="group">
                 View Projects <PillArrow />
               </Pill>
-              <Pill href="/#contact" variant="outline" className="border-[var(--line-dark)] text-[var(--paper)] hover:border-[var(--accent)] hover:text-[var(--accent)]">
+              <Pill
+                href="/#contact"
+                variant="outline"
+                className="border-[var(--line-dark)] text-[var(--paper)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
                 Get in Touch <PillArrow />
               </Pill>
               {author.resumeUrl && (
@@ -94,15 +109,15 @@ export function Hero() {
       {featured.length > 0 && (
         <div className="relative z-[2] border-t border-[var(--line-dark)] bg-[rgba(0,0,0,.35)]">
           <div className="max-w-[var(--container)] mx-auto px-7 flex items-center gap-5 py-4 flex-wrap">
-            <span className="font-label font-bold tracking-[.14em] uppercase text-[.74rem] text-[var(--muted-light)] flex-shrink-0">
-              Featured
+            <span className="font-label font-bold tracking-[.14em] uppercase text-[.74rem] text-[var(--accent)] flex-shrink-0">
+              {"// Featured"}
             </span>
             <div className="flex gap-2 flex-wrap">
               {featured.map((project) => (
                 <a
                   key={project.slug}
                   href={`/projects/${project.slug}`}
-                  className="font-label font-bold text-[.82rem] tracking-[.04em] border border-[var(--line-dark)] rounded-lg px-4 py-2 text-[var(--muted-light)] transition-all duration-200 hover:text-[var(--paper)] hover:border-[var(--paper)]"
+                  className="font-label font-bold text-[.82rem] tracking-[.04em] border border-[var(--line-dark)] px-4 py-2 text-[var(--muted-light)] transition-all duration-200 hover:text-[var(--black)] hover:bg-[var(--accent)] hover:border-[var(--accent)] [clip-path:polygon(6%_0,100%_0,94%_100%,0_100%)]"
                 >
                   {project.title.slice(0, 12)}
                 </a>
@@ -112,7 +127,8 @@ export function Hero() {
         </div>
       )}
 
-      <FilmStrip />
+      {/* ZZZ hazard tape divider */}
+      <div className="hazard-strip relative z-[2]" aria-hidden="true" />
     </section>
   );
 }

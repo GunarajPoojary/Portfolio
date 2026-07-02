@@ -6,11 +6,11 @@ import { author } from "@/data/author";
 import { Pill, PillArrow } from "@/components/ui/Pill";
 
 const navLinks = [
-  { label: "Home",     href: "/#home",     nav: "home" },
+  { label: "Home", href: "/#home", nav: "home" },
   { label: "Projects", href: "/#projects", nav: "projects" },
-  { label: "About",    href: "/#about",    nav: "about" },
-  { label: "Skills",   href: "/#skills",   nav: "skills" },
-  { label: "Contact",  href: "/#contact",  nav: "contact" },
+  { label: "About", href: "/#about", nav: "about" },
+  { label: "Skills", href: "/#skills", nav: "skills" },
+  { label: "Contact", href: "/#contact", nav: "contact" },
 ];
 
 // Initials from author name e.g. "Gunaraj Poojary" → "GP"
@@ -27,16 +27,20 @@ export function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 bg-[var(--black)] border-b border-[var(--line-dark)]"
       style={{ height: "var(--nav-h)" }}
     >
-      <div
-        className="max-w-[var(--container)] mx-auto px-7 flex items-center justify-between gap-6 h-full"
-      >
+      <div className="max-w-[var(--container)] mx-auto px-7 flex items-center justify-between gap-6 h-full">
         {/* Brand */}
-        <Link href="/#home" className="flex items-center gap-3" aria-label={`${author.name} — home`}>
+        <Link
+          href="/#home"
+          className="flex items-center gap-3"
+          aria-label={`${author.name} — home`}
+        >
           <span
             className="w-[38px] h-[38px] bg-[var(--accent)] flex items-center justify-center flex-shrink-0"
             style={{ clipPath: "polygon(15% 0,100% 0,85% 100%,0 100%)" }}
           >
-            <span className="font-display text-[var(--black)] text-[1rem]">{initials}</span>
+            <span className="font-display text-[var(--black)] text-[1rem]">
+              {initials}
+            </span>
           </span>
           <span className="flex flex-col leading-none">
             <strong className="font-label font-bold text-[var(--paper)] tracking-[.04em] text-[1rem] uppercase">
@@ -55,7 +59,7 @@ export function Navbar() {
               key={link.nav}
               href={link.href}
               data-nav={link.nav}
-              className="font-label font-semibold tracking-[.05em] uppercase text-[.86rem] text-[var(--muted-light)] px-4 py-2 rounded-full transition-colors duration-200 hover:text-[var(--paper)]"
+              className="font-label font-semibold tracking-[.05em] uppercase text-[.86rem] text-[var(--muted-light)] px-4 py-2 transition-colors duration-200 hover:text-[var(--accent)]"
             >
               {link.label}
             </Link>
