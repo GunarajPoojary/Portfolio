@@ -5,351 +5,144 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ============================================================
-   DESIGN TOKENS
-   Every color, font, radius, and easing lives here.
-   To retheme the entire site: edit these variables only.
-   Components never hardcode colors — they reference tokens.
-   ============================================================ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
 
 :root {
-  /* --- Color palette --- */
-  --black:            oklch(0.10 0 0);
-  --panel:            oklch(0.13 0 0);
-  --paper:            oklch(0.96 0.004 95);       /* warm off-white */
-  --paper-dim:        oklch(0.92 0.004 95);
-  --ink:              oklch(0.10 0 0);
-
-  --accent:           oklch(0.68 0.18 46);        /* vivid orange */
-  --accent-deep:      oklch(0.60 0.18 46);        /* deeper orange for hover */
-  --accent-subtle:    oklch(0.68 0.18 46 / 12%);  /* tinted fill */
-
-  --muted:            oklch(0.50 0 0);
-  --muted-light:      oklch(0.68 0 0);
-  --red:              oklch(0.60 0.22 22);
-
-  /* --- Semantic aliases (used by Tailwind via @theme inline) --- */
-  --background:       var(--paper);
-  --foreground:       var(--ink);
-  --card:             oklch(1 0 0);
-  --card-foreground:  var(--ink);
-  --primary:          var(--ink);
-  --primary-foreground: var(--paper);
-  --secondary:        var(--paper-dim);
-  --secondary-foreground: var(--ink);
-  --muted-color:      var(--paper-dim);
-  --muted-foreground: var(--muted);
-  --border:           oklch(0.10 0 0 / 12%);
-  --input:            oklch(0.10 0 0 / 12%);
-  --ring:             var(--accent);
-  --destructive:      var(--red);
-  --radius:           0.375rem;
-
-  /* --- Typography --- */
-  --font-display:     'Anton', sans-serif;
-  --font-label:       'Barlow Condensed', sans-serif;
-  --font-body:        'Inter', sans-serif;
-  --font-sans:        var(--font-body);
-  --font-mono:        ui-monospace, 'Cascadia Code', monospace;
-
-  /* --- Motion --- */
-  --ease:             cubic-bezier(.2,.8,.2,1);
-  --ease-in:          cubic-bezier(.4,0,1,1);
-  --ease-out:         cubic-bezier(0,0,.2,1);
-
-  /* --- Layout --- */
-  --nav-h:            72px;
-  --container:        1240px;
-
-  /* --- Shadows --- */
-  --shadow-sm:        0 2px 8px -2px oklch(0.10 0 0 / 18%);
-  --shadow-md:        0 8px 24px -6px oklch(0.10 0 0 / 24%);
-  --shadow-lg:        0 20px 48px -12px oklch(0.10 0 0 / 32%);
-
-  /* --- Line colors --- */
-  --line:             oklch(0.10 0 0 / 12%);
-  --line-dark:        oklch(1 0 0 / 12%);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
 }
 
-/* ============================================================
-   TAILWIND @theme BRIDGE
-   Maps our tokens to Tailwind's CSS variable system.
-   ============================================================ */
-@theme inline {
-  --color-background:           var(--background);
-  --color-foreground:           var(--foreground);
-  --color-card:                 var(--card);
-  --color-card-foreground:      var(--card-foreground);
-  --color-primary:              var(--primary);
-  --color-primary-foreground:   var(--primary-foreground);
-  --color-secondary:            var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted:                var(--muted-color);
-  --color-muted-foreground:     var(--muted-foreground);
-  --color-accent:               var(--accent);
-  --color-accent-foreground:    var(--ink);
-  --color-border:               var(--border);
-  --color-input:                var(--input);
-  --color-ring:                 var(--ring);
-  --color-destructive:          var(--destructive);
-
-  --font-sans:                  var(--font-body);
-  --font-mono:                  var(--font-mono);
-
-  --radius-sm:   calc(var(--radius) * 0.6);
-  --radius-md:   calc(var(--radius) * 0.8);
-  --radius-lg:   var(--radius);
-  --radius-xl:   calc(var(--radius) * 2);
-  --radius-2xl:  calc(var(--radius) * 3);
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* ============================================================
-   BASE STYLES
-   ============================================================ */
 @layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
+  * {
+    @apply border-border outline-ring/50;
   }
-
-  html {
-    scroll-behavior: smooth;
-    font-family: var(--font-body);
-  }
-
   body {
     @apply bg-background text-foreground;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
-    text-transform: uppercase;
-    line-height: 0.95;
-    letter-spacing: 0.01em;
-  }
-
-  img, svg {
-    display: block;
-    max-width: 100%;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  button {
-    font-family: var(--font-body);
-    cursor: pointer;
-    border: none;
-    background: none;
-    color: inherit;
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
-  }
-
-  section {
-    scroll-margin-top: var(--nav-h);
-    position: relative;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-    }
-    html {
-      scroll-behavior: auto;
-    }
-  }
-}
-
-/* ============================================================
-   UTILITY CLASSES
-   Design-system-level utilities not in Tailwind core.
-   ============================================================ */
-@layer utilities {
-  /* Typography roles */
-  .font-display  { font-family: var(--font-display); }
-  .font-label    { font-family: var(--font-label); }
-  .font-body     { font-family: var(--font-body); }
-
-  /* Eyebrow label */
-  .eyebrow {
-    font-family: var(--font-label);
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-
-  /* Skewed accent section label */
-  .tag-label {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.6rem;
-    background: var(--accent);
-    color: var(--black);
-    padding: 0.5rem 1.4rem 0.5rem 1.1rem;
-    transform: skewX(-10deg);
-    margin-bottom: 1.6rem;
-  }
-  .tag-label > span {
-    display: inline-block;
-    transform: skewX(10deg);
-  }
-  .tag-label .tag-word {
-    font-family: var(--font-label);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-size: 0.95rem;
-  }
-  .tag-label .tag-num {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-  }
-
-  /* Section title */
-  .section-title {
-    font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3rem);
-    text-transform: uppercase;
-    margin-bottom: 0.6rem;
-    line-height: 0.95;
-  }
-
-  /* Diagonal corner slice decoration */
-  .corner-slice {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 140px;
-    height: 140px;
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-    overflow: hidden;
-    z-index: 1;
-  }
-  .corner-slice::before {
-    content: '';
-    position: absolute;
-    inset: -20% -20%;
-    background-image: repeating-linear-gradient(
-      135deg,
-      oklch(1 0 0 / 16%) 0 2px,
-      transparent 2px 13px
-    );
-  }
-  .corner-slice-dark  { background: var(--black); }
-  .corner-slice-accent { background: var(--accent); }
-  .corner-slice-accent::before {
-    background-image: repeating-linear-gradient(
-      135deg,
-      oklch(0.10 0 0 / 18%) 0 2px,
-      transparent 2px 13px
-    );
-  }
-
-  /* Film strip decoration */
-  .filmstrip {
-    height: 26px;
-    display: flex;
-    align-items: center;
-    background: var(--black);
-    gap: 10px;
-    padding: 0 12px;
-    overflow: hidden;
-  }
-  .filmstrip span {
-    width: 10px;
-    height: 10px;
-    background: var(--paper);
-    flex-shrink: 0;
-    border-radius: 1px;
-  }
-
-  /* Background texture patterns */
-  .bg-pattern-light {
-    background-image:
-      repeating-linear-gradient(
-        135deg,
-        oklch(0.10 0 0 / 7%) 0 1.5px,
-        transparent 1.5px 30px
-      ),
-      radial-gradient(circle at 85% 8%, oklch(0.68 0.18 46 / 14%), transparent 45%),
-      radial-gradient(circle at 6% 95%, oklch(0.68 0.18 46 / 8%), transparent 40%);
-  }
-  .bg-pattern-dark {
-    background-image:
-      repeating-linear-gradient(
-        135deg,
-        oklch(1 0 0 / 8%) 0 1.5px,
-        transparent 1.5px 30px
-      ),
-      radial-gradient(circle at 12% 92%, oklch(0.68 0.18 46 / 12%), transparent 45%),
-      radial-gradient(circle at 92% 6%, oklch(0.68 0.18 46 / 7%), transparent 40%);
-  }
-
-  /* Scroll reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.7s var(--ease),
-      transform 0.7s var(--ease);
-  }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Status dot pulse */
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 1.8s ease-in-out infinite;
-    flex-shrink: 0;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.35; }
+  html {
+    @apply font-sans;
   }
 }
 
 ===== app/layout.tsx =====
 import type { Metadata } from "next";
-import { Anton, Barlow_Condensed, Inter } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { author } from "@/data/author";
 
-const anton = Anton({
-  variable: "--font-display",
-  weight: "400",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-label",
-  weight: ["500", "600", "700"],
-  subsets: ["latin"],
-});
-
-const inter = Inter({
-  variable: "--font-body",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -366,11 +159,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
-      </body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
@@ -378,8 +169,9 @@ export default function RootLayout({
 ===== app/page.tsx =====
 import { Navbar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
+
 import { Hero } from "@/components/sections/Hero";
-import { Projects } from "@/components/sections/Projects";
+import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { Contact } from "@/components/sections/Contact";
@@ -388,13 +180,15 @@ export default function HomePage() {
   return (
     <>
       <Navbar />
-      <main>
+
+      <main className="space-y-8 p-8">
         <Hero />
-        <Projects />
+        <FeaturedProjects />
         <About />
         <Skills />
         <Contact />
       </main>
+
       <Footer />
     </>
   );
@@ -405,20 +199,7 @@ import { notFound } from "next/navigation";
 import { getProjectBySlug, getProjects } from "@/lib/projects";
 import { Navbar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
-
-import { ProjectHeader } from "@/components/project/sections/ProjectHeader";
-import { ProjectCover } from "@/components/project/sections/ProjectCover";
-import { ProjectOverview } from "@/components/project/sections/ProjectOverview";
-import { ProjectTeam } from "@/components/project/sections/ProjectTeam";
-import { ProjectFeatures } from "@/components/project/sections/ProjectFeatures";
-import { ProjectMedia } from "@/components/project/sections/ProjectMedia";
-import { ProjectContributions } from "@/components/project/sections/ProjectContributions";
-import { ProjectTechnologies } from "@/components/project/sections/ProjectTechnologies";
-import { ProjectEditorTools } from "@/components/project/sections/ProjectEditorTools";
-import { ProjectCodeSamples } from "@/components/project/sections/ProjectCodeSamples";
-import { ProjectChallenges } from "@/components/project/sections/ProjectChallenges";
-import { ProjectLessonsLearned } from "@/components/project/sections/ProjectLessonsLearned";
-import { ProjectLinks } from "@/components/project/sections/ProjectLinks";
+import { CodeSampleBlock } from "@/components/project/CodeSampleBlock";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -438,244 +219,439 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <Navbar />
       <main className="p-8 space-y-8">
-        <ProjectHeader project={project} />
-        <ProjectCover project={project} />
-        <ProjectOverview project={project} />
-        <ProjectTeam project={project} />
-        <ProjectFeatures project={project} />
-        <ProjectMedia project={project} />
-        <ProjectContributions project={project} />
-        <ProjectTechnologies project={project} />
-        <ProjectEditorTools project={project} />
-        <ProjectCodeSamples project={project} />
-        <ProjectChallenges project={project} />
-        <ProjectLessonsLearned project={project} />
-        <ProjectLinks project={project} />
+
+        {/* Header */}
+        <section className="border p-8 space-y-2">
+          <div className="flex justify-between items-start">
+            <div className="space-y-1">
+              <h1>{project.title}</h1>
+              {project.subtitle && (
+                <p className="text-muted-foreground">{project.subtitle}</p>
+              )}
+            </div>
+            <span className="border px-3 py-1 text-sm">{project.status}</span>
+          </div>
+
+          <div className="flex flex-wrap gap-2 pt-2">
+            <span className="border px-2 py-0.5 text-xs">{project.projectType}</span>
+            {project.genres?.map((genre) => (
+              <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
+            ))}
+            {project.platforms.map((platform) => (
+              <span key={platform.name} className="border px-2 py-0.5 text-xs">{platform.name}</span>
+            ))}
+          </div>
+
+          {project.disclaimer && (
+            <p className="text-xs text-muted-foreground border-t pt-2 mt-2">
+              {project.disclaimer}
+            </p>
+          )}
+        </section>
+
+        {/* Cover */}
+        {project.cover && (
+          <section className="border p-8 space-y-2">
+            <h2>Cover</h2>
+            <img
+              src={project.cover}
+              alt={`${project.title} cover`}
+              className="w-full object-cover"
+            />
+          </section>
+        )}
+
+        {/* Overview */}
+        <section className="border p-8 space-y-4">
+          <h2>Overview</h2>
+          <p>{project.overview}</p>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">Engine</p>
+              <p>{project.engine}</p>
+            </div>
+            <div className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">Languages</p>
+              <p>{project.languages.join(", ")}</p>
+            </div>
+            <div className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">Team Size</p>
+              <p>{project.teamSize ?? "—"}</p>
+            </div>
+            <div className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">Duration</p>
+              <p>
+                {project.duration
+                  ? `${project.duration.start} — ${project.duration.end ?? "Present"}`
+                  : "—"}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Team */}
+        {project.contributors && project.contributors.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Team</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {project.contributors.map((c, i) => (
+                <div key={i} className="border p-4 space-y-1">
+                  <p className="font-semibold">{c.name.trim()}</p>
+                  <p className="text-sm text-muted-foreground">{c.role.trim()}</p>
+                  {c.website && (
+                    <a
+                      href={c.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs hover:underline block pt-1"
+                    >
+                      {c.website.replace("https://", "")}
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Features */}
+        {project.features && project.features.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Features</h2>
+            <ul className="space-y-2">
+              {project.features.map((feature, i) => (
+                <li key={i} className="border p-3 text-sm">{feature}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Screenshots */}
+        {project.screenshots && project.screenshots.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Screenshots</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {project.screenshots.map((s, i) => (
+                <div key={i} className="border space-y-1">
+                  <img
+                    src={s.image}
+                    alt={s.caption ?? `Screenshot ${i + 1}`}
+                    className="w-full object-cover"
+                  />
+                  {s.caption && (
+                    <p className="text-xs text-muted-foreground p-2">{s.caption}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Videos */}
+        {project.videos && project.videos.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Videos</h2>
+            <div className="grid grid-cols-2 gap-4">
+              {project.videos.map((v, i) => (
+                <div key={i} className="border">
+                  {v.type === "youtube" ? (
+                    <iframe
+                      src={`https://www.youtube.com/embed/${v.url}`}
+                      title={v.title ?? `Video ${i + 1}`}
+                      className="w-full aspect-video"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <video
+                      src={v.url}
+                      controls
+                      className="w-full"
+                    />
+                  )}
+                  {(v.title || v.caption) && (
+                    <p className="text-xs text-muted-foreground p-2">
+                      {v.title ?? v.caption}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* My Contributions */}
+        <section className="border p-8 space-y-4">
+          <h2>My Contributions</h2>
+          <div className="space-y-4">
+            {project.contributions.map((contribution) => (
+              <div key={contribution.category} className="border p-4 space-y-2">
+                <p className="font-semibold">{contribution.category}</p>
+                <ul className="space-y-1">
+                  {contribution.items.map((item, i) => (
+                    <li key={i} className="text-sm">— {item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Technologies */}
+        <section className="border p-8 space-y-4">
+          <h2>Technologies</h2>
+          <div className="flex flex-wrap gap-2">
+            {project.technologies.map((tech) => (
+              <div key={tech.name} className="border px-3 py-2 space-y-0.5">
+                <p className="text-sm">{tech.name}</p>
+                <p className="text-xs text-muted-foreground">{tech.category}</p>
+              </div>
+            ))}
+          </div>
+
+          {project.architecture && (
+            <div className="grid grid-cols-2 gap-4 pt-2">
+              {project.architecture.principles && project.architecture.principles.length > 0 && (
+                <div className="border p-4 space-y-2">
+                  <p className="text-sm text-muted-foreground">Principles</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.architecture.principles.map((p) => (
+                      <span key={p} className="border px-2 py-0.5 text-xs">{p}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {project.architecture.patterns && project.architecture.patterns.length > 0 && (
+                <div className="border p-4 space-y-2">
+                  <p className="text-sm text-muted-foreground">Patterns</p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.architecture.patterns.map((p) => (
+                      <span key={p} className="border px-2 py-0.5 text-xs">{p}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
+        {/* Editor Tools */}
+        {project.editorTools && project.editorTools.length > 0 && (
+          <section className="border p-8 space-y-6">
+            <h2>Editor Tools</h2>
+            {project.editorTools.map((tool) => (
+              <div key={tool.title} className="border p-6 space-y-4">
+                <h3>{tool.title}</h3>
+
+                {tool.description && <p className="text-sm">{tool.description}</p>}
+
+                {tool.howToUse && (
+                  <div className="border p-4 space-y-1">
+                    <p className="text-sm text-muted-foreground">How to Use</p>
+                    <p className="text-sm whitespace-pre-line">{tool.howToUse.trim()}</p>
+                  </div>
+                )}
+
+                {tool.screenshots && tool.screenshots.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">Screenshots</p>
+                    <div className="grid grid-cols-2 gap-4">
+                      {tool.screenshots.map((s, i) => (
+                        <div key={i} className="border space-y-1">
+                          <img
+                            src={s.image}
+                            alt={s.caption ?? `Screenshot ${i + 1}`}
+                            className="w-full object-cover"
+                          />
+                          {s.caption && (
+                            <p className="text-xs text-muted-foreground p-2">{s.caption}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {tool.videos && tool.videos.length > 0 && (
+                  <div className="space-y-2">
+                    <p className="text-sm text-muted-foreground">Videos</p>
+                    <div className="grid grid-cols-2 gap-4">
+                      {tool.videos.map((v, i) => (
+                        <div key={i} className="border">
+                          {v.type === "youtube" ? (
+                            <iframe
+                              src={`https://www.youtube.com/embed/${v.url}`}
+                              title={v.title ?? `Video ${i + 1}`}
+                              className="w-full aspect-video"
+                              allowFullScreen
+                            />
+                          ) : (
+                            <video
+                              src={v.url}
+                              controls
+                              className="w-full"
+                            />
+                          )}
+                          {(v.title || v.caption) && (
+                            <p className="text-xs text-muted-foreground p-2">
+                              {v.title ?? v.caption}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+
+        {/* Code Samples */}
+        {project.codeSamples && project.codeSamples.length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Code Samples</h2>
+            {project.codeSamples.map((sample) => (
+              <CodeSampleBlock key={sample.title} sample={sample} />
+            ))}
+          </section>
+        )}
+
+        {/* Engineering Challenges */}
+        {project.challenges && project.challenges.filter((c) => c.challenge.trim()).length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Engineering Challenges</h2>
+            <div className="space-y-4">
+              {project.challenges
+                .filter((c) => c.challenge.trim())
+                .map((c, i) => (
+                  <div key={i} className="border p-4 space-y-3">
+                    <div className="space-y-1">
+                      <p className="text-sm text-muted-foreground">Challenge</p>
+                      <p className="text-sm">{c.challenge}</p>
+                    </div>
+                    {c.action && (
+                      <div className="space-y-1">
+                        <p className="text-sm text-muted-foreground">Action</p>
+                        <p className="text-sm">{c.action}</p>
+                      </div>
+                    )}
+                    {c.result && (
+                      <div className="space-y-1">
+                        <p className="text-sm text-muted-foreground">Result</p>
+                        <p className="text-sm">{c.result}</p>
+                      </div>
+                    )}
+                  </div>
+                ))}
+            </div>
+          </section>
+        )}
+
+        {/* Lessons Learned */}
+        {project.lessonsLearned && project.lessonsLearned.filter((l) => l.trim()).length > 0 && (
+          <section className="border p-8 space-y-4">
+            <h2>Lessons Learned</h2>
+            <ul className="space-y-2">
+              {project.lessonsLearned
+                .filter((l) => l.trim())
+                .map((lesson, i) => (
+                  <li key={i} className="border p-3 text-sm">— {lesson}</li>
+                ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Links */}
+        {project.links && (
+          <section className="border p-8 space-y-4">
+            <h2>Links</h2>
+            <div className="flex flex-wrap gap-3">
+              {project.links.repository?.github && (
+                <a href={project.links.repository.github} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">GitHub</button>
+                </a>
+              )}
+              {project.links.playable?.itch && (
+                <a href={project.links.playable.itch} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">itch.io</button>
+                </a>
+              )}
+              {project.links.playable?.steam && (
+                <a href={project.links.playable.steam} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">Steam</button>
+                </a>
+              )}
+              {project.links.playable?.googlePlay && (
+                <a href={project.links.playable.googlePlay} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">Google Play</button>
+                </a>
+              )}
+              {project.links.playable?.website && (
+                <a href={project.links.playable.website} target="_blank" rel="noopener noreferrer">
+                  <button className="border px-4 py-2 text-sm">Website</button>
+                </a>
+              )}
+            </div>
+          </section>
+        )}
+
       </main>
       <Footer />
     </>
   );
 }
 
-
 ===== components/layout/Footer.tsx =====
 import { author } from "@/data/author";
 
-const initials = author.name
-  .split(" ")
-  .map((n) => n[0])
-  .join("");
-
 export function Footer() {
   return (
-    <footer className="bg-[var(--black)] text-[var(--paper)]">
-      <div className="max-w-[var(--container)] mx-auto px-7">
+    <footer className="border-t p-6">
+      <div className="flex justify-between items-center text-sm text-muted-foreground">
+        <p>© {new Date().getFullYear()} {author.name}. All rights reserved.</p>
 
-        {/* Top row: back to top + socials */}
-        <div className="flex items-center justify-between py-8 border-b border-[var(--line-dark)] flex-wrap gap-5">
-          <a
-            href="#home"
-            className="flex items-center gap-2.5 font-label font-bold tracking-[.08em] uppercase text-[.78rem] text-[var(--paper)] group"
-          >
-            <span className="w-9 h-9 rounded-full border border-[var(--line-dark)] flex items-center justify-center transition-all duration-200 group-hover:border-[var(--accent)] group-hover:-translate-y-0.5">
-              ▲
-            </span>
-            Top
-          </a>
-
-          <div className="flex gap-2.5 flex-wrap">
-            {author.socials.map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                className="w-[42px] h-[42px] flex items-center justify-center font-label font-bold text-[.78rem] tracking-[.02em] transition-all duration-200 hover:bg-[var(--accent)] hover:text-[var(--black)] hover:-translate-y-0.5"
-                style={{
-                  background: "rgba(243,243,234,.06)",
-                  clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)",
-                }}
-              >
-                {social.label.slice(0, 2).toUpperCase()}
-              </a>
-            ))}
-            <a
-              href={`mailto:${author.email}`}
-              aria-label="Email"
-              className="w-[42px] h-[42px] flex items-center justify-center font-label font-bold text-[.78rem] transition-all duration-200 hover:bg-[var(--accent)] hover:text-[var(--black)] hover:-translate-y-0.5"
-              style={{
-                background: "rgba(243,243,234,.06)",
-                clipPath: "polygon(12% 0,100% 0,88% 100%,0 100%)",
-              }}
-            >
-              @
-            </a>
-          </div>
-        </div>
-
-        {/* Wordmark */}
-        <div className="text-center py-16 pb-8">
-          <strong
-            className="block font-display uppercase tracking-[.01em]"
-            style={{ fontSize: "clamp(2.2rem,6vw,3.6rem)" }}
-          >
-            {author.name.toUpperCase()}
-          </strong>
-          <small className="font-label tracking-[.22em] uppercase text-[.78rem] text-[var(--muted-light)]">
-            {author.title}
-          </small>
-        </div>
-
-        {/* Footer links */}
-        <div className="flex justify-center gap-7 flex-wrap font-label font-semibold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] mb-10">
-          <a href={author.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">Resume</a>
+        <div className="flex gap-6">
           {author.socials.map((social) => (
-            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline"
+            >
               {social.label}
             </a>
           ))}
-          <a href={`mailto:${author.email}`} className="hover:text-[var(--accent)] transition-colors">Contact</a>
         </div>
-
-        {/* Legal */}
-        <p className="text-center text-[.74rem] text-[var(--muted)] pb-9 leading-relaxed">
-          © {new Date().getFullYear()} {author.name}. All rights reserved.
-        </p>
       </div>
     </footer>
   );
 }
 
-
 ===== components/layout/NavBar.tsx =====
-"use client";
-
-import Link from "next/link";
-import { useState } from "react";
-import { author } from "@/data/author";
-import { Pill, PillArrow } from "@/components/ui/Pill";
-
-const navLinks = [
-  { label: "Home",     href: "/#home",     nav: "home" },
-  { label: "Projects", href: "/#projects", nav: "projects" },
-  { label: "About",    href: "/#about",    nav: "about" },
-  { label: "Skills",   href: "/#skills",   nav: "skills" },
-  { label: "Contact",  href: "/#contact",  nav: "contact" },
-];
-
-// Initials from author name e.g. "Gunaraj Poojary" → "GP"
-const initials = author.name
-  .split(" ")
-  .map((n) => n[0])
-  .join("");
-
 export function Navbar() {
-  const [open, setOpen] = useState(false);
-
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 bg-[var(--black)] border-b border-[var(--line-dark)]"
-      style={{ height: "var(--nav-h)" }}
-    >
-      <div
-        className="max-w-[var(--container)] mx-auto px-7 flex items-center justify-between gap-6 h-full"
-      >
-        {/* Brand */}
-        <Link href="/#home" className="flex items-center gap-3" aria-label={`${author.name} — home`}>
-          <span
-            className="w-[38px] h-[38px] bg-[var(--accent)] flex items-center justify-center flex-shrink-0"
-            style={{ clipPath: "polygon(15% 0,100% 0,85% 100%,0 100%)" }}
-          >
-            <span className="font-display text-[var(--black)] text-[1rem]">{initials}</span>
-          </span>
-          <span className="flex flex-col leading-none">
-            <strong className="font-label font-bold text-[var(--paper)] tracking-[.04em] text-[1rem] uppercase">
-              {author.name.toUpperCase()}
-            </strong>
-            <small className="font-label font-medium text-[var(--muted-light)] tracking-[.16em] text-[.62rem] uppercase">
-              {author.title}
-            </small>
-          </span>
-        </Link>
+    <header className="border-b p-4">
+      <div className="flex justify-between">
+        <div>LOGO</div>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
-          {navLinks.map((link) => (
-            <Link
-              key={link.nav}
-              href={link.href}
-              data-nav={link.nav}
-              className="font-label font-semibold tracking-[.05em] uppercase text-[.86rem] text-[var(--muted-light)] px-4 py-2 rounded-full transition-colors duration-200 hover:text-[var(--paper)]"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className="flex gap-6">
+          <span>About</span>
+          <span>Projects</span>
+          <span>Contact</span>
         </nav>
-
-        {/* Right side */}
-        <div className="flex items-center gap-3">
-          <span className="hidden md:flex items-center gap-2 font-label font-semibold tracking-[.05em] uppercase text-[.72rem] text-[var(--paper)] border border-[var(--line-dark)] rounded-full px-3 py-1.5">
-            <span className="status-dot" />
-            Open to work
-          </span>
-
-          <Pill href="/#contact" variant="accent" className="group hidden sm:inline-flex">
-            Hire Me <PillArrow />
-          </Pill>
-
-          {/* Mobile burger */}
-          <button
-            className="lg:hidden flex flex-col justify-center gap-[5px] w-[38px] h-[38px]"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle menu"
-            aria-expanded={open}
-          >
-            <span
-              className="block w-full h-[2px] bg-[var(--paper)] transition-transform duration-200"
-              style={open ? { transform: "translateY(7px) rotate(45deg)" } : {}}
-            />
-            <span
-              className="block w-full h-[2px] bg-[var(--paper)] transition-opacity duration-200"
-              style={open ? { opacity: 0 } : {}}
-            />
-            <span
-              className="block w-full h-[2px] bg-[var(--paper)] transition-transform duration-200"
-              style={open ? { transform: "translateY(-7px) rotate(-45deg)" } : {}}
-            />
-          </button>
-        </div>
       </div>
-
-      {/* Mobile menu */}
-      {open && (
-        <div className="lg:hidden bg-[var(--black)] border-t border-[var(--line-dark)]">
-          <ul className="flex flex-col px-7 py-2 pb-5">
-            {navLinks.map((link) => (
-              <li key={link.nav}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block font-label font-semibold uppercase tracking-[.05em] text-[var(--paper)] py-3.5 border-b border-[var(--line-dark)] text-[1rem]"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </header>
   );
 }
-
 
 ===== components/project/CodeSampleBlock.tsx =====
 import fs from "fs/promises";
 import path from "path";
 import { highlight } from "@/lib/shiki";
 import type { CodeSample } from "@/types";
-import { CodeSampleBlockClient } from "./CodeSampleBlockClient";
+import { CodeSampleBlockClient } from "./Codesampleblockclient";
 
 interface Props {
   sample: CodeSample;
@@ -684,9 +660,11 @@ interface Props {
 async function readAndHighlight(filePath: string, name: string): Promise<string> {
   try {
     const fullPath = path.join(process.cwd(), "public", filePath);
+    console.log("[CodeSampleBlock] Reading:", fullPath);
     const code = await fs.readFile(fullPath, "utf-8");
     return await highlight(code, "csharp");
-  } catch {
+  } catch (err) {
+    console.error("[CodeSampleBlock] Error loading", filePath, err);
     return `<pre style="padding:1rem"><code>// Could not load ${name}</code></pre>`;
   }
 }
@@ -707,19 +685,17 @@ export async function CodeSampleBlock({ sample }: Props) {
         files={highlightedFiles}
       />
     );
-  } catch {
+  } catch (err) {
+    console.error("[CodeSampleBlock] Fatal error:", err);
     return (
       <div className="border p-4">
-        <p className="text-sm text-muted-foreground">
-          Failed to load code sample: {sample.title}
-        </p>
+        <p className="text-sm text-muted-foreground">Failed to load code sample: {sample.title}</p>
       </div>
     );
   }
 }
 
-
-===== components/project/CodeSampleBlockClient.tsx =====
+===== components/project/Codesampleblockclient.tsx =====
 "use client";
 
 import { useState } from "react";
@@ -739,15 +715,12 @@ function CodeFileEntry({ name, html }: FileEntry) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div
-      className="overflow-hidden rounded-[6px]"
-      style={{ background: "rgba(243,243,234,.04)" }}
-    >
-      <div className="flex justify-between items-center px-5 py-3 border-b border-[var(--line-dark)]">
-        <span className="font-mono text-[.82rem] text-[var(--muted-light)]">{name}.cs</span>
+    <div className="border">
+      <div className="flex justify-between items-center p-3">
+        <p className="text-sm">{name}.cs</p>
         <button
-          onClick={() => setExpanded((v) => !v)}
-          className="font-label font-bold tracking-[.06em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)] transition-colors hover:bg-[var(--accent-deep)]"
+          onClick={() => setExpanded((prev) => !prev)}
+          className="border px-3 py-0.5 text-xs"
         >
           {expanded ? "Collapse" : "Expand"}
         </button>
@@ -755,7 +728,7 @@ function CodeFileEntry({ name, html }: FileEntry) {
 
       {expanded && (
         <div
-          className="text-sm overflow-x-auto p-4"
+          className="text-sm overflow-x-auto border-t p-3"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       )}
@@ -765,1346 +738,224 @@ function CodeFileEntry({ name, html }: FileEntry) {
 
 export function CodeSampleBlockClient({ title, description, files }: Props) {
   return (
-    <div
-      className="rounded-[6px] overflow-hidden"
-      style={{ background: "rgba(243,243,234,.06)" }}
-    >
-      <div className="px-6 py-4 border-b border-[var(--line-dark)]">
-        <p className="font-label font-bold text-[.95rem] text-[var(--paper)]">{title}</p>
+    <div className="border p-4 space-y-4">
+      <div className="space-y-1">
+        <p className="font-semibold">{title}</p>
         {description && (
-          <p className="font-label text-[.78rem] text-[var(--muted-light)] mt-1">{description}</p>
+          <p className="text-sm text-muted-foreground">{description}</p>
         )}
       </div>
 
-      <div className="p-4 space-y-3">
+      <div className="space-y-2">
         {files.map((file) => (
-          <CodeFileEntry key={file.name} {...file} />
+          <CodeFileEntry key={file.name} name={file.name} html={file.html} />
         ))}
       </div>
     </div>
   );
 }
 
-
-===== components/project/MediaGrid.tsx =====
-import type { Screenshot, Video } from "@/types";
-
-interface MediaGridProps {
-  screenshots?: Screenshot[];
-  videos?: Video[];
-}
-
-function ScreenshotItem({ s, index }: { s: Screenshot; index: number }) {
-  return (
-    <div className="border space-y-1">
-      <img
-        src={s.image}
-        alt={s.caption ?? `Screenshot ${index + 1}`}
-        className="w-full object-cover"
-      />
-      {s.caption && (
-        <p className="text-xs text-muted-foreground p-2">{s.caption}</p>
-      )}
-    </div>
-  );
-}
-
-function VideoItem({ v, index }: { v: Video; index: number }) {
-  return (
-    <div className="border">
-      {v.type === "youtube" ? (
-        <iframe
-          src={`https://www.youtube.com/embed/${v.url}`}
-          title={v.title ?? `Video ${index + 1}`}
-          className="w-full aspect-video"
-          allowFullScreen
-        />
-      ) : (
-        <video src={v.url} controls className="w-full" />
-      )}
-      {(v.title || v.caption) && (
-        <p className="text-xs text-muted-foreground p-2">
-          {v.title ?? v.caption}
-        </p>
-      )}
-    </div>
-  );
-}
-
-export function ScreenshotGrid({ screenshots }: { screenshots?: Screenshot[] }) {
-  if (!screenshots || screenshots.length === 0) return null;
-
-  return (
-    <div className="grid grid-cols-2 gap-4">
-      {screenshots.map((s, i) => (
-        <ScreenshotItem key={i} s={s} index={i} />
-      ))}
-    </div>
-  );
-}
-
-export function VideoGrid({ videos }: { videos?: Video[] }) {
-  if (!videos || videos.length === 0) return null;
-
-  return (
-    <div className="grid grid-cols-2 gap-4">
-      {videos.map((v, i) => (
-        <VideoItem key={i} v={v} index={i} />
-      ))}
-    </div>
-  );
-}
-
-export function MediaGrid({ screenshots, videos }: MediaGridProps) {
-  return (
-    <>
-      <ScreenshotGrid screenshots={screenshots} />
-      <VideoGrid videos={videos} />
-    </>
-  );
-}
-
-
 ===== components/project/ProjectCard.tsx =====
 import Link from "next/link";
-import Image from "next/image";
-import { Chip } from "@/components/ui/Chip";
 import type { Project } from "@/types";
 
 interface ProjectCardProps {
   project: Project;
 }
 
-// Cycle through gradient backgrounds for cards without a thumbnail
-const gradients = [
-  "linear-gradient(135deg,#1c2415,#0b0b0c 60%)",
-  "linear-gradient(135deg,#241515,#0b0b0c 60%)",
-  "linear-gradient(135deg,#15212a,#0b0b0c 60%)",
-  "linear-gradient(135deg,#1f1c0e,#0b0b0c 60%)",
-];
-
 export function ProjectCard({ project }: ProjectCardProps) {
-  const gradient = gradients[project.order % gradients.length];
-  const initials = project.title
-    .split(/[\s-]/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-
-  const startDate = project.duration?.start ?? "";
-
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="block text-[var(--ink)] group"
-      style={{ transition: "transform .3s var(--ease)" }}
-      onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.transform = "translateY(-5px)";
-      }}
-      onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
-      }}
-    >
-      {/* Thumbnail */}
-      <div
-        className="relative overflow-hidden rounded-[6px]"
-        style={{
-          aspectRatio: "16/9",
-          clipPath: "polygon(0 0,100% 0,100% 90%,91% 100%,0 100%)",
-          background: gradient,
-          boxShadow: "0 10px 22px -14px rgba(11,11,12,.35)",
-        }}
-      >
-        {project.thumbnail && !project.thumbnail.includes("placeholder") ? (
-          <Image
-            src={project.thumbnail}
-            alt={project.title}
-            fill
-            className="object-contain"
-          />
-        ) : (
-          <span
-            className="absolute inset-0 flex items-center justify-center font-display text-[4.6rem]"
-            style={{ color: "rgba(243,243,234,.18)" }}
-            aria-hidden="true"
-          >
-            {initials}
-          </span>
-        )}
-
-        {/* Initials badge */}
-        <span className="absolute top-3.5 left-3.5 w-10 h-10 bg-[var(--black)] rounded-[5px] flex items-center justify-center font-display text-[.85rem] text-[var(--paper)] z-[2]">
-          GP
-        </span>
-
-        {/* Status flag */}
-        <span className="absolute top-3.5 right-3.5 z-[2] font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-2.5 py-1 rounded-[3px] bg-[var(--accent)] text-[var(--black)]">
-          {project.status}
-        </span>
+    <div className="border p-4 space-y-3">
+      <div className="flex justify-between items-start">
+        <p className="font-semibold">{project.title}</p>
+        <span className="border px-2 py-0.5 text-xs">{project.status}</span>
       </div>
 
-      {/* Metadata */}
-      <div className="pt-4">
-        <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
-          {startDate && (
-            <span className="font-label font-bold text-[.92rem] text-[var(--ink)]">
-              {startDate}
-            </span>
-          )}
-          {project.roles[0] && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.68rem] px-2 py-[.28rem] rounded-[3px] bg-[var(--ink)] text-[var(--paper)]">
-              {project.roles[0]}
-            </span>
-          )}
-        </div>
+      {project.subtitle && (
+        <p className="text-sm text-muted-foreground">{project.subtitle}</p>
+      )}
 
-        <h3 className="font-sans font-semibold text-[1.04rem] leading-snug text-[var(--ink)] mb-2 uppercase tracking-normal">
-          {project.title}
-          {project.subtitle && ` — ${project.subtitle}`}
-        </h3>
-
-        <p className="font-label font-semibold tracking-[.03em] uppercase text-[.74rem] text-[var(--muted)] mb-2.5">
-          {[...project.languages, project.engine].join(" · ")}
-        </p>
-
-        <div className="flex flex-wrap gap-2">
-          {project.genres?.map((g) => (
-            <Chip key={g}>{g}</Chip>
-          ))}
-          {project.platforms.slice(0, 2).map((p) => (
-            <Chip key={p.name}>{p.name}</Chip>
-          ))}
-        </div>
-
-        <div className="flex gap-3.5 flex-wrap mt-3">
-          {project.links?.repository?.github && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.74rem] text-[var(--ink)] border-b-[1.5px] border-[var(--accent)] pb-px">
-              Source →
-            </span>
-          )}
-          {project.links?.playable?.itch && (
-            <span className="font-label font-bold tracking-[.04em] uppercase text-[.74rem] text-[var(--ink)] border-b-[1.5px] border-[var(--accent)] pb-px">
-              Play →
-            </span>
-          )}
-        </div>
-      </div>
-    </Link>
-  );
-}
-
-
-===== components/project/sections/ProjectChallenges.tsx =====
-import { ProjectSection } from "./ProjectSection";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project } from "@/types";
-
-export function ProjectChallenges({ project }: { project: Project }) {
-  const challenges = project.challenges?.filter((c) => c.challenge.trim());
-  if (!challenges || challenges.length === 0) return null;
-
-  return (
-    <ProjectSection title="Engineering Challenges" num="09" pattern="light">
-      <div className="space-y-6">
-        {challenges.map((c, i) => (
-          <RevealOnScroll key={i}>
-            <div
-              className="p-6 rounded-[6px]"
-              style={{
-                background: "var(--paper-dim)",
-                clipPath: "polygon(0 0,100% 0,100% 94%,98% 100%,0 100%)",
-              }}
-            >
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div>
-                  <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--accent)] mb-2">
-                    Challenge
-                  </p>
-                  <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.challenge}</p>
-                </div>
-                {c.action && (
-                  <div>
-                    <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--muted)] mb-2">
-                      Action
-                    </p>
-                    <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.action}</p>
-                  </div>
-                )}
-                {c.result && (
-                  <div>
-                    <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--muted)] mb-2">
-                      Result
-                    </p>
-                    <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.result}</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </RevealOnScroll>
+      <div className="flex flex-wrap gap-2">
+        {project.genres?.map((genre) => (
+          <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
+        ))}
+        {project.platforms.map((platform) => (
+          <span key={platform.name} className="border px-2 py-0.5 text-xs">{platform.name}</span>
         ))}
       </div>
-    </ProjectSection>
-  );
-}
 
-
-===== components/project/sections/ProjectCodeSamples.tsx =====
-import { ProjectSection } from "./ProjectSection";
-import { CodeSampleBlock } from "@/components/project/CodeSampleBlock";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project } from "@/types";
-
-export function ProjectCodeSamples({ project }: { project: Project }) {
-  if (!project.codeSamples || project.codeSamples.length === 0) return null;
-
-  return (
-    <ProjectSection title="Code Samples" num="08" dark pattern="dark">
-      <div className="space-y-6">
-        {project.codeSamples.map((sample) => (
-          <RevealOnScroll key={sample.title}>
-            <CodeSampleBlock sample={sample} />
-          </RevealOnScroll>
-        ))}
-      </div>
-    </ProjectSection>
-  );
-}
-
-
-===== components/project/sections/ProjectContributions.tsx =====
-import { ProjectSection } from "./ProjectSection";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project } from "@/types";
-
-export function ProjectContributions({ project }: { project: Project }) {
-  return (
-    <ProjectSection title="My Contributions" num="05" pattern="light">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {project.contributions.map((c) => (
-          <RevealOnScroll key={c.category}>
-            <div
-              className="p-6 rounded-[6px] h-full"
-              style={{
-                background: "var(--paper-dim)",
-                clipPath: "polygon(0 0,100% 0,100% 92%,96% 100%,0 100%)",
-              }}
-            >
-              <h4 className="font-label font-bold tracking-[.08em] uppercase text-[.78rem] text-[var(--muted)] mb-4">
-                {c.category}
-              </h4>
-              <ul className="space-y-2.5">
-                {c.items.map((item, i) => (
-                  <li key={i} className="flex gap-3 items-start text-[.92rem] text-[var(--ink)] leading-[1.6]">
-                    <span className="text-[var(--accent)] font-bold mt-0.5 flex-shrink-0">—</span>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </RevealOnScroll>
-        ))}
-      </div>
-    </ProjectSection>
-  );
-}
-
-
-===== components/project/sections/ProjectCover.tsx =====
-// Cover image is rendered inside ProjectHeader for visual hierarchy.
-// This file is kept as a no-op stub so the page.tsx import doesn't break.
-export function ProjectCover() {
-  return null;
-}
-
-
-===== components/project/sections/ProjectEditorTools.tsx =====
-import Image from "next/image";
-import { ProjectSection } from "./ProjectSection";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project } from "@/types";
-
-export function ProjectEditorTools({ project }: { project: Project }) {
-  if (!project.editorTools || project.editorTools.length === 0) return null;
-
-  return (
-    <ProjectSection title="Editor Tools" num="07" pattern="light">
-      {project.editorTools.map((tool) => (
-        <RevealOnScroll key={tool.title} className="mb-16 last:mb-0">
-          <h3
-            className="font-display uppercase text-[var(--ink)] mb-4"
-            style={{ fontSize: "clamp(1.4rem,3vw,2rem)" }}
-          >
-            {tool.title}
-          </h3>
-
-          {tool.description && (
-            <p className="text-[var(--muted)] leading-[1.75] text-[.95rem] max-w-[640px] mb-6">
-              {tool.description}
-            </p>
-          )}
-
-          {tool.howToUse && (
-            <div
-              className="p-6 mb-6 rounded-[6px]"
-              style={{
-                background: "var(--paper-dim)",
-                clipPath: "polygon(0 0,100% 0,100% 94%,98% 100%,0 100%)",
-              }}
-            >
-              <h4 className="font-label font-bold tracking-[.08em] uppercase text-[.78rem] text-[var(--muted)] mb-3">
-                How to Use
-              </h4>
-              <p className="text-[var(--ink)] leading-[1.75] text-[.92rem] whitespace-pre-line">
-                {tool.howToUse.trim()}
-              </p>
-            </div>
-          )}
-
-          {tool.videos && tool.videos.length > 0 && (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
-              {tool.videos.map((v, i) => (
-                <div key={i} className="overflow-hidden rounded-[6px]">
-                  {v.type === "youtube" ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${v.url}`}
-                      title={v.title ?? `Video ${i + 1}`}
-                      className="w-full aspect-video"
-                      allowFullScreen
-                    />
-                  ) : (
-                    <video src={v.url} controls className="w-full rounded-[6px]" />
-                  )}
-                  {v.title && (
-                    <p className="font-label text-[.74rem] text-[var(--muted)] mt-2">{v.title}</p>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-
-          {tool.screenshots && tool.screenshots.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {tool.screenshots.map((s, i) => (
-                <div key={i} className="overflow-hidden rounded-[6px]">
-                  <div className="relative aspect-video bg-[var(--paper-dim)]">
-                    <Image
-                      src={s.image}
-                      alt={s.caption ?? `Screenshot ${i + 1}`}
-                      fill
-                      className="object-contain"
-                    />
-                  </div>
-                  {s.caption && (
-                    <p className="font-label text-[.74rem] text-[var(--muted)] mt-2">{s.caption}</p>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-        </RevealOnScroll>
-      ))}
-    </ProjectSection>
-  );
-}
-
-
-===== components/project/sections/ProjectFeatures.tsx =====
-import { ProjectSection } from "./ProjectSection";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project } from "@/types";
-
-export function ProjectFeatures({ project }: { project: Project }) {
-  if (!project.features || project.features.length === 0) return null;
-
-  return (
-    <ProjectSection title="Features" num="03" pattern="light">
-      <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {project.features.map((feature, i) => (
-          <RevealOnScroll key={i}>
-            <li className="flex gap-4 items-start">
-              <span className="font-display text-[var(--accent)] text-[1.4rem] leading-none mt-0.5 flex-shrink-0">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p className="text-[var(--ink)] leading-[1.7] text-[.95rem]">{feature}</p>
-            </li>
-          </RevealOnScroll>
-        ))}
-      </ul>
-    </ProjectSection>
-  );
-}
-
-
-===== components/project/sections/ProjectHeader.tsx =====
-import Image from "next/image";
-import Link from "next/link";
-import { Chip } from "@/components/ui/Chip";
-import { Pill, PillArrow } from "@/components/ui/Pill";
-import { FilmStrip } from "@/components/ui/FilmStrip";
-import type { Project } from "@/types";
-
-export function ProjectHeader({ project }: { project: Project }) {
-  const initials = project.title
-    .split(/[\s-]/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-
-  return (
-    <div
-      className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col"
-      style={{ paddingTop: "var(--nav-h)" }}
-    >
-      {/* Diagonal accent panel */}
-      <div
-        className="absolute top-0 right-0 w-[40%] h-full bg-[var(--accent)] z-0 opacity-[.96]"
-        style={{ clipPath: "polygon(42% 0,100% 0,100% 100%,10% 100%)" }}
-        aria-hidden="true"
+      <img
+        src={project.thumbnail}
+        alt={project.title}
+        className="w-full object-cover"
       />
 
-      {/* Grid lines */}
-      <div
-        className="absolute inset-0 z-0 opacity-[.04] pointer-events-none"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(135deg,var(--paper) 0 1px,transparent 1px 38px)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Ghost number */}
-      <span
-        className="absolute right-[-1rem] bottom-[-2rem] font-display z-[1] pointer-events-none select-none leading-[.8] text-[var(--paper)]"
-        style={{ fontSize: "clamp(6rem,18vw,12rem)", opacity: 0.05 }}
-        aria-hidden="true"
-      >
-        {String(project.order).padStart(2, "0")}
-      </span>
-
-      {/* Main content */}
-      <div className="relative z-[2] flex-1 py-16">
-        <div className="max-w-[var(--container)] mx-auto px-7">
-          {/* Back link */}
-          <Link
-            href="/#projects"
-            className="inline-flex items-center gap-2 font-label font-semibold tracking-[.05em] uppercase text-[.78rem] text-[var(--muted-light)] hover:text-[var(--accent)] transition-colors mb-8"
-          >
-            ← Back to Projects
-          </Link>
-
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-start">
-            <div className="max-w-[680px]">
-              {/* Eyebrow */}
-              <p className="eyebrow text-[var(--accent)] mb-3">
-                {project.projectType} · {project.engine}
-              </p>
-
-              <h1
-                className="font-display text-[var(--paper)] uppercase mb-4"
-                style={{ fontSize: "clamp(2.4rem,6vw,4.8rem)", lineHeight: 0.92 }}
-              >
-                {project.title}
-              </h1>
-
-              {project.subtitle && (
-                <p
-                  className="text-[var(--muted-light)] leading-relaxed mb-6"
-                  style={{ fontSize: "1.05rem" }}
-                >
-                  {project.subtitle}
-                </p>
-              )}
-
-              {/* Meta row */}
-              <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span
-                  className="font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)]"
-                >
-                  {project.status}
-                </span>
-
-                {project.duration?.start && (
-                  <span className="font-label font-bold text-[.88rem] text-[var(--muted-light)]">
-                    {project.duration.start}
-                    {project.duration.end ? ` — ${project.duration.end}` : " — Present"}
-                  </span>
-                )}
-
-                {project.genres?.map((g) => (
-                  <Chip key={g} className="border-[var(--line-dark)] text-[var(--muted-light)]">{g}</Chip>
-                ))}
-                {project.platforms.map((p) => (
-                  <Chip key={p.name} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p.name}</Chip>
-                ))}
-              </div>
-
-              {/* CTA row */}
-              <div className="flex flex-wrap gap-3">
-                {project.links?.repository?.github && (
-                  <Pill href={project.links.repository.github} variant="accent" external className="group">
-                    GitHub <PillArrow />
-                  </Pill>
-                )}
-                {project.links?.playable?.itch && (
-                  <Pill href={project.links.playable.itch} variant="dark" external className="group border border-[var(--line-dark)]">
-                    itch.io <PillArrow />
-                  </Pill>
-                )}
-                {project.links?.playable?.steam && (
-                  <Pill href={project.links.playable.steam} variant="dark" external className="group border border-[var(--line-dark)]">
-                    Steam <PillArrow />
-                  </Pill>
-                )}
-                {project.links?.playable?.googlePlay && (
-                  <Pill href={project.links.playable.googlePlay} variant="dark" external className="group border border-[var(--line-dark)]">
-                    Google Play <PillArrow />
-                  </Pill>
-                )}
-                {project.links?.playable?.website && (
-                  <Pill href={project.links.playable.website} variant="dark" external className="group border border-[var(--line-dark)]">
-                    Website <PillArrow />
-                  </Pill>
-                )}
-              </div>
-
-              {project.disclaimer && (
-                <p className="mt-5 text-[.78rem] text-[var(--muted)] border-t border-[var(--line-dark)] pt-4">
-                  {project.disclaimer}
-                </p>
-              )}
-            </div>
-
-            {/* Cover image */}
-            {project.cover && (
-              <div
-                className="relative overflow-hidden rounded-[6px] w-full lg:w-[360px] flex-shrink-0"
-                style={{
-                  aspectRatio: "16/9",
-                  background: "linear-gradient(135deg,#1c2415,#0b0b0c 60%)",
-                  clipPath: "polygon(0 0,100% 0,100% 92%,91% 100%,0 100%)",
-                }}
-              >
-                <Image
-                  src={project.cover}
-                  alt={`${project.title} cover`}
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      <FilmStrip />
+      <Link href={`/projects/${project.slug}`}>
+        <button className="border px-3 py-1 text-sm w-full">
+          View Project
+        </button>
+      </Link>
     </div>
   );
 }
-
-
-===== components/project/sections/ProjectLessonsLearned.tsx =====
-import { ProjectSection } from "./ProjectSection";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project } from "@/types";
-
-export function ProjectLessonsLearned({ project }: { project: Project }) {
-  const lessons = project.lessonsLearned?.filter((l) => l.trim());
-  if (!lessons || lessons.length === 0) return null;
-
-  return (
-    <ProjectSection title="Lessons Learned" num="10" dark pattern="dark">
-      <ul className="space-y-4">
-        {lessons.map((lesson, i) => (
-          <RevealOnScroll key={i}>
-            <li className="flex gap-5 items-start border-b border-[var(--line-dark)] pb-4 last:border-0 last:pb-0">
-              <span className="font-display text-[var(--accent)] text-[1.4rem] leading-none mt-0.5 flex-shrink-0">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p className="text-[var(--muted-light)] leading-[1.7] text-[.95rem]">{lesson}</p>
-            </li>
-          </RevealOnScroll>
-        ))}
-      </ul>
-    </ProjectSection>
-  );
-}
-
-
-===== components/project/sections/ProjectLinks.tsx =====
-// Links are rendered directly in ProjectHeader for visual hierarchy.
-// This file is kept as a no-op stub so the page.tsx import doesn't break.
-export function ProjectLinks() {
-  return null;
-}
-
-
-===== components/project/sections/ProjectMedia.tsx =====
-import Image from "next/image";
-import { ProjectSection } from "./ProjectSection";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project } from "@/types";
-
-export function ProjectMedia({ project }: { project: Project }) {
-  const hasScreenshots = project.screenshots && project.screenshots.length > 0;
-  const hasVideos = project.videos && project.videos.length > 0;
-  if (!hasScreenshots && !hasVideos) return null;
-
-  return (
-    <ProjectSection title="Media" num="04" dark pattern="dark">
-      {hasVideos && (
-        <RevealOnScroll className="mb-10">
-          <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-5">
-            Videos
-          </h4>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            {project.videos!.map((v, i) => (
-              <div key={i} className="overflow-hidden rounded-[6px]">
-                {v.type === "youtube" ? (
-                  <iframe
-                    src={`https://www.youtube.com/embed/${v.url}`}
-                    title={v.title ?? `Video ${i + 1}`}
-                    className="w-full aspect-video"
-                    allowFullScreen
-                  />
-                ) : (
-                  <video src={v.url} controls className="w-full rounded-[6px]" />
-                )}
-                {(v.title || v.caption) && (
-                  <p className="font-label text-[.74rem] text-[var(--muted-light)] mt-2">
-                    {v.title ?? v.caption}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </RevealOnScroll>
-      )}
-
-      {hasScreenshots && (
-        <RevealOnScroll>
-          <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-5">
-            Screenshots
-          </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {project.screenshots!.map((s, i) => (
-              <div key={i} className="overflow-hidden rounded-[6px]">
-                <div className="relative aspect-video bg-[rgba(243,243,234,.06)]">
-                  <Image
-                    src={s.image}
-                    alt={s.caption ?? `Screenshot ${i + 1}`}
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                {s.caption && (
-                  <p className="font-label text-[.74rem] text-[var(--muted-light)] mt-2">
-                    {s.caption}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </RevealOnScroll>
-      )}
-    </ProjectSection>
-  );
-}
-
-
-===== components/project/sections/ProjectOverview.tsx =====
-import { Section } from "@/components/ui/Section";
-import type { Project } from "@/types";
-
-export function ProjectOverview({ project }: { project: Project }) {
-  return (
-    <Section title="Overview">
-      <p>{project.overview}</p>
-
-      <div className="grid grid-cols-2 gap-4">
-        <div className="border p-4 space-y-1">
-          <p className="text-sm text-muted-foreground">Engine</p>
-          <p>{project.engine}</p>
-        </div>
-        <div className="border p-4 space-y-1">
-          <p className="text-sm text-muted-foreground">Languages</p>
-          <p>{project.languages.join(", ")}</p>
-        </div>
-        <div className="border p-4 space-y-1">
-          <p className="text-sm text-muted-foreground">Team Size</p>
-          <p>{project.teamSize ?? "—"}</p>
-        </div>
-        <div className="border p-4 space-y-1">
-          <p className="text-sm text-muted-foreground">Duration</p>
-          <p>
-            {project.duration
-              ? `${project.duration.start} — ${project.duration.end ?? "Present"}`
-              : "—"}
-          </p>
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-
-===== components/project/sections/ProjectSection.tsx =====
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
-import { TagLabel } from "@/components/ui/TagLabel";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-
-interface ProjectSectionProps {
-  title: string;
-  num: string;
-  children: ReactNode;
-  dark?: boolean;
-  pattern?: "light" | "dark" | "none";
-  className?: string;
-}
-
-export function ProjectSection({
-  title,
-  num,
-  children,
-  dark = false,
-  pattern = "none",
-  className,
-}: ProjectSectionProps) {
-  return (
-    <div
-      className={cn(
-        "py-20 relative",
-        dark ? "bg-[var(--black)] text-[var(--paper)]" : "bg-[var(--paper)] text-[var(--ink)]",
-        pattern === "light" && "bg-pattern-light",
-        pattern === "dark" && "bg-pattern-dark",
-        className
-      )}
-    >
-      <div className="max-w-[var(--container)] mx-auto px-7">
-        <RevealOnScroll className="mb-10">
-          <TagLabel word={title} num={num} />
-        </RevealOnScroll>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-
-===== components/project/sections/ProjectTeam.tsx =====
-import { ProjectSection } from "./ProjectSection";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project } from "@/types";
-
-export function ProjectTeam({ project }: { project: Project }) {
-  if (!project.contributors || project.contributors.length === 0) return null;
-
-  return (
-    <ProjectSection title="Team" num="02" dark pattern="dark">
-      <RevealOnScroll>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {project.contributors.map((c, i) => (
-            <div
-              key={i}
-              className="p-5 rounded-[6px]"
-              style={{
-                background: "rgba(243,243,234,.06)",
-                clipPath: "polygon(0 0,100% 0,100% 90%,95% 100%,0 100%)",
-              }}
-            >
-              <p className="font-label font-bold text-[.95rem] text-[var(--paper)] mb-1">
-                {c.name.trim()}
-              </p>
-              <p className="font-label tracking-[.04em] uppercase text-[.72rem] text-[var(--muted-light)]">
-                {c.role.trim()}
-              </p>
-              {c.website && (
-                <a
-                  href={c.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block mt-2 font-label text-[.72rem] text-[var(--accent)] hover:underline"
-                >
-                  {c.website.replace("https://", "")}
-                </a>
-              )}
-            </div>
-          ))}
-        </div>
-      </RevealOnScroll>
-    </ProjectSection>
-  );
-}
-
-
-===== components/project/sections/ProjectTechnologies.tsx =====
-import { ProjectSection } from "./ProjectSection";
-import { Chip } from "@/components/ui/Chip";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import type { Project, TechnologyCategory } from "@/types";
-
-const categoryOrder: TechnologyCategory[] = [
-  "Engine", "Language", "Architecture", "Pattern",
-  "Package", "Tool", "SDK", "AI", "Design", "Collaboration", "Third Party API",
-];
-
-export function ProjectTechnologies({ project }: { project: Project }) {
-  const grouped = categoryOrder.reduce<Record<string, string[]>>((acc, cat) => {
-    const names = project.technologies
-      .filter((t) => t.category === cat)
-      .map((t) => t.name);
-    if (names.length) acc[cat] = names;
-    return acc;
-  }, {});
-
-  return (
-    <ProjectSection title="Technologies" num="06" dark pattern="dark">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        {/* Tech by category */}
-        <RevealOnScroll>
-          <div className="space-y-6">
-            {Object.entries(grouped).map(([cat, names]) => (
-              <div key={cat}>
-                <h4 className="font-label tracking-[.12em] uppercase text-[.78rem] text-[var(--muted-light)] mb-3">
-                  {cat}
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {names.map((name) => (
-                    <Chip key={name} className="border-[var(--line-dark)] text-[var(--muted-light)]">
-                      {name}
-                    </Chip>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </RevealOnScroll>
-
-        {/* Architecture */}
-        {project.architecture && (
-          <RevealOnScroll>
-            <div
-              className="p-8 rounded-[6px]"
-              style={{
-                background: "rgba(243,243,234,.06)",
-                clipPath: "polygon(0 0,100% 0,100% 92%,90% 100%,0 100%)",
-              }}
-            >
-              {project.architecture.principles && project.architecture.principles.length > 0 && (
-                <div className="mb-6">
-                  <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-4">
-                    Principles
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {project.architecture.principles.map((p) => (
-                      <Chip key={p} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p}</Chip>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {project.architecture.patterns && project.architecture.patterns.length > 0 && (
-                <div>
-                  <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-4">
-                    Patterns
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {project.architecture.patterns.map((p) => (
-                      <Chip key={p} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p}</Chip>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </RevealOnScroll>
-        )}
-      </div>
-    </ProjectSection>
-  );
-}
-
 
 ===== components/sections/About.tsx =====
 import Image from "next/image";
 import { author } from "@/data/author";
-import { Section } from "@/components/ui/Section";
-import { TagLabel } from "@/components/ui/TagLabel";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function About() {
   return (
-    <Section id="about" data-index="02" dark pattern="dark" cornerSlice="accent" className="py-28">
-      <div className="max-w-[var(--container)] mx-auto px-7">
-        <RevealOnScroll>
-          <TagLabel word="About" num="02" />
-        </RevealOnScroll>
+    <section className="border p-8 space-y-6">
+      <h2>About</h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Bio */}
-          <RevealOnScroll>
-            <p className="text-[var(--muted-light)] leading-[1.75] text-[1rem] mb-5">
-              {author.bio}
-            </p>
-
-            <div className="grid grid-cols-2 gap-6 mt-9">
-              {[
-                { num: author.socials.length + "+", label: "Active Platforms" },
-                { num: "Unity", label: "Primary Engine" },
-                { num: "C#", label: "Primary Language" },
-                { num: "Open", label: "To Opportunities" },
-              ].map(({ num, label }) => (
-                <div key={label} className="border-t border-[var(--line-dark)] pt-3.5">
-                  <p className="font-display text-[2.6rem] text-[var(--accent)] leading-none">
-                    {num}
-                  </p>
-                  <p className="font-label tracking-[.06em] uppercase text-[.74rem] text-[var(--muted-light)] mt-1">
-                    {label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </RevealOnScroll>
-
-          {/* Avatar */}
-          <RevealOnScroll>
-            <div
-              className="relative overflow-hidden rounded-[6px] bg-[linear-gradient(150deg,#1e1e16,#0b0b0c_65%)] flex items-center justify-center"
-              style={{
-                aspectRatio: "4/5",
-                clipPath: "polygon(0 0,100% 0,100% 92%,88% 100%,0 100%)",
-              }}
-            >
-              {author.avatar ? (
-                <Image
-                  src={author.avatar}
-                  alt={author.name}
-                  fill
-                  className="object-cover"
-                />
-              ) : (
-                <span
-                  className="font-display text-[8rem]"
-                  style={{ color: "rgba(243,243,234,.08)" }}
-                  aria-hidden="true"
-                >
-                  GP
-                </span>
-              )}
-            </div>
-          </RevealOnScroll>
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-
-===== components/sections/Contact.tsx =====
-import { author } from "@/data/author";
-import { Section } from "@/components/ui/Section";
-import { Pill, PillArrow } from "@/components/ui/Pill";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-
-export function Contact() {
-  return (
-    <Section id="contact" data-index="04" dark pattern="dark" cornerSlice="accent" className="py-28">
-      <div className="max-w-[var(--container)] mx-auto px-7">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-14 border-b border-[var(--line-dark)]">
-          <RevealOnScroll>
-            <h3
-              className="font-display uppercase text-[var(--paper)] mb-3"
-              style={{ fontSize: "clamp(1.7rem,3vw,2.3rem)" }}
-            >
-              Let&apos;s build something
-            </h3>
-            <p className="text-[var(--muted-light)] leading-relaxed max-w-[420px] text-[.95rem]">
-              Open to full-time roles, contract gameplay work, and the occasional jam team.
-              Reach out with a project or a question.
-            </p>
-          </RevealOnScroll>
-
-          <RevealOnScroll>
-            <div className="flex flex-col gap-4">
-              <a
-                href={`mailto:${author.email}`}
-                className="flex items-center gap-3 text-[var(--paper)] group"
-              >
-                <span className="font-label font-bold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] group-hover:text-[var(--accent)] transition-colors">
-                  Email
-                </span>
-                <span className="text-[var(--paper)] group-hover:text-[var(--accent)] transition-colors">
-                  {author.email}
-                </span>
-              </a>
-
-              <div className="flex flex-wrap gap-3 mt-2">
-                {author.socials.map((social) => (
-                  <Pill
-                    key={social.label}
-                    href={social.href}
-                    variant="dark"
-                    external
-                    className="border border-[var(--line-dark)]"
-                  >
-                    {social.label} →
-                  </Pill>
-                ))}
-              </div>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-
-===== components/sections/Hero.tsx =====
-import { author } from "@/data/author";
-import { getFeaturedProjects } from "@/lib/projects";
-import { Pill, PillArrow } from "@/components/ui/Pill";
-import { FilmStrip } from "@/components/ui/FilmStrip";
-
-export function Hero() {
-  const featured = getFeaturedProjects().slice(0, 4);
-
-  return (
-    <section
-      id="home"
-      data-index="00"
-      className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col min-h-[92vh]"
-      style={{ paddingTop: "var(--nav-h)" }}
-    >
-      {/* Diagonal orange accent panel */}
-      <div
-        className="absolute top-0 right-0 w-[46%] h-full bg-[var(--accent)] z-0"
-        style={{ clipPath: "polygon(38% 0,100% 0,100% 100%,8% 100%)" }}
-        aria-hidden="true"
-      />
-
-      {/* Diagonal grid lines */}
-      <div
-        className="absolute inset-0 z-0 opacity-[.05] pointer-events-none"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(135deg, var(--paper) 0 1px, transparent 1px 38px)",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Ghost number */}
-      <span
-        className="absolute right-[-1.5rem] bottom-[-3.2rem] font-display text-[var(--paper)] z-[1] pointer-events-none select-none leading-[.8]"
-        style={{ fontSize: "clamp(7rem,22vw,15rem)", opacity: 0.06 }}
-        aria-hidden="true"
-      >
-        00
-      </span>
-
-      {/* Main content */}
-      <div className="relative z-[2] flex-1 flex items-center py-12">
-        <div className="max-w-[var(--container)] mx-auto px-7 w-full">
-          <div className="max-w-[680px]">
-            <p className="eyebrow text-[var(--accent)] mb-2">
-              Portfolio — {author.title}
-            </p>
-
-            <h1
-              className="font-display text-[var(--paper)] my-4 uppercase"
-              style={{ fontSize: "clamp(3.6rem,9vw,7.2rem)", lineHeight: 0.92 }}
-            >
-              {author.name.split(" ").map((word, i) => (
-                <span
-                  key={i}
-                  className={`block ${i > 0 ? "text-[var(--accent)]" : ""}`}
-                >
-                  {word.toUpperCase()}
-                </span>
-              ))}
-            </h1>
-
-            <p
-              className="text-[var(--muted-light)] leading-relaxed mb-7 max-w-[520px]"
-              style={{ fontSize: "1.08rem" }}
-            >
-              {author.bio}
-            </p>
-
-            <p className="flex items-center gap-2 font-label font-semibold tracking-[.04em] uppercase text-[.82rem] text-[var(--paper)] mb-8">
-              <span className="status-dot" />
-              Available for new projects
-            </p>
-
-            <div className="flex flex-wrap gap-3 items-center">
-              <Pill href="/#projects" variant="accent" className="group">
-                View Projects <PillArrow />
-              </Pill>
-              <Pill href="/#contact" variant="outline" className="border-[var(--line-dark)] text-[var(--paper)] hover:border-[var(--accent)] hover:text-[var(--accent)]">
-                Get in Touch <PillArrow />
-              </Pill>
-              {author.resumeUrl && (
-                <Pill href={author.resumeUrl} variant="dark" external>
-                  Resume ↓
-                </Pill>
-              )}
-            </div>
+      <div className="border p-6 space-y-4">
+        <div className="flex gap-6 items-start">
+          <div className="border w-32 h-32 shrink-0 overflow-hidden">
+            <Image
+              src={author.avatar}
+              alt={author.name}
+              width={128}
+              height={128}
+              className="w-full h-full object-cover"
+            />
           </div>
+
+          <p>{author.bio}</p>
         </div>
       </div>
-
-      {/* Featured project strip */}
-      {featured.length > 0 && (
-        <div className="relative z-[2] border-t border-[var(--line-dark)] bg-[rgba(0,0,0,.35)]">
-          <div className="max-w-[var(--container)] mx-auto px-7 flex items-center gap-5 py-4 flex-wrap">
-            <span className="font-label font-bold tracking-[.14em] uppercase text-[.74rem] text-[var(--muted-light)] flex-shrink-0">
-              Featured
-            </span>
-            <div className="flex gap-2 flex-wrap">
-              {featured.map((project) => (
-                <a
-                  key={project.slug}
-                  href={`/projects/${project.slug}`}
-                  className="font-label font-bold text-[.82rem] tracking-[.04em] border border-[var(--line-dark)] rounded-lg px-4 py-2 text-[var(--muted-light)] transition-all duration-200 hover:text-[var(--paper)] hover:border-[var(--paper)]"
-                >
-                  {project.title.slice(0, 12)}
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
-      <FilmStrip />
     </section>
   );
 }
 
+===== components/sections/Contact.tsx =====
+import { author } from "@/data/author";
 
-===== components/sections/Projects.tsx =====
+export function Contact() {
+  return (
+    <section className="border p-8 space-y-6">
+      <h2>Contact</h2>
+
+      <div className="border p-6 space-y-4">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="border p-4 space-y-1">
+            <p className="text-sm text-muted-foreground">Email</p>
+            <a href={`mailto:${author.email}`} className="hover:underline">
+              {author.email}
+            </a>
+          </div>
+          {author.socials.map((social) => (
+            <div key={social.label} className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">{social.label}</p>
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
+              >
+                {social.href.replace("https://", "")}
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+===== components/sections/FeaturedProjects.tsx =====
 "use client";
 
 import { useState } from "react";
 import { getProjects } from "@/lib/projects";
 import { ProjectCard } from "@/components/project/ProjectCard";
-import { TagLabel } from "@/components/ui/TagLabel";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import { Section } from "@/components/ui/Section";
-import { Pill, PillArrow } from "@/components/ui/Pill";
 
-export function Projects() {
+export function FeaturedProjects() {
   const [showAll, setShowAll] = useState(false);
+
   const allProjects = getProjects();
-  const featured = allProjects.filter((p) => p.featured).slice(0, 3);
-  const rest = allProjects.filter((p) => !featured.includes(p));
-  const visible = showAll ? allProjects : featured;
-  const hasMore = rest.length > 0;
+  const visibleProjects = showAll ? allProjects : allProjects.slice(0, 3);
+  const hasMore = allProjects.length > 3;
 
   return (
-    <Section id="projects" data-index="01" pattern="light" cornerSlice="dark" className="py-28">
-      <div className="max-w-[var(--container)] mx-auto px-7">
-        <RevealOnScroll className="mb-10">
-          <TagLabel word="Projects" num="01" />
-          <h2 className="section-title text-[var(--ink)]">Shipped &amp; in progress</h2>
-          <p className="text-[var(--muted)] leading-relaxed max-w-[560px] mt-2">
-            Games, tools, and systems — spanning gameplay programming, editor tooling, and performance engineering.
-          </p>
-        </RevealOnScroll>
+    <section className="border p-8 space-y-6">
+      <h2>Featured Projects</h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {visible.map((project) => (
-            <RevealOnScroll key={project.slug}>
-              <ProjectCard project={project} />
-            </RevealOnScroll>
-          ))}
-        </div>
-
-        {hasMore && (
-          <div className="flex justify-center mt-12">
-            <Pill
-              variant="dark"
-              onClick={() => setShowAll((v) => !v)}
-              className="group"
-            >
-              {showAll ? "Show Less" : "View All Projects"} <PillArrow />
-            </Pill>
-          </div>
-        )}
+      <div className="grid grid-cols-3 gap-4">
+        {visibleProjects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
       </div>
-    </Section>
+
+      {hasMore && (
+        <div className="flex justify-center">
+          <button
+            onClick={() => setShowAll((prev) => !prev)}
+            className="border px-6 py-2 text-sm"
+          >
+            {showAll ? "Show Less" : "View All Projects"}
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 
+===== components/sections/Hero.tsx =====
+import { author } from "@/data/author";
+
+export function Hero() {
+  return (
+    <section className="border p-8 space-y-4">
+      <h1>Hero</h1>
+
+      <div className="border p-6 space-y-1">
+        <p className="text-2xl font-bold">{author.name}</p>
+        <p className="text-muted-foreground">{author.title}</p>
+      </div>
+
+      <div className="border p-6">
+        <p>{author.bio}</p>
+      </div>
+
+      <div className="flex gap-4">
+        <button className="border px-4 py-2">View Projects</button>
+        <a href={author.resumeUrl}>
+          <button className="border px-4 py-2">Resume</button>
+        </a>
+      </div>
+
+      <div className="h-48 border flex items-center justify-center text-muted-foreground text-sm">
+        [ Hero Image / Gameplay Reel Placeholder ]
+      </div>
+    </section>
+  );
+}
 
 ===== components/sections/Skills.tsx =====
 import { skills } from "@/data/skills";
-import { Section } from "@/components/ui/Section";
-import { TagLabel } from "@/components/ui/TagLabel";
-import { Chip } from "@/components/ui/Chip";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Skills() {
-  // Split categories: first two in left column with chips, rest in the dark card
-  const chipCategories = skills.slice(0, 2);
-  const cardCategories = skills.slice(2);
-
   return (
-    <Section id="skills" data-index="03" pattern="light" cornerSlice="dark" className="py-28">
-      <div className="max-w-[var(--container)] mx-auto px-7">
-        <RevealOnScroll className="mb-10">
-          <TagLabel word="Skills" num="03" />
-          <h2 className="section-title text-[var(--ink)]">What I bring to a team</h2>
-          <p className="text-[var(--muted)] leading-relaxed max-w-[560px] mt-2">
-            Core technologies and the tools I rely on day to day.
-          </p>
-        </RevealOnScroll>
+    <section className="border p-8 space-y-6">
+      <h2>Skills</h2>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-16">
-          {/* Left: chip categories */}
-          <RevealOnScroll>
-            {chipCategories.map((category) => (
-              <div key={category.category} className="mb-8">
-                <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--muted)] mb-4">
-                  {category.category}
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <Chip key={skill.name}>{skill.name}</Chip>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </RevealOnScroll>
-
-          {/* Right: dark skill card */}
-          <RevealOnScroll>
-            <div
-              className="bg-[var(--black)] text-[var(--paper)] rounded-[8px] p-8"
-              style={{ clipPath: "polygon(0 0,100% 0,100% 92%,90% 100%,0 100%)" }}
-            >
-              {cardCategories.map((category) => (
-                <div key={category.category} className="mb-6 last:mb-0">
-                  <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-4">
-                    {category.category}
-                  </h4>
-                  {category.skills.map((skill) => (
-                    <div
-                      key={skill.name}
-                      className="flex justify-between items-center py-3 border-b border-[var(--line-dark)] last:border-0 font-label"
-                    >
-                      <span className="font-semibold text-[.95rem]">{skill.name}</span>
-                    </div>
-                  ))}
-                </div>
+      <div className="space-y-4">
+        {skills.map((category) => (
+          <div key={category.category} className="border p-4 space-y-3">
+            <p className="font-semibold">{category.category}</p>
+            <div className="flex flex-wrap gap-2">
+              {category.skills.map((skill) => (
+                <span key={skill.name} className="border px-3 py-1 text-sm">
+                  {skill.name}
+                </span>
               ))}
             </div>
-          </RevealOnScroll>
-        </div>
+          </div>
+        ))}
       </div>
-    </Section>
+    </section>
   );
 }
-
 
 ===== components/ui/Button.tsx =====
 import * as React from "react"
@@ -2176,220 +1027,6 @@ function Button({
 export { Button, buttonVariants }
 
 
-===== components/ui/Chip.tsx =====
-import { cn } from "@/lib/utils";
-
-interface ChipProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-export function Chip({ children, className }: ChipProps) {
-  return (
-    <span
-      className={cn(
-        "inline-block font-label font-semibold tracking-[.04em] uppercase text-[.72rem]",
-        "px-[.7rem] py-[.35rem] border border-[var(--line)] rounded-[3px] text-[var(--muted)]",
-        className
-      )}
-    >
-      {children}
-    </span>
-  );
-}
-
-
-===== components/ui/FilmStrip.tsx =====
-"use client";
-
-import { useEffect, useRef } from "react";
-
-export function FilmStrip() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!ref.current) return;
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 80; i++) {
-      const s = document.createElement("span");
-      frag.appendChild(s);
-    }
-    ref.current.appendChild(frag);
-  }, []);
-
-  return <div ref={ref} className="filmstrip" aria-hidden="true" />;
-}
-
-
-===== components/ui/Pill.tsx =====
-import type { ReactNode } from "react";
-import Link from "next/link";
-import { cn } from "@/lib/utils";
-
-interface PillProps {
-  children: ReactNode;
-  variant?: "accent" | "dark" | "outline";
-  href?: string;
-  onClick?: () => void;
-  className?: string;
-  external?: boolean;
-}
-
-const variantClasses = {
-  accent:  "bg-[var(--accent)] text-[var(--black)] hover:bg-[var(--accent-deep)]",
-  dark:    "bg-[var(--black)] text-[var(--paper)] hover:shadow-[0_0_0_2px_var(--accent)_inset]",
-  outline: "bg-transparent border-2 border-current hover:border-[var(--accent)] hover:text-[var(--accent)]",
-};
-
-const baseClasses =
-  "inline-flex items-center gap-2 font-label font-bold uppercase tracking-[.06em] text-[.85rem] px-6 py-3 rounded-full transition-all duration-200 ease-[var(--ease)] whitespace-nowrap hover:-translate-y-0.5";
-
-export function Pill({
-  children,
-  variant = "accent",
-  href,
-  onClick,
-  className,
-  external = false,
-}: PillProps) {
-  const classes = cn(baseClasses, variantClasses[variant], className);
-
-  if (href) {
-    return (
-      <Link
-        href={href}
-        className={classes}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
-        {children}
-      </Link>
-    );
-  }
-
-  return (
-    <button onClick={onClick} className={classes}>
-      {children}
-    </button>
-  );
-}
-
-export function PillArrow() {
-  return (
-    <span className="text-[1.05em] transition-transform duration-200 group-hover:translate-x-0.5">
-      →
-    </span>
-  );
-}
-
-
-===== components/ui/RevealOnScroll.tsx =====
-"use client";
-
-import { useEffect, useRef, type ReactNode } from "react";
-
-export function RevealOnScroll({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-
-    if (!("IntersectionObserver" in window)) {
-      el.classList.add("is-visible");
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry], obs) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          obs.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.12 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={ref} className={`reveal ${className}`}>
-      {children}
-    </div>
-  );
-}
-
-
-===== components/ui/Section.tsx =====
-import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
-
-interface SectionProps {
-  id?: string;
-  title?: string;                 // ← add this
-  children: ReactNode;
-  className?: string;
-  dark?: boolean;
-  pattern?: "light" | "dark" | "none";
-  cornerSlice?: "dark" | "accent" | "none";
-  "data-index"?: string;
-}
-
-export function Section({
-  id,
-  title,                          // ← add this
-  children,
-  className,
-  dark = false,
-  pattern = "none",
-  cornerSlice = "none",
-  "data-index": dataIndex,
-}: SectionProps) {
-  return (
-    <section
-      id={id}
-      data-index={dataIndex}
-      className={cn(
-        "relative",
-        dark && "bg-[var(--black)] text-[var(--paper)]",
-        pattern === "light" && "bg-pattern-light",
-        pattern === "dark" && "bg-pattern-dark",
-        className
-      )}
-    >
-      {cornerSlice !== "none" && (
-        <div
-          className={cn(
-            "corner-slice",
-            cornerSlice === "dark" && "corner-slice-dark",
-            cornerSlice === "accent" && "corner-slice-accent"
-          )}
-          aria-hidden="true"
-        />
-      )}
-      {title && <h2 className="section-title">{title}</h2>}   {/* ← add this */}
-      {children}
-    </section>
-  );
-}
-
-===== components/ui/TagLabel.tsx =====
-interface TagLabelProps {
-  word: string;
-  num: string;
-}
-
-export function TagLabel({ word, num }: TagLabelProps) {
-  return (
-    <div className="tag-label">
-      <span className="tag-word">{word}</span>
-      <span className="tag-num">{num}</span>
-    </div>
-  );
-}
-
-
 ===== data/author.ts =====
 import type { Author } from "@/types/types";
 
@@ -2422,7 +1059,7 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     slug: "this-is-blast-clone",
-    title: "This Is Blast! Clone",
+    title: "This-Is-Blast!-Clone",
     subtitle: "A 3D block-based puzzle shooter",
     featured: true,
     order: 1,
@@ -2458,10 +1095,6 @@ export const projects: Project[] = [
         caption: "Level 16",
       },
       {
-        image: "/images/projects/thisisblast/Level16WithGuide.jpg",
-        caption: "Connected Shooter Type Tutorial",
-      },
-      {
         image: "/images/projects/thisisblast/Level17.jpg",
         caption: "Level 17",
       },
@@ -2475,11 +1108,6 @@ export const projects: Project[] = [
         type: "video",
         url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
         caption: "Level 17 gameplay",
-      },
-      {
-        type: "youtube",
-        url: "1WTmm501YAIn5FYw4fGZttcogTjcHBAsW",
-        caption: "Level 1-20 gameplay",
       },
     ],
 
@@ -2520,14 +1148,12 @@ export const projects: Project[] = [
     engine: "Unity",
     languages: ["C#"],
     technologies: [
+      { name: "Unity", category: "Engine" },
+      { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "Particle System", category: "Package" },
-      { name: "Editor Scripting", category: "Tool" },
-      { name: "Unity UI (UGUI)", category: "Tool" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles:["SOLID", "OOP"],
       patterns: ["Observer", "Object Pooling"],
     },
 
@@ -2546,7 +1172,7 @@ export const projects: Project[] = [
       },
       {
         category: "Gameplay",
-        items: ["Built a vertical slice clone containing first 20 levels of This Is Blast! game"],
+        items: ["Implemented core mechanics of the game"],
       },
     ],
 
@@ -2593,7 +1219,7 @@ export const projects: Project[] = [
           },
           {
             image: "/images/projects/thisisblast/EditorToolSnapshot.png",
-            caption: "Level Editor Window",
+            caption: "Level Editow Window",
           },
           {
             image: "/images/projects/thisisblast/ShooterPalette.png",
@@ -2614,13 +1240,13 @@ export const projects: Project[] = [
       },
     },
 
-    disclaimer: "This is an assessment given by game studio for testing.",
+    disclaimer: "This is an assessment given by game studio to test.",
   },
 
   // Dynamic Inventory System
   {
     slug: "dynamic-inventory-system",
-    title: "Dynamic Inventory System",
+    title: "Dynamic-Inventory-System",
     subtitle: "A Gameplay System",
     featured: true,
     order: 2,
@@ -2630,9 +1256,7 @@ export const projects: Project[] = [
 
     thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
     cover: "/images/projects/inventorysystem/inventory-system-preview.png",
-    videos: [
-      { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
-    ],
+    videos: [{ type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" }],
 
     overview:
       "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
@@ -2654,16 +1278,16 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity 6",
+    engine: "Unity",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "Unity UI (UGUI)", category: "Tool" },
+      { name: "State Machines", category: "Pattern" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID", "OOP"],
-      patterns: ["Observer", "Object Pooling", "MVP"],
+      principles: ["SOLID"],
+      patterns: ["Observer", "Object Pooling"],
     },
 
     // Team
@@ -2675,9 +1299,19 @@ export const projects: Project[] = [
     contributions: [
       {
         category: "Gameplay",
-        items: ["Implemented core mechanics"],
+        items: ["Implemented core mechanics of the game"],
       },
     ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge: "",
+        action: "",
+        result: "",
+      },
+    ],
+    lessonsLearned: ["", ""],
 
     // Timeline
     duration: {
@@ -2687,7 +1321,7 @@ export const projects: Project[] = [
 
     codeSamples: [
       {
-        title: "Gameplay System",
+        title: "Gameplay Mechanic",
         description: "Inventory System",
         files: [
           {
@@ -2742,8 +1376,7 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Gameplay Mechanic",
 
-    thumbnail:
-      "/images/projects/interactionsystem/interaction-system-preview.png",
+    thumbnail: "/images/projects/interactionsystem/interaction-system-preview.png",
     cover: "/images/projects/interactionsystem/interaction-system-preview.png",
     videos: [
       { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
@@ -2766,7 +1399,7 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity 6",
+    engine: "Unity",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
@@ -2838,7 +1471,7 @@ export const projects: Project[] = [
   // Twisted Attraction
   {
     slug: "twisted-attraction",
-    title: "Twisted Attraction",
+    title: "Twisted-Attraction",
     subtitle: "A 2D Horror Sidescroller",
     featured: true,
     order: 4,
@@ -2846,8 +1479,7 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Game",
 
-    thumbnail:
-      "/images/projects/twistedattraction/twistedattraction-preview.png",
+    thumbnail: "/images/projects/twistedattraction/twistedattraction-preview.png",
     cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
 
     overview:
@@ -2866,11 +1498,11 @@ export const projects: Project[] = [
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "Input System", category: "Package" },
+      { name: "State Machines", category: "Pattern" },
     ],
     architecture: {
-      principles: ["OOP"],
-      patterns: ["Singleton"],
+      principles: ["SOLID"],
+      patterns: ["Observer", "Object Pooling"],
     },
 
     // Team
@@ -2882,7 +1514,7 @@ export const projects: Project[] = [
       { name: "Vangame", role: "Character and enemy art" },
       { name: "Scinnahun", role: "Background, props and UI art" },
       { name: "Mao_dev", role: "Music" },
-      { name: "Sofia Olivero", role: "Music and SFX" },
+      { name: " Sofia Olivero", role: " Music and SFX" },
     ],
 
     // My Role
@@ -2891,8 +1523,8 @@ export const projects: Project[] = [
       {
         category: "Gameplay",
         items: [
-          "Implemented character movement",
-          "Implemented inventory and interaction system",
+          "Implemented characer movement",
+          "Implented inventory and interaction system",
         ],
       },
     ],
@@ -2902,11 +1534,6 @@ export const projects: Project[] = [
       start: "2025-10",
       end: "2025-10",
     },
-
-    lessonsLearned: [
-      "Learned how to collaborate effectively under tight jam deadlines.",
-      "Gained experience coordinating across art, music, and programming disciplines in a remote team.",
-    ],
 
     // Links
     links: {
@@ -2948,7 +1575,7 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity 2020.3 LTS",
+    engine: "Unity",
     languages: ["C#"],
     technologies: [
       { name: "Cinemachine", category: "Package" },
@@ -2968,7 +1595,7 @@ export const projects: Project[] = [
     contributions: [
       {
         category: "Gameplay",
-        items: ["Prototyped gravity shift"],
+        items: ["Implemented core mechanic gravity shift"],
       },
     ],
 
@@ -3030,21 +1657,17 @@ export const projects: Project[] = [
     platforms: [{ name: "HTML5" }],
 
     // Technology
-    engine: "Unity 6",
+    engine: "Unity",
     languages: ["C#"],
     technologies: [
-      { name: "Cinemachine 3", category: "Package" },
+      { name: "Cinemachine", category: "Package" },
       { name: "Input System", category: "Package" },
-      { name: "Unity Version Control", category: "Collaboration" },
+      { name: "Unity Version COntrol", category: "Collaboration" },
     ],
     architecture: {
       principles: ["OOP"],
-      patterns: ["StateMachine", "Singleton"],
+      patterns: ["StateMachine"],
     },
-
-    // Team
-    teamSize: 1,
-    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
     // My Role
     roles: ["Gameplay Programmer"],
@@ -3052,9 +1675,9 @@ export const projects: Project[] = [
       {
         category: "Gameplay",
         items: [
-          "Implemented Third-person player movement using Cinemachine and Unity's Input System.",
-          "Implemented Player Interaction System for picking up items.",
-          "Implemented Enemy behaviour which contains patrol and chase behaviour and uses raycast based detection to detect player.",
+          "Third-person player movement using Cinemachine and Unity's Input System.",
+          "Player Interaction System for picking up items.",
+          "Enemy behaviour which contains patrol and chase behvaiour and uses raycast based detection to detect player.",
         ],
       },
     ],
@@ -3088,46 +1711,16 @@ export const projects: Project[] = [
     cover: "/images/projects/project-preview-placeholder.png",
 
     screenshots: [
-      {
-        image: "/images/projects/realfit/screenshot-1.jpg",
-        caption: "Register Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-2.png",
-        caption: "Food Dairy Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-3.jpg",
-        caption: "BMR Result Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-4.jpg",
-        caption: "Home Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-5.jpg",
-        caption: "Fitness Trackers",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-6.jpg",
-        caption: "Exercise Preferences Configuration",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-7.jpg",
-        caption: "Food Selection",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-8.jpg",
-        caption: "Diet Nutrition Brief Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-9.jpg",
-        caption: "AI Recommended Meals",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-10.jpg",
-        caption: "Exercise Screen",
-      },
+      { image: "/images/projects/realfit/screenshot-1.jpg" },
+      { image: "/images/projects/realfit/screenshot-2.png" },
+      { image: "/images/projects/realfit/screenshot-3.jpg" },
+      { image: "/images/projects/realfit/screenshot-4.jpg" },
+      { image: "/images/projects/realfit/screenshot-5.jpg" },
+      { image: "/images/projects/realfit/screenshot-6.jpg" },
+      { image: "/images/projects/realfit/screenshot-7.jpg" },
+      { image: "/images/projects/realfit/screenshot-8.jpg" },
+      { image: "/images/projects/realfit/screenshot-9.jpg" },
+      { image: "/images/projects/realfit/screenshot-10.jpg" },
     ],
 
     overview:
@@ -3138,14 +1731,13 @@ export const projects: Project[] = [
     platforms: [{ name: "Android" }, { name: "IOS" }],
 
     // Technology
-    engine: "Unity 2022.3",
+    engine: "Unity",
     languages: ["C#"],
     technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
       { name: "Firebase", category: "SDK" },
       { name: "Custom Backend API", category: "Third Party API" },
-      { name: "Google REST API", category: "Third Party API" },
       { name: "DOTween", category: "Package" },
-      { name: "Github Desktop", category: "Tool" },
       { name: "Responsive UI Design", category: "Design" },
     ],
     architecture: {
@@ -3154,18 +1746,18 @@ export const projects: Project[] = [
     },
 
     // My Role
-    roles: ["Unity Developer Intern"],
+    roles: ["Unity Developer"],
     contributions: [
       {
-        category: "Unity Developer",
+        category: "Developer",
         items: [
-          "Built a smart workout feature that tracks users' exercises in real time and provides personalized workout suggestions based on their movements.",
-          "Developed user profile and health features that collect information such as height, weight, fitness goals, and health conditions to create a more personalized fitness experience.",
-          "Created preference settings that allow users to customize their workout routines and dietary recommendations according to their individual needs and lifestyle.",
-          "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
-          "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
-          "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
-          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience.",
+          "Real-time AI-powered workout tracking using MoveNet for personalized exercise recommendations.",
+          "User Health & Profile modules capturing metrics such as height, weight, BMR, health goals, and medical conditions for AI-driven personalization.",
+          "Workout & Dietary Preferences modules enabling tailored exercise and nutrition plans based on user input.",
+          "Integration with Google Fit API for syncing activity and biometric data in real-time.",
+          "Interactive UI implementation with Figma design integration, screen transitions, and DOTween animations.",
+          "Food Diary feature for logging daily meals, tracking calories, and analyzing macronutrient intake.",
+          "Performance optimization and seamless API communication through asynchronous programming and cross-functional team collaboration.",
         ],
       },
     ],
@@ -3174,13 +1766,13 @@ export const projects: Project[] = [
     challenges: [
       {
         challenge:
-          "Build size was high due to unoptimized texture import settings and high-quality sprite assets.",
-        action:
-          "Optimized Unity texture import settings by configuring platform-specific Texture Overrides, using ASTC compression for Android and iOS, disabling unnecessary mipmaps, and selecting appropriate compression quality for sprite assets.",
-        result:
-          "Reduced build size and texture memory usage while maintaining visual quality.",
+          "Integrating Google's MoveNet for real-time pose detection in Unity while maintaining smooth performance across Android and iOS devices. Ensuring low-latency feedback during workouts.",
+        action: "Optimized both Unity rendering and TensorFlow Lite inference.",
+        result: "Smooth performance",
       },
     ],
+
+    lessonsLearned: ["Team collaboration"],
 
     // Timeline
     duration: {
@@ -3198,13 +1790,13 @@ export const projects: Project[] = [
     order: 8,
 
     status: "In Progress",
-    projectType: "Game",
+    projectType: "Gameplay System",
 
     thumbnail: "/images/projects/project-preview-placeholder.png",
     cover: "/images/projects/project-preview-placeholder.png",
 
     overview:
-      "A City Builder and Colony Sim game about building and running your very own space station. Cater to civilians and outlaws alike, defend your station from hostile aliens and factions, and establish a radiant beacon in the vastness of the cosmos.",
+      "A space-based colony simulation and strategy game where players build and manage a customizable spaceship while guiding a crew through survival challenges, resource management, and tactical combat in deep space.",
 
     // Classification
     genres: ["Simulation"],
@@ -3221,20 +1813,22 @@ export const projects: Project[] = [
     ],
 
     // My Role
-    roles: ["Game Programmer Intern"],
-    teamSize: 4,
-    contributors: [
-      { name: "Gunaraj Poojary", role: "Game Programmer Intern" },
-    ],
+    roles: ["Gameplay Programmer"],
     contributions: [
       {
-        category: "Game Programmer",
+        category: "Gameplay Programmer",
         items: [
           "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
+          "Enabled seamless player navigation between star systems, planetary locations, and docking hubs with contextual transitions.",
           "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
+          "Implemented a camera State Machine to manage transitions between map views and gameplay contexts.",
           "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
+          "Exposed configurable parameters such as star size, orbital radius, asteroid count, planetary scale, and spatial distribution for rapid iteration.",
           "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
           "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
+          "Iterated on core gameplay mechanics through rapid prototyping, frequent playtesting, and feedback-driven improvements.",
+          "Collaborated closely with game designers to refine gameplay feel through parameter tuning and responsive code adjustments.",
+          "Improved system stability and performance through debugging, refactoring, and gameplay optimization.",
         ],
       },
     ],
@@ -3245,7 +1839,7 @@ export const projects: Project[] = [
         challenge:
           "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
         action:
-          "Switched to StateMachine where each state uses different camera behaviours using composition and camera behaviour can be added or removed.",
+          "Switched to StateMachine where eaxh state uses different camera behaviours using composition and camera behaviour can be added or removed.",
         result: "Adding and removing camera behaviour became easy.",
       },
     ],
@@ -3259,8 +1853,11 @@ export const projects: Project[] = [
     lessonsLearned: [
       "Learned how to collaborate with designers and QA Testers effectively.",
     ],
+
+    // Instead, focus on your responsibilities, the technologies you used, and the engineering challenges you solved.
   },
 ];
+
 
 ===== data/skills.ts =====
 import type { SkillCategory } from "@/types/types";

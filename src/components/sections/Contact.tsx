@@ -1,57 +1,33 @@
 import { author } from "@/data/author";
-import { Section } from "@/components/ui/Section";
-import { Pill, PillArrow } from "@/components/ui/Pill";
-import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Contact() {
   return (
-    <Section id="contact" data-index="04" dark pattern="dark" cornerSlice="accent" className="py-28">
-      <div className="max-w-[var(--container)] mx-auto px-7">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-14 border-b border-[var(--line-dark)]">
-          <RevealOnScroll>
-            <h3
-              className="font-display uppercase text-[var(--paper)] mb-3"
-              style={{ fontSize: "clamp(1.7rem,3vw,2.3rem)" }}
-            >
-              Let&apos;s build something
-            </h3>
-            <p className="text-[var(--muted-light)] leading-relaxed max-w-[420px] text-[.95rem]">
-              Open to full-time roles, contract gameplay work, and the occasional jam team.
-              Reach out with a project or a question.
-            </p>
-          </RevealOnScroll>
+    <section className="border p-8 space-y-6">
+      <h2>Contact</h2>
 
-          <RevealOnScroll>
-            <div className="flex flex-col gap-4">
+      <div className="border p-6 space-y-4">
+        <div className="grid grid-cols-2 gap-4">
+          <div className="border p-4 space-y-1">
+            <p className="text-sm text-muted-foreground">Email</p>
+            <a href={`mailto:${author.email}`} className="hover:underline">
+              {author.email}
+            </a>
+          </div>
+          {author.socials.map((social) => (
+            <div key={social.label} className="border p-4 space-y-1">
+              <p className="text-sm text-muted-foreground">{social.label}</p>
               <a
-                href={`mailto:${author.email}`}
-                className="flex items-center gap-3 text-[var(--paper)] group"
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline"
               >
-                <span className="font-label font-bold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] group-hover:text-[var(--accent)] transition-colors">
-                  Email
-                </span>
-                <span className="text-[var(--paper)] group-hover:text-[var(--accent)] transition-colors">
-                  {author.email}
-                </span>
+                {social.href.replace("https://", "")}
               </a>
-
-              <div className="flex flex-wrap gap-3 mt-2">
-                {author.socials.map((social) => (
-                  <Pill
-                    key={social.label}
-                    href={social.href}
-                    variant="dark"
-                    external
-                    className="border border-[var(--line-dark)]"
-                  >
-                    {social.label} →
-                  </Pill>
-                ))}
-              </div>
             </div>
-          </RevealOnScroll>
+          ))}
         </div>
       </div>
-    </Section>
+    </section>
   );
 }
