@@ -1,24 +1,23 @@
 import { author } from "@/data/author";
 
-export function Footer() {
-  return (
-    <footer className="border-t p-6">
-      <div className="flex justify-between items-center text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} {author.name}. All rights reserved.</p>
+interface FooterProps {
+  /** Pass false on pages other than the homepage so "back to top" becomes `/#top`. */
+  isHome?: boolean;
+}
 
-        <div className="flex gap-6">
-          {author.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:underline"
-            >
-              {social.label}
-            </a>
-          ))}
-        </div>
+export function Footer({ isHome = true }: FooterProps) {
+  return (
+    <footer className="px-[var(--gap)] pb-7">
+      <div className="max-w-[1040px] mx-auto border-t-2 border-ink pt-7 flex items-center justify-between flex-wrap gap-3 font-mono text-[0.75rem] text-muted-ink">
+        <span>
+          © {new Date().getFullYear()} {author.name}
+        </span>
+        <a
+          href={isHome ? "#top" : "/#top"}
+          className="hover:text-ink hover:underline underline-offset-4"
+        >
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );

@@ -1,6 +1,10 @@
 export interface Author {
   name: string;
   title: string;
+  /** Short punchy line used as the hero headline (h1). */
+  tagline: string;
+  /** One or two sentences under the hero headline. */
+  heroSubtitle: string;
   bio: string;
   avatar: string;
   resumeUrl: string;

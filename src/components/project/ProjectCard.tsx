@@ -1,42 +1,47 @@
 import Link from "next/link";
 import type { Project } from "@/types";
+import { Tag } from "@/components/ui/Tag";
 
 interface ProjectCardProps {
   project: Project;
+  hidden?: boolean;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, hidden = false }: ProjectCardProps) {
+  const tags = [
+    project.engine,
+    project.languages[0],
+    project.genres?.[0] ?? project.projectType,
+  ].filter(Boolean);
+
   return (
-    <div className="border p-4 space-y-3">
-      <div className="flex justify-between items-start">
-        <p className="font-semibold">{project.title}</p>
-        <span className="border px-2 py-0.5 text-xs">{project.status}</span>
+    <article className={`flex flex-col gap-3 ${hidden ? "hidden" : ""}`}>
+      <div className="w-full aspect-video border border-ink overflow-hidden bg-ink/[0.04] flex items-center justify-center">
+        <img
+          src={project.thumbnail}
+          alt={project.title}
+          className="w-full h-full object-contain"
+        />
       </div>
 
-      {project.subtitle && (
-        <p className="text-sm text-muted-foreground">{project.subtitle}</p>
-      )}
+      <h3 className="text-[1.1rem]">{project.title}</h3>
 
-      <div className="flex flex-wrap gap-2">
-        {project.genres?.map((genre) => (
-          <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
-        ))}
-        {project.platforms.map((platform) => (
-          <span key={platform.name} className="border px-2 py-0.5 text-xs">{platform.name}</span>
+      <p className="text-[0.85rem] text-muted-ink grow">
+        {project.subtitle ?? project.overview}
+      </p>
+
+      <div className="flex flex-wrap gap-1.5">
+        {tags.map((tag) => (
+          <Tag key={tag}>{tag}</Tag>
         ))}
       </div>
 
-      <img
-        src={project.thumbnail}
-        alt={project.title}
-        className="w-full object-cover"
-      />
-
-      <Link href={`/projects/${project.slug}`}>
-        <button className="border px-3 py-1 text-sm w-full">
-          View Project
-        </button>
+      <Link
+        href={`/projects/${project.slug}`}
+        className="self-start font-mono text-[0.78rem] border-b-2 border-ink pb-px"
+      >
+        View Detail →
       </Link>
-    </div>
+    </article>
   );
 }

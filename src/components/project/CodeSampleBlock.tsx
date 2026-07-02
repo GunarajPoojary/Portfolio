@@ -2,7 +2,7 @@ import fs from "fs/promises";
 import path from "path";
 import { highlight } from "@/lib/shiki";
 import type { CodeSample } from "@/types";
-import { CodeSampleBlockClient } from "./Codesampleblockclient";
+import { CodeSampleBlockClient } from "@/components/project/CodeSampleBlockClient";
 
 interface Props {
   sample: CodeSample;
@@ -11,12 +11,11 @@ interface Props {
 async function readAndHighlight(filePath: string, name: string): Promise<string> {
   try {
     const fullPath = path.join(process.cwd(), "public", filePath);
-    console.log("[CodeSampleBlock] Reading:", fullPath);
     const code = await fs.readFile(fullPath, "utf-8");
     return await highlight(code, "csharp");
   } catch (err) {
     console.error("[CodeSampleBlock] Error loading", filePath, err);
-    return `<pre style="padding:1rem"><code>// Could not load ${name}</code></pre>`;
+    return `<pre style="padding:1.5rem"><code>// Could not load ${name}</code></pre>`;
   }
 }
 
@@ -39,8 +38,10 @@ export async function CodeSampleBlock({ sample }: Props) {
   } catch (err) {
     console.error("[CodeSampleBlock] Fatal error:", err);
     return (
-      <div className="border p-4">
-        <p className="text-sm text-muted-foreground">Failed to load code sample: {sample.title}</p>
+      <div className="border-2 border-ink p-6">
+        <p className="text-[0.9rem] text-muted-ink">
+          Failed to load code sample: {sample.title}
+        </p>
       </div>
     );
   }
