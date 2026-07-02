@@ -1,16 +1,5 @@
-import { Section } from "@/components/ui/Section";
-import type { Project } from "@/types";
-
-export function ProjectCover({ project }: { project: Project }) {
-  if (!project.cover) return null;
-
-  return (
-    <Section title="Cover">
-      <img
-        src={project.cover}
-        alt={`${project.title} cover`}
-        className="w-full object-cover"
-      />
-    </Section>
-  );
+// Cover image is rendered inside ProjectHeader for visual hierarchy.
+// This file is kept as a no-op stub so the page.tsx import doesn't break.
+export function ProjectCover() {
+  return null;
 }

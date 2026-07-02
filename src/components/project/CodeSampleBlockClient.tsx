@@ -17,12 +17,15 @@ function CodeFileEntry({ name, html }: FileEntry) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="border">
-      <div className="flex justify-between items-center p-3">
-        <p className="text-sm">{name}.cs</p>
+    <div
+      className="overflow-hidden rounded-[6px]"
+      style={{ background: "rgba(243,243,234,.04)" }}
+    >
+      <div className="flex justify-between items-center px-5 py-3 border-b border-[var(--line-dark)]">
+        <span className="font-mono text-[.82rem] text-[var(--muted-light)]">{name}.cs</span>
         <button
-          onClick={() => setExpanded((prev) => !prev)}
-          className="border px-3 py-0.5 text-xs"
+          onClick={() => setExpanded((v) => !v)}
+          className="font-label font-bold tracking-[.06em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)] transition-colors hover:bg-[var(--accent-deep)]"
         >
           {expanded ? "Collapse" : "Expand"}
         </button>
@@ -30,7 +33,7 @@ function CodeFileEntry({ name, html }: FileEntry) {
 
       {expanded && (
         <div
-          className="text-sm overflow-x-auto border-t p-3"
+          className="text-sm overflow-x-auto p-4"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       )}
@@ -40,17 +43,20 @@ function CodeFileEntry({ name, html }: FileEntry) {
 
 export function CodeSampleBlockClient({ title, description, files }: Props) {
   return (
-    <div className="border p-4 space-y-4">
-      <div className="space-y-1">
-        <p className="font-semibold">{title}</p>
+    <div
+      className="rounded-[6px] overflow-hidden"
+      style={{ background: "rgba(243,243,234,.06)" }}
+    >
+      <div className="px-6 py-4 border-b border-[var(--line-dark)]">
+        <p className="font-label font-bold text-[.95rem] text-[var(--paper)]">{title}</p>
         {description && (
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <p className="font-label text-[.78rem] text-[var(--muted-light)] mt-1">{description}</p>
         )}
       </div>
 
-      <div className="space-y-2">
+      <div className="p-4 space-y-3">
         {files.map((file) => (
-          <CodeFileEntry key={file.name} name={file.name} html={file.html} />
+          <CodeFileEntry key={file.name} {...file} />
         ))}
       </div>
     </div>

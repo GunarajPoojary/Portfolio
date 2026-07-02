@@ -739,12 +739,15 @@ function CodeFileEntry({ name, html }: FileEntry) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="border">
-      <div className="flex justify-between items-center p-3">
-        <p className="text-sm">{name}.cs</p>
+    <div
+      className="overflow-hidden rounded-[6px]"
+      style={{ background: "rgba(243,243,234,.04)" }}
+    >
+      <div className="flex justify-between items-center px-5 py-3 border-b border-[var(--line-dark)]">
+        <span className="font-mono text-[.82rem] text-[var(--muted-light)]">{name}.cs</span>
         <button
-          onClick={() => setExpanded((prev) => !prev)}
-          className="border px-3 py-0.5 text-xs"
+          onClick={() => setExpanded((v) => !v)}
+          className="font-label font-bold tracking-[.06em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)] transition-colors hover:bg-[var(--accent-deep)]"
         >
           {expanded ? "Collapse" : "Expand"}
         </button>
@@ -752,7 +755,7 @@ function CodeFileEntry({ name, html }: FileEntry) {
 
       {expanded && (
         <div
-          className="text-sm overflow-x-auto border-t p-3"
+          className="text-sm overflow-x-auto p-4"
           dangerouslySetInnerHTML={{ __html: html }}
         />
       )}
@@ -762,22 +765,26 @@ function CodeFileEntry({ name, html }: FileEntry) {
 
 export function CodeSampleBlockClient({ title, description, files }: Props) {
   return (
-    <div className="border p-4 space-y-4">
-      <div className="space-y-1">
-        <p className="font-semibold">{title}</p>
+    <div
+      className="rounded-[6px] overflow-hidden"
+      style={{ background: "rgba(243,243,234,.06)" }}
+    >
+      <div className="px-6 py-4 border-b border-[var(--line-dark)]">
+        <p className="font-label font-bold text-[.95rem] text-[var(--paper)]">{title}</p>
         {description && (
-          <p className="text-sm text-muted-foreground">{description}</p>
+          <p className="font-label text-[.78rem] text-[var(--muted-light)] mt-1">{description}</p>
         )}
       </div>
 
-      <div className="space-y-2">
+      <div className="p-4 space-y-3">
         {files.map((file) => (
-          <CodeFileEntry key={file.name} name={file.name} html={file.html} />
+          <CodeFileEntry key={file.name} {...file} />
         ))}
       </div>
     </div>
   );
 }
+
 
 ===== components/project/MediaGrid.tsx =====
 import type { Screenshot, Video } from "@/types";
@@ -989,7 +996,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
 
 ===== components/project/sections/ProjectChallenges.tsx =====
-import { Section } from "@/components/ui/Section";
+import { ProjectSection } from "./ProjectSection";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import type { Project } from "@/types";
 
 export function ProjectChallenges({ project }: { project: Project }) {
@@ -997,198 +1005,408 @@ export function ProjectChallenges({ project }: { project: Project }) {
   if (!challenges || challenges.length === 0) return null;
 
   return (
-    <Section title="Engineering Challenges">
-      <div className="space-y-4">
+    <ProjectSection title="Engineering Challenges" num="09" pattern="light">
+      <div className="space-y-6">
         {challenges.map((c, i) => (
-          <div key={i} className="border p-4 space-y-3">
-            <div className="space-y-1">
-              <p className="text-sm text-muted-foreground">Challenge</p>
-              <p className="text-sm">{c.challenge}</p>
+          <RevealOnScroll key={i}>
+            <div
+              className="p-6 rounded-[6px]"
+              style={{
+                background: "var(--paper-dim)",
+                clipPath: "polygon(0 0,100% 0,100% 94%,98% 100%,0 100%)",
+              }}
+            >
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div>
+                  <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--accent)] mb-2">
+                    Challenge
+                  </p>
+                  <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.challenge}</p>
+                </div>
+                {c.action && (
+                  <div>
+                    <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--muted)] mb-2">
+                      Action
+                    </p>
+                    <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.action}</p>
+                  </div>
+                )}
+                {c.result && (
+                  <div>
+                    <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--muted)] mb-2">
+                      Result
+                    </p>
+                    <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.result}</p>
+                  </div>
+                )}
+              </div>
             </div>
-            {c.action && (
-              <div className="space-y-1">
-                <p className="text-sm text-muted-foreground">Action</p>
-                <p className="text-sm">{c.action}</p>
-              </div>
-            )}
-            {c.result && (
-              <div className="space-y-1">
-                <p className="text-sm text-muted-foreground">Result</p>
-                <p className="text-sm">{c.result}</p>
-              </div>
-            )}
-          </div>
+          </RevealOnScroll>
         ))}
       </div>
-    </Section>
+    </ProjectSection>
   );
 }
 
 
 ===== components/project/sections/ProjectCodeSamples.tsx =====
-import { Section } from "@/components/ui/Section";
+import { ProjectSection } from "./ProjectSection";
 import { CodeSampleBlock } from "@/components/project/CodeSampleBlock";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import type { Project } from "@/types";
 
 export function ProjectCodeSamples({ project }: { project: Project }) {
   if (!project.codeSamples || project.codeSamples.length === 0) return null;
 
   return (
-    <Section title="Code Samples">
-      {project.codeSamples.map((sample) => (
-        <CodeSampleBlock key={sample.title} sample={sample} />
-      ))}
-    </Section>
+    <ProjectSection title="Code Samples" num="08" dark pattern="dark">
+      <div className="space-y-6">
+        {project.codeSamples.map((sample) => (
+          <RevealOnScroll key={sample.title}>
+            <CodeSampleBlock sample={sample} />
+          </RevealOnScroll>
+        ))}
+      </div>
+    </ProjectSection>
   );
 }
 
 
 ===== components/project/sections/ProjectContributions.tsx =====
-import { Section } from "@/components/ui/Section";
+import { ProjectSection } from "./ProjectSection";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import type { Project } from "@/types";
 
 export function ProjectContributions({ project }: { project: Project }) {
   return (
-    <Section title="My Contributions">
-      <div className="space-y-4">
-        {project.contributions.map((contribution) => (
-          <div key={contribution.category} className="border p-4 space-y-2">
-            <p className="font-semibold">{contribution.category}</p>
-            <ul className="space-y-1">
-              {contribution.items.map((item, i) => (
-                <li key={i} className="text-sm">— {item}</li>
-              ))}
-            </ul>
-          </div>
+    <ProjectSection title="My Contributions" num="05" pattern="light">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {project.contributions.map((c) => (
+          <RevealOnScroll key={c.category}>
+            <div
+              className="p-6 rounded-[6px] h-full"
+              style={{
+                background: "var(--paper-dim)",
+                clipPath: "polygon(0 0,100% 0,100% 92%,96% 100%,0 100%)",
+              }}
+            >
+              <h4 className="font-label font-bold tracking-[.08em] uppercase text-[.78rem] text-[var(--muted)] mb-4">
+                {c.category}
+              </h4>
+              <ul className="space-y-2.5">
+                {c.items.map((item, i) => (
+                  <li key={i} className="flex gap-3 items-start text-[.92rem] text-[var(--ink)] leading-[1.6]">
+                    <span className="text-[var(--accent)] font-bold mt-0.5 flex-shrink-0">—</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </RevealOnScroll>
         ))}
       </div>
-    </Section>
+    </ProjectSection>
   );
 }
 
 
 ===== components/project/sections/ProjectCover.tsx =====
-import { Section } from "@/components/ui/Section";
-import type { Project } from "@/types";
-
-export function ProjectCover({ project }: { project: Project }) {
-  if (!project.cover) return null;
-
-  return (
-    <Section title="Cover">
-      <img
-        src={project.cover}
-        alt={`${project.title} cover`}
-        className="w-full object-cover"
-      />
-    </Section>
-  );
+// Cover image is rendered inside ProjectHeader for visual hierarchy.
+// This file is kept as a no-op stub so the page.tsx import doesn't break.
+export function ProjectCover() {
+  return null;
 }
 
 
 ===== components/project/sections/ProjectEditorTools.tsx =====
-import { Section } from "@/components/ui/Section";
-import { ScreenshotGrid, VideoGrid } from "@/components/project/MediaGrid";
+import Image from "next/image";
+import { ProjectSection } from "./ProjectSection";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import type { Project } from "@/types";
 
 export function ProjectEditorTools({ project }: { project: Project }) {
   if (!project.editorTools || project.editorTools.length === 0) return null;
 
   return (
-    <Section title="Editor Tools" className="space-y-6">
+    <ProjectSection title="Editor Tools" num="07" pattern="light">
       {project.editorTools.map((tool) => (
-        <div key={tool.title} className="border p-6 space-y-4">
-          <h3>{tool.title}</h3>
+        <RevealOnScroll key={tool.title} className="mb-16 last:mb-0">
+          <h3
+            className="font-display uppercase text-[var(--ink)] mb-4"
+            style={{ fontSize: "clamp(1.4rem,3vw,2rem)" }}
+          >
+            {tool.title}
+          </h3>
 
-          {tool.description && <p className="text-sm">{tool.description}</p>}
-
-          {tool.howToUse && (
-            <div className="border p-4 space-y-1">
-              <p className="text-sm text-muted-foreground">How to Use</p>
-              <p className="text-sm whitespace-pre-line">{tool.howToUse.trim()}</p>
-            </div>
+          {tool.description && (
+            <p className="text-[var(--muted)] leading-[1.75] text-[.95rem] max-w-[640px] mb-6">
+              {tool.description}
+            </p>
           )}
 
-          {tool.screenshots && tool.screenshots.length > 0 && (
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">Screenshots</p>
-              <ScreenshotGrid screenshots={tool.screenshots} />
+          {tool.howToUse && (
+            <div
+              className="p-6 mb-6 rounded-[6px]"
+              style={{
+                background: "var(--paper-dim)",
+                clipPath: "polygon(0 0,100% 0,100% 94%,98% 100%,0 100%)",
+              }}
+            >
+              <h4 className="font-label font-bold tracking-[.08em] uppercase text-[.78rem] text-[var(--muted)] mb-3">
+                How to Use
+              </h4>
+              <p className="text-[var(--ink)] leading-[1.75] text-[.92rem] whitespace-pre-line">
+                {tool.howToUse.trim()}
+              </p>
             </div>
           )}
 
           {tool.videos && tool.videos.length > 0 && (
-            <div className="space-y-2">
-              <p className="text-sm text-muted-foreground">Videos</p>
-              <VideoGrid videos={tool.videos} />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+              {tool.videos.map((v, i) => (
+                <div key={i} className="overflow-hidden rounded-[6px]">
+                  {v.type === "youtube" ? (
+                    <iframe
+                      src={`https://www.youtube.com/embed/${v.url}`}
+                      title={v.title ?? `Video ${i + 1}`}
+                      className="w-full aspect-video"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <video src={v.url} controls className="w-full rounded-[6px]" />
+                  )}
+                  {v.title && (
+                    <p className="font-label text-[.74rem] text-[var(--muted)] mt-2">{v.title}</p>
+                  )}
+                </div>
+              ))}
             </div>
           )}
-        </div>
+
+          {tool.screenshots && tool.screenshots.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {tool.screenshots.map((s, i) => (
+                <div key={i} className="overflow-hidden rounded-[6px]">
+                  <div className="relative aspect-video bg-[var(--paper-dim)]">
+                    <Image
+                      src={s.image}
+                      alt={s.caption ?? `Screenshot ${i + 1}`}
+                      fill
+                      className="object-contain"
+                    />
+                  </div>
+                  {s.caption && (
+                    <p className="font-label text-[.74rem] text-[var(--muted)] mt-2">{s.caption}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </RevealOnScroll>
       ))}
-    </Section>
+    </ProjectSection>
   );
 }
 
 
 ===== components/project/sections/ProjectFeatures.tsx =====
-import { Section } from "@/components/ui/Section";
+import { ProjectSection } from "./ProjectSection";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import type { Project } from "@/types";
 
 export function ProjectFeatures({ project }: { project: Project }) {
   if (!project.features || project.features.length === 0) return null;
 
   return (
-    <Section title="Features">
-      <ul className="space-y-2">
+    <ProjectSection title="Features" num="03" pattern="light">
+      <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {project.features.map((feature, i) => (
-          <li key={i} className="border p-3 text-sm">{feature}</li>
+          <RevealOnScroll key={i}>
+            <li className="flex gap-4 items-start">
+              <span className="font-display text-[var(--accent)] text-[1.4rem] leading-none mt-0.5 flex-shrink-0">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="text-[var(--ink)] leading-[1.7] text-[.95rem]">{feature}</p>
+            </li>
+          </RevealOnScroll>
         ))}
       </ul>
-    </Section>
+    </ProjectSection>
   );
 }
 
 
 ===== components/project/sections/ProjectHeader.tsx =====
-import { Section } from "@/components/ui/Section";
+import Image from "next/image";
+import Link from "next/link";
+import { Chip } from "@/components/ui/Chip";
+import { Pill, PillArrow } from "@/components/ui/Pill";
+import { FilmStrip } from "@/components/ui/FilmStrip";
 import type { Project } from "@/types";
 
 export function ProjectHeader({ project }: { project: Project }) {
+  const initials = project.title
+    .split(/[\s-]/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
   return (
-    <Section>
-      <div className="flex justify-between items-start">
-        <div className="space-y-1">
-          <h1>{project.title}</h1>
-          {project.subtitle && (
-            <p className="text-muted-foreground">{project.subtitle}</p>
-          )}
+    <div
+      className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col"
+      style={{ paddingTop: "var(--nav-h)" }}
+    >
+      {/* Diagonal accent panel */}
+      <div
+        className="absolute top-0 right-0 w-[40%] h-full bg-[var(--accent)] z-0 opacity-[.96]"
+        style={{ clipPath: "polygon(42% 0,100% 0,100% 100%,10% 100%)" }}
+        aria-hidden="true"
+      />
+
+      {/* Grid lines */}
+      <div
+        className="absolute inset-0 z-0 opacity-[.04] pointer-events-none"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(135deg,var(--paper) 0 1px,transparent 1px 38px)",
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Ghost number */}
+      <span
+        className="absolute right-[-1rem] bottom-[-2rem] font-display z-[1] pointer-events-none select-none leading-[.8] text-[var(--paper)]"
+        style={{ fontSize: "clamp(6rem,18vw,12rem)", opacity: 0.05 }}
+        aria-hidden="true"
+      >
+        {String(project.order).padStart(2, "0")}
+      </span>
+
+      {/* Main content */}
+      <div className="relative z-[2] flex-1 py-16">
+        <div className="max-w-[var(--container)] mx-auto px-7">
+          {/* Back link */}
+          <Link
+            href="/#projects"
+            className="inline-flex items-center gap-2 font-label font-semibold tracking-[.05em] uppercase text-[.78rem] text-[var(--muted-light)] hover:text-[var(--accent)] transition-colors mb-8"
+          >
+            ← Back to Projects
+          </Link>
+
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 items-start">
+            <div className="max-w-[680px]">
+              {/* Eyebrow */}
+              <p className="eyebrow text-[var(--accent)] mb-3">
+                {project.projectType} · {project.engine}
+              </p>
+
+              <h1
+                className="font-display text-[var(--paper)] uppercase mb-4"
+                style={{ fontSize: "clamp(2.4rem,6vw,4.8rem)", lineHeight: 0.92 }}
+              >
+                {project.title}
+              </h1>
+
+              {project.subtitle && (
+                <p
+                  className="text-[var(--muted-light)] leading-relaxed mb-6"
+                  style={{ fontSize: "1.05rem" }}
+                >
+                  {project.subtitle}
+                </p>
+              )}
+
+              {/* Meta row */}
+              <div className="flex flex-wrap items-center gap-3 mb-6">
+                <span
+                  className="font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)]"
+                >
+                  {project.status}
+                </span>
+
+                {project.duration?.start && (
+                  <span className="font-label font-bold text-[.88rem] text-[var(--muted-light)]">
+                    {project.duration.start}
+                    {project.duration.end ? ` — ${project.duration.end}` : " — Present"}
+                  </span>
+                )}
+
+                {project.genres?.map((g) => (
+                  <Chip key={g} className="border-[var(--line-dark)] text-[var(--muted-light)]">{g}</Chip>
+                ))}
+                {project.platforms.map((p) => (
+                  <Chip key={p.name} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p.name}</Chip>
+                ))}
+              </div>
+
+              {/* CTA row */}
+              <div className="flex flex-wrap gap-3">
+                {project.links?.repository?.github && (
+                  <Pill href={project.links.repository.github} variant="accent" external className="group">
+                    GitHub <PillArrow />
+                  </Pill>
+                )}
+                {project.links?.playable?.itch && (
+                  <Pill href={project.links.playable.itch} variant="dark" external className="group border border-[var(--line-dark)]">
+                    itch.io <PillArrow />
+                  </Pill>
+                )}
+                {project.links?.playable?.steam && (
+                  <Pill href={project.links.playable.steam} variant="dark" external className="group border border-[var(--line-dark)]">
+                    Steam <PillArrow />
+                  </Pill>
+                )}
+                {project.links?.playable?.googlePlay && (
+                  <Pill href={project.links.playable.googlePlay} variant="dark" external className="group border border-[var(--line-dark)]">
+                    Google Play <PillArrow />
+                  </Pill>
+                )}
+                {project.links?.playable?.website && (
+                  <Pill href={project.links.playable.website} variant="dark" external className="group border border-[var(--line-dark)]">
+                    Website <PillArrow />
+                  </Pill>
+                )}
+              </div>
+
+              {project.disclaimer && (
+                <p className="mt-5 text-[.78rem] text-[var(--muted)] border-t border-[var(--line-dark)] pt-4">
+                  {project.disclaimer}
+                </p>
+              )}
+            </div>
+
+            {/* Cover image */}
+            {project.cover && (
+              <div
+                className="relative overflow-hidden rounded-[6px] w-full lg:w-[360px] flex-shrink-0"
+                style={{
+                  aspectRatio: "16/9",
+                  background: "linear-gradient(135deg,#1c2415,#0b0b0c 60%)",
+                  clipPath: "polygon(0 0,100% 0,100% 92%,91% 100%,0 100%)",
+                }}
+              >
+                <Image
+                  src={project.cover}
+                  alt={`${project.title} cover`}
+                  fill
+                  className="object-contain"
+                />
+              </div>
+            )}
+          </div>
         </div>
-        <span className="border px-3 py-1 text-sm">{project.status}</span>
       </div>
 
-      <div className="flex flex-wrap gap-2 pt-2">
-        <span className="border px-2 py-0.5 text-xs">{project.projectType}</span>
-        {project.genres?.map((genre) => (
-          <span key={genre} className="border px-2 py-0.5 text-xs">{genre}</span>
-        ))}
-        {project.platforms.map((platform) => (
-          <span key={platform.name} className="border px-2 py-0.5 text-xs">
-            {platform.name}
-          </span>
-        ))}
-      </div>
-
-      {project.disclaimer && (
-        <p className="text-xs text-muted-foreground border-t pt-2 mt-2">
-          {project.disclaimer}
-        </p>
-      )}
-    </Section>
+      <FilmStrip />
+    </div>
   );
 }
 
 
 ===== components/project/sections/ProjectLessonsLearned.tsx =====
-import { Section } from "@/components/ui/Section";
+import { ProjectSection } from "./ProjectSection";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import type { Project } from "@/types";
 
 export function ProjectLessonsLearned({ project }: { project: Project }) {
@@ -1196,83 +1414,101 @@ export function ProjectLessonsLearned({ project }: { project: Project }) {
   if (!lessons || lessons.length === 0) return null;
 
   return (
-    <Section title="Lessons Learned">
-      <ul className="space-y-2">
+    <ProjectSection title="Lessons Learned" num="10" dark pattern="dark">
+      <ul className="space-y-4">
         {lessons.map((lesson, i) => (
-          <li key={i} className="border p-3 text-sm">— {lesson}</li>
+          <RevealOnScroll key={i}>
+            <li className="flex gap-5 items-start border-b border-[var(--line-dark)] pb-4 last:border-0 last:pb-0">
+              <span className="font-display text-[var(--accent)] text-[1.4rem] leading-none mt-0.5 flex-shrink-0">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <p className="text-[var(--muted-light)] leading-[1.7] text-[.95rem]">{lesson}</p>
+            </li>
+          </RevealOnScroll>
         ))}
       </ul>
-    </Section>
+    </ProjectSection>
   );
 }
 
 
 ===== components/project/sections/ProjectLinks.tsx =====
-import { Section } from "@/components/ui/Section";
-import type { Project } from "@/types";
-
-export function ProjectLinks({ project }: { project: Project }) {
-  if (!project.links) return null;
-
-  const { repository, playable } = project.links;
-
-  return (
-    <Section title="Links">
-      <div className="flex flex-wrap gap-3">
-        {repository?.github && (
-          <a href={repository.github} target="_blank" rel="noopener noreferrer">
-            <button className="border px-4 py-2 text-sm">GitHub</button>
-          </a>
-        )}
-        {playable?.itch && (
-          <a href={playable.itch} target="_blank" rel="noopener noreferrer">
-            <button className="border px-4 py-2 text-sm">itch.io</button>
-          </a>
-        )}
-        {playable?.steam && (
-          <a href={playable.steam} target="_blank" rel="noopener noreferrer">
-            <button className="border px-4 py-2 text-sm">Steam</button>
-          </a>
-        )}
-        {playable?.googlePlay && (
-          <a href={playable.googlePlay} target="_blank" rel="noopener noreferrer">
-            <button className="border px-4 py-2 text-sm">Google Play</button>
-          </a>
-        )}
-        {playable?.website && (
-          <a href={playable.website} target="_blank" rel="noopener noreferrer">
-            <button className="border px-4 py-2 text-sm">Website</button>
-          </a>
-        )}
-      </div>
-    </Section>
-  );
+// Links are rendered directly in ProjectHeader for visual hierarchy.
+// This file is kept as a no-op stub so the page.tsx import doesn't break.
+export function ProjectLinks() {
+  return null;
 }
 
 
 ===== components/project/sections/ProjectMedia.tsx =====
-import { Section } from "@/components/ui/Section";
-import { ScreenshotGrid, VideoGrid } from "@/components/project/MediaGrid";
+import Image from "next/image";
+import { ProjectSection } from "./ProjectSection";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import type { Project } from "@/types";
 
 export function ProjectMedia({ project }: { project: Project }) {
   const hasScreenshots = project.screenshots && project.screenshots.length > 0;
   const hasVideos = project.videos && project.videos.length > 0;
+  if (!hasScreenshots && !hasVideos) return null;
 
   return (
-    <>
-      {hasScreenshots && (
-        <Section title="Screenshots">
-          <ScreenshotGrid screenshots={project.screenshots} />
-        </Section>
+    <ProjectSection title="Media" num="04" dark pattern="dark">
+      {hasVideos && (
+        <RevealOnScroll className="mb-10">
+          <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-5">
+            Videos
+          </h4>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {project.videos!.map((v, i) => (
+              <div key={i} className="overflow-hidden rounded-[6px]">
+                {v.type === "youtube" ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${v.url}`}
+                    title={v.title ?? `Video ${i + 1}`}
+                    className="w-full aspect-video"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video src={v.url} controls className="w-full rounded-[6px]" />
+                )}
+                {(v.title || v.caption) && (
+                  <p className="font-label text-[.74rem] text-[var(--muted-light)] mt-2">
+                    {v.title ?? v.caption}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </RevealOnScroll>
       )}
 
-      {hasVideos && (
-        <Section title="Videos">
-          <VideoGrid videos={project.videos} />
-        </Section>
+      {hasScreenshots && (
+        <RevealOnScroll>
+          <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-5">
+            Screenshots
+          </h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {project.screenshots!.map((s, i) => (
+              <div key={i} className="overflow-hidden rounded-[6px]">
+                <div className="relative aspect-video bg-[rgba(243,243,234,.06)]">
+                  <Image
+                    src={s.image}
+                    alt={s.caption ?? `Screenshot ${i + 1}`}
+                    fill
+                    className="object-contain"
+                  />
+                </div>
+                {s.caption && (
+                  <p className="font-label text-[.74rem] text-[var(--muted-light)] mt-2">
+                    {s.caption}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </RevealOnScroll>
       )}
-    </>
+    </ProjectSection>
   );
 }
 
@@ -1313,79 +1549,178 @@ export function ProjectOverview({ project }: { project: Project }) {
 }
 
 
+===== components/project/sections/ProjectSection.tsx =====
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+import { TagLabel } from "@/components/ui/TagLabel";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+
+interface ProjectSectionProps {
+  title: string;
+  num: string;
+  children: ReactNode;
+  dark?: boolean;
+  pattern?: "light" | "dark" | "none";
+  className?: string;
+}
+
+export function ProjectSection({
+  title,
+  num,
+  children,
+  dark = false,
+  pattern = "none",
+  className,
+}: ProjectSectionProps) {
+  return (
+    <div
+      className={cn(
+        "py-20 relative",
+        dark ? "bg-[var(--black)] text-[var(--paper)]" : "bg-[var(--paper)] text-[var(--ink)]",
+        pattern === "light" && "bg-pattern-light",
+        pattern === "dark" && "bg-pattern-dark",
+        className
+      )}
+    >
+      <div className="max-w-[var(--container)] mx-auto px-7">
+        <RevealOnScroll className="mb-10">
+          <TagLabel word={title} num={num} />
+        </RevealOnScroll>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+
 ===== components/project/sections/ProjectTeam.tsx =====
-import { Section } from "@/components/ui/Section";
+import { ProjectSection } from "./ProjectSection";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import type { Project } from "@/types";
 
 export function ProjectTeam({ project }: { project: Project }) {
   if (!project.contributors || project.contributors.length === 0) return null;
 
   return (
-    <Section title="Team">
-      <div className="grid grid-cols-2 gap-4">
-        {project.contributors.map((c, i) => (
-          <div key={i} className="border p-4 space-y-1">
-            <p className="font-semibold">{c.name.trim()}</p>
-            <p className="text-sm text-muted-foreground">{c.role.trim()}</p>
-            {c.website && (
-              <a
-                href={c.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs hover:underline block pt-1"
-              >
-                {c.website.replace("https://", "")}
-              </a>
-            )}
-          </div>
-        ))}
-      </div>
-    </Section>
+    <ProjectSection title="Team" num="02" dark pattern="dark">
+      <RevealOnScroll>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {project.contributors.map((c, i) => (
+            <div
+              key={i}
+              className="p-5 rounded-[6px]"
+              style={{
+                background: "rgba(243,243,234,.06)",
+                clipPath: "polygon(0 0,100% 0,100% 90%,95% 100%,0 100%)",
+              }}
+            >
+              <p className="font-label font-bold text-[.95rem] text-[var(--paper)] mb-1">
+                {c.name.trim()}
+              </p>
+              <p className="font-label tracking-[.04em] uppercase text-[.72rem] text-[var(--muted-light)]">
+                {c.role.trim()}
+              </p>
+              {c.website && (
+                <a
+                  href={c.website}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block mt-2 font-label text-[.72rem] text-[var(--accent)] hover:underline"
+                >
+                  {c.website.replace("https://", "")}
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </RevealOnScroll>
+    </ProjectSection>
   );
 }
 
 
 ===== components/project/sections/ProjectTechnologies.tsx =====
-import { Section } from "@/components/ui/Section";
-import type { Project } from "@/types";
+import { ProjectSection } from "./ProjectSection";
+import { Chip } from "@/components/ui/Chip";
+import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
+import type { Project, TechnologyCategory } from "@/types";
+
+const categoryOrder: TechnologyCategory[] = [
+  "Engine", "Language", "Architecture", "Pattern",
+  "Package", "Tool", "SDK", "AI", "Design", "Collaboration", "Third Party API",
+];
 
 export function ProjectTechnologies({ project }: { project: Project }) {
-  return (
-    <Section title="Technologies">
-      <div className="flex flex-wrap gap-2">
-        {project.technologies.map((tech) => (
-          <div key={tech.name} className="border px-3 py-2 space-y-0.5">
-            <p className="text-sm">{tech.name}</p>
-            <p className="text-xs text-muted-foreground">{tech.category}</p>
-          </div>
-        ))}
-      </div>
+  const grouped = categoryOrder.reduce<Record<string, string[]>>((acc, cat) => {
+    const names = project.technologies
+      .filter((t) => t.category === cat)
+      .map((t) => t.name);
+    if (names.length) acc[cat] = names;
+    return acc;
+  }, {});
 
-      {project.architecture && (
-        <div className="grid grid-cols-2 gap-4 pt-2">
-          {project.architecture.principles && project.architecture.principles.length > 0 && (
-            <div className="border p-4 space-y-2">
-              <p className="text-sm text-muted-foreground">Principles</p>
-              <div className="flex flex-wrap gap-2">
-                {project.architecture.principles.map((p) => (
-                  <span key={p} className="border px-2 py-0.5 text-xs">{p}</span>
-                ))}
+  return (
+    <ProjectSection title="Technologies" num="06" dark pattern="dark">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        {/* Tech by category */}
+        <RevealOnScroll>
+          <div className="space-y-6">
+            {Object.entries(grouped).map(([cat, names]) => (
+              <div key={cat}>
+                <h4 className="font-label tracking-[.12em] uppercase text-[.78rem] text-[var(--muted-light)] mb-3">
+                  {cat}
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {names.map((name) => (
+                    <Chip key={name} className="border-[var(--line-dark)] text-[var(--muted-light)]">
+                      {name}
+                    </Chip>
+                  ))}
+                </div>
               </div>
+            ))}
+          </div>
+        </RevealOnScroll>
+
+        {/* Architecture */}
+        {project.architecture && (
+          <RevealOnScroll>
+            <div
+              className="p-8 rounded-[6px]"
+              style={{
+                background: "rgba(243,243,234,.06)",
+                clipPath: "polygon(0 0,100% 0,100% 92%,90% 100%,0 100%)",
+              }}
+            >
+              {project.architecture.principles && project.architecture.principles.length > 0 && (
+                <div className="mb-6">
+                  <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-4">
+                    Principles
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {project.architecture.principles.map((p) => (
+                      <Chip key={p} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p}</Chip>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {project.architecture.patterns && project.architecture.patterns.length > 0 && (
+                <div>
+                  <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-4">
+                    Patterns
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {project.architecture.patterns.map((p) => (
+                      <Chip key={p} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p}</Chip>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-          {project.architecture.patterns && project.architecture.patterns.length > 0 && (
-            <div className="border p-4 space-y-2">
-              <p className="text-sm text-muted-foreground">Patterns</p>
-              <div className="flex flex-wrap gap-2">
-                {project.architecture.patterns.map((p) => (
-                  <span key={p} className="border px-2 py-0.5 text-xs">{p}</span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-    </Section>
+          </RevealOnScroll>
+        )}
+      </div>
+    </ProjectSection>
   );
 }
 
@@ -1992,6 +2327,7 @@ import { cn } from "@/lib/utils";
 
 interface SectionProps {
   id?: string;
+  title?: string;                 // ← add this
   children: ReactNode;
   className?: string;
   dark?: boolean;
@@ -2002,6 +2338,7 @@ interface SectionProps {
 
 export function Section({
   id,
+  title,                          // ← add this
   children,
   className,
   dark = false,
@@ -2031,6 +2368,7 @@ export function Section({
           aria-hidden="true"
         />
       )}
+      {title && <h2 className="section-title">{title}</h2>}   {/* ← add this */}
       {children}
     </section>
   );
