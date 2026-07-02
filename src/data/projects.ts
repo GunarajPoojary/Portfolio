@@ -3,7 +3,7 @@ import type { Project } from "@/types";
 export const projects: Project[] = [
   {
     slug: "this-is-blast-clone",
-    title: "This-Is-Blast!-Clone",
+    title: "This Is Blast! Clone",
     subtitle: "A 3D block-based puzzle shooter",
     featured: true,
     order: 1,
@@ -39,6 +39,10 @@ export const projects: Project[] = [
         caption: "Level 16",
       },
       {
+        image: "/images/projects/thisisblast/Level16WithGuide.jpg",
+        caption: "Connected Shooter Type Tutorial",
+      },
+      {
         image: "/images/projects/thisisblast/Level17.jpg",
         caption: "Level 17",
       },
@@ -52,6 +56,11 @@ export const projects: Project[] = [
         type: "video",
         url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
         caption: "Level 17 gameplay",
+      },
+      {
+        type: "youtube",
+        url: "1WTmm501YAIn5FYw4fGZttcogTjcHBAsW",
+        caption: "Level 1-20 gameplay",
       },
     ],
 
@@ -92,12 +101,14 @@ export const projects: Project[] = [
     engine: "Unity",
     languages: ["C#"],
     technologies: [
-      { name: "Unity", category: "Engine" },
-      { name: "C#", category: "Language" },
       { name: "ScriptableObjects", category: "Architecture" },
+      { name: "Particle System", category: "Package" },
+      { name: "Editor Scripting", category: "Tool" },
+      { name: "Unity UI (UGUI)", category: "Tool" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
+      principles: ["SOLID", "OOP"],
       patterns: ["Observer", "Object Pooling"],
     },
 
@@ -116,7 +127,7 @@ export const projects: Project[] = [
       },
       {
         category: "Gameplay",
-        items: ["Implemented core mechanics of the game"],
+        items: ["Built a vertical slice clone containing first 20 levels of This Is Blast! game"],
       },
     ],
 
@@ -163,7 +174,7 @@ export const projects: Project[] = [
           },
           {
             image: "/images/projects/thisisblast/EditorToolSnapshot.png",
-            caption: "Level Editow Window",
+            caption: "Level Editor Window",
           },
           {
             image: "/images/projects/thisisblast/ShooterPalette.png",
@@ -184,13 +195,13 @@ export const projects: Project[] = [
       },
     },
 
-    disclaimer: "This is an assessment given by game studio to test.",
+    disclaimer: "This is an assessment given by game studio for testing.",
   },
 
   // Dynamic Inventory System
   {
     slug: "dynamic-inventory-system",
-    title: "Dynamic-Inventory-System",
+    title: "Dynamic Inventory System",
     subtitle: "A Gameplay System",
     featured: true,
     order: 2,
@@ -200,7 +211,9 @@ export const projects: Project[] = [
 
     thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
     cover: "/images/projects/inventorysystem/inventory-system-preview.png",
-    videos: [{ type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" }],
+    videos: [
+      { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
+    ],
 
     overview:
       "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
@@ -222,16 +235,16 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
+      { name: "Unity UI (UGUI)", category: "Tool" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID"],
-      patterns: ["Observer", "Object Pooling"],
+      principles: ["SOLID", "OOP"],
+      patterns: ["Observer", "Object Pooling", "MVP"],
     },
 
     // Team
@@ -243,19 +256,9 @@ export const projects: Project[] = [
     contributions: [
       {
         category: "Gameplay",
-        items: ["Implemented core mechanics of the game"],
+        items: ["Implemented core mechanics"],
       },
     ],
-
-    // Engineering
-    challenges: [
-      {
-        challenge: "",
-        action: "",
-        result: "",
-      },
-    ],
-    lessonsLearned: ["", ""],
 
     // Timeline
     duration: {
@@ -265,7 +268,7 @@ export const projects: Project[] = [
 
     codeSamples: [
       {
-        title: "Gameplay Mechanic",
+        title: "Gameplay System",
         description: "Inventory System",
         files: [
           {
@@ -320,7 +323,8 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Gameplay Mechanic",
 
-    thumbnail: "/images/projects/interactionsystem/interaction-system-preview.png",
+    thumbnail:
+      "/images/projects/interactionsystem/interaction-system-preview.png",
     cover: "/images/projects/interactionsystem/interaction-system-preview.png",
     videos: [
       { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
@@ -343,7 +347,7 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
@@ -415,7 +419,7 @@ export const projects: Project[] = [
   // Twisted Attraction
   {
     slug: "twisted-attraction",
-    title: "Twisted-Attraction",
+    title: "Twisted Attraction",
     subtitle: "A 2D Horror Sidescroller",
     featured: true,
     order: 4,
@@ -423,7 +427,8 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Game",
 
-    thumbnail: "/images/projects/twistedattraction/twistedattraction-preview.png",
+    thumbnail:
+      "/images/projects/twistedattraction/twistedattraction-preview.png",
     cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
 
     overview:
@@ -442,11 +447,11 @@ export const projects: Project[] = [
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
+      { name: "Input System", category: "Package" },
     ],
     architecture: {
-      principles: ["SOLID"],
-      patterns: ["Observer", "Object Pooling"],
+      principles: ["OOP"],
+      patterns: ["Singleton"],
     },
 
     // Team
@@ -458,7 +463,7 @@ export const projects: Project[] = [
       { name: "Vangame", role: "Character and enemy art" },
       { name: "Scinnahun", role: "Background, props and UI art" },
       { name: "Mao_dev", role: "Music" },
-      { name: " Sofia Olivero", role: " Music and SFX" },
+      { name: "Sofia Olivero", role: "Music and SFX" },
     ],
 
     // My Role
@@ -467,8 +472,8 @@ export const projects: Project[] = [
       {
         category: "Gameplay",
         items: [
-          "Implemented characer movement",
-          "Implented inventory and interaction system",
+          "Implemented character movement",
+          "Implemented inventory and interaction system",
         ],
       },
     ],
@@ -478,6 +483,11 @@ export const projects: Project[] = [
       start: "2025-10",
       end: "2025-10",
     },
+
+    lessonsLearned: [
+      "Learned how to collaborate effectively under tight jam deadlines.",
+      "Gained experience coordinating across art, music, and programming disciplines in a remote team.",
+    ],
 
     // Links
     links: {
@@ -519,7 +529,7 @@ export const projects: Project[] = [
     platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 2020.3 LTS",
     languages: ["C#"],
     technologies: [
       { name: "Cinemachine", category: "Package" },
@@ -539,7 +549,7 @@ export const projects: Project[] = [
     contributions: [
       {
         category: "Gameplay",
-        items: ["Implemented core mechanic gravity shift"],
+        items: ["Prototyped gravity shift"],
       },
     ],
 
@@ -594,24 +604,28 @@ export const projects: Project[] = [
     ],
 
     overview:
-      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity’s free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It’s a fast journey through Unity’s legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
+      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity's free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It's a fast journey through Unity's legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
 
     // Classification
     genres: ["Adventure", "Puzzle"],
     platforms: [{ name: "HTML5" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
-      { name: "Cinemachine", category: "Package" },
+      { name: "Cinemachine 3", category: "Package" },
       { name: "Input System", category: "Package" },
-      { name: "Unity Version COntrol", category: "Collaboration" },
+      { name: "Unity Version Control", category: "Collaboration" },
     ],
     architecture: {
       principles: ["OOP"],
-      patterns: ["StateMachine"],
+      patterns: ["StateMachine", "Singleton"],
     },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
     // My Role
     roles: ["Gameplay Programmer"],
@@ -619,9 +633,9 @@ export const projects: Project[] = [
       {
         category: "Gameplay",
         items: [
-          "Third-person player movement using Cinemachine and Unity's Input System.",
-          "Player Interaction System for picking up items.",
-          "Enemy behaviour which contains patrol and chase behvaiour and uses raycast based detection to detect player.",
+          "Implemented Third-person player movement using Cinemachine and Unity's Input System.",
+          "Implemented Player Interaction System for picking up items.",
+          "Implemented Enemy behaviour which contains patrol and chase behaviour and uses raycast based detection to detect player.",
         ],
       },
     ],
@@ -655,16 +669,46 @@ export const projects: Project[] = [
     cover: "/images/projects/project-preview-placeholder.png",
 
     screenshots: [
-      { image: "/images/projects/realfit/screenshot-1.jpg" },
-      { image: "/images/projects/realfit/screenshot-2.png" },
-      { image: "/images/projects/realfit/screenshot-3.jpg" },
-      { image: "/images/projects/realfit/screenshot-4.jpg" },
-      { image: "/images/projects/realfit/screenshot-5.jpg" },
-      { image: "/images/projects/realfit/screenshot-6.jpg" },
-      { image: "/images/projects/realfit/screenshot-7.jpg" },
-      { image: "/images/projects/realfit/screenshot-8.jpg" },
-      { image: "/images/projects/realfit/screenshot-9.jpg" },
-      { image: "/images/projects/realfit/screenshot-10.jpg" },
+      {
+        image: "/images/projects/realfit/screenshot-1.jpg",
+        caption: "Register Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-2.png",
+        caption: "Food Dairy Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-3.jpg",
+        caption: "BMR Result Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-4.jpg",
+        caption: "Home Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-5.jpg",
+        caption: "Fitness Trackers",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-6.jpg",
+        caption: "Exercise Preferences Configuration",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-7.jpg",
+        caption: "Food Selection",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-8.jpg",
+        caption: "Diet Nutrition Brief Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-9.jpg",
+        caption: "AI Recommended Meals",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-10.jpg",
+        caption: "Exercise Screen",
+      },
     ],
 
     overview:
@@ -675,13 +719,14 @@ export const projects: Project[] = [
     platforms: [{ name: "Android" }, { name: "IOS" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 2022.3",
     languages: ["C#"],
     technologies: [
-      { name: "ScriptableObjects", category: "Architecture" },
       { name: "Firebase", category: "SDK" },
       { name: "Custom Backend API", category: "Third Party API" },
+      { name: "Google REST API", category: "Third Party API" },
       { name: "DOTween", category: "Package" },
+      { name: "Github Desktop", category: "Tool" },
       { name: "Responsive UI Design", category: "Design" },
     ],
     architecture: {
@@ -690,18 +735,18 @@ export const projects: Project[] = [
     },
 
     // My Role
-    roles: ["Unity Developer"],
+    roles: ["Unity Developer Intern"],
     contributions: [
       {
-        category: "Developer",
+        category: "Unity Developer",
         items: [
-          "Real-time AI-powered workout tracking using MoveNet for personalized exercise recommendations.",
-          "User Health & Profile modules capturing metrics such as height, weight, BMR, health goals, and medical conditions for AI-driven personalization.",
-          "Workout & Dietary Preferences modules enabling tailored exercise and nutrition plans based on user input.",
-          "Integration with Google Fit API for syncing activity and biometric data in real-time.",
-          "Interactive UI implementation with Figma design integration, screen transitions, and DOTween animations.",
-          "Food Diary feature for logging daily meals, tracking calories, and analyzing macronutrient intake.",
-          "Performance optimization and seamless API communication through asynchronous programming and cross-functional team collaboration.",
+          "Built a smart workout feature that tracks users' exercises in real time and provides personalized workout suggestions based on their movements.",
+          "Developed user profile and health features that collect information such as height, weight, fitness goals, and health conditions to create a more personalized fitness experience.",
+          "Created preference settings that allow users to customize their workout routines and dietary recommendations according to their individual needs and lifestyle.",
+          "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
+          "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
+          "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
+          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience.",
         ],
       },
     ],
@@ -710,13 +755,13 @@ export const projects: Project[] = [
     challenges: [
       {
         challenge:
-          "Integrating Google's MoveNet for real-time pose detection in Unity while maintaining smooth performance across Android and iOS devices. Ensuring low-latency feedback during workouts.",
-        action: "Optimized both Unity rendering and TensorFlow Lite inference.",
-        result: "Smooth performance",
+          "Build size was high due to unoptimized texture import settings and high-quality sprite assets.",
+        action:
+          "Optimized Unity texture import settings by configuring platform-specific Texture Overrides, using ASTC compression for Android and iOS, disabling unnecessary mipmaps, and selecting appropriate compression quality for sprite assets.",
+        result:
+          "Reduced build size and texture memory usage while maintaining visual quality.",
       },
     ],
-
-    lessonsLearned: ["Team collaboration"],
 
     // Timeline
     duration: {
@@ -734,13 +779,13 @@ export const projects: Project[] = [
     order: 8,
 
     status: "In Progress",
-    projectType: "Gameplay System",
+    projectType: "Game",
 
     thumbnail: "/images/projects/project-preview-placeholder.png",
     cover: "/images/projects/project-preview-placeholder.png",
 
     overview:
-      "A space-based colony simulation and strategy game where players build and manage a customizable spaceship while guiding a crew through survival challenges, resource management, and tactical combat in deep space.",
+      "A City Builder and Colony Sim game about building and running your very own space station. Cater to civilians and outlaws alike, defend your station from hostile aliens and factions, and establish a radiant beacon in the vastness of the cosmos.",
 
     // Classification
     genres: ["Simulation"],
@@ -757,22 +802,20 @@ export const projects: Project[] = [
     ],
 
     // My Role
-    roles: ["Gameplay Programmer"],
+    roles: ["Game Programmer Intern"],
+    teamSize: 4,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Game Programmer Intern" },
+    ],
     contributions: [
       {
-        category: "Gameplay Programmer",
+        category: "Game Programmer",
         items: [
           "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
-          "Enabled seamless player navigation between star systems, planetary locations, and docking hubs with contextual transitions.",
           "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
-          "Implemented a camera State Machine to manage transitions between map views and gameplay contexts.",
           "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
-          "Exposed configurable parameters such as star size, orbital radius, asteroid count, planetary scale, and spatial distribution for rapid iteration.",
           "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
           "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
-          "Iterated on core gameplay mechanics through rapid prototyping, frequent playtesting, and feedback-driven improvements.",
-          "Collaborated closely with game designers to refine gameplay feel through parameter tuning and responsive code adjustments.",
-          "Improved system stability and performance through debugging, refactoring, and gameplay optimization.",
         ],
       },
     ],
@@ -783,7 +826,7 @@ export const projects: Project[] = [
         challenge:
           "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
         action:
-          "Switched to StateMachine where eaxh state uses different camera behaviours using composition and camera behaviour can be added or removed.",
+          "Switched to StateMachine where each state uses different camera behaviours using composition and camera behaviour can be added or removed.",
         result: "Adding and removing camera behaviour became easy.",
       },
     ],
@@ -797,7 +840,5 @@ export const projects: Project[] = [
     lessonsLearned: [
       "Learned how to collaborate with designers and QA Testers effectively.",
     ],
-
-    // Instead, focus on your responsibilities, the technologies you used, and the engineering challenges you solved.
   },
 ];
