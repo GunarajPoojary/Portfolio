@@ -5,11 +5,8 @@ import { Chip } from "@/components/ui/Chip";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Skills() {
-  // Split categories: first two in left column with chips, rest in the dark card
-  const chipCategories = skills.slice(0, 2);
-  const cardCategories = skills.slice(2);
-
   return (
+<<<<<<< Updated upstream
     <Section id="skills" data-index="03" pattern="light" cornerSlice="dark" className="py-28">
       <div className="max-w-[var(--container)] mx-auto px-7">
         <RevealOnScroll className="mb-10">
@@ -19,21 +16,25 @@ export function Skills() {
             Core technologies and the tools I rely on day to day.
           </p>
         </RevealOnScroll>
+=======
+    <Section id="skills" index="03" className="py-24">
+      <RevealOnScroll className="mb-10">
+        <TagLabel word="Skills" num="03" />
+        <h2 className="section-title">What I bring to a team</h2>
+      </RevealOnScroll>
+>>>>>>> Stashed changes
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-16">
-          {/* Left: chip categories */}
-          <RevealOnScroll>
-            {chipCategories.map((category) => (
-              <div key={category.category} className="mb-8">
-                <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--muted)] mb-4">
-                  {category.category}
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <Chip key={skill.name}>{skill.name}</Chip>
-                  ))}
-                </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {skills.map((category) => (
+          <RevealOnScroll key={category.category}>
+            <div className="border border-[var(--line-strong)] p-6 h-full">
+              <h4 className="font-label tracking-[.1em] uppercase text-[.78rem] text-[var(--muted)] mb-4">
+                {category.category}
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => <Chip key={skill.name}>{skill.name}</Chip>)}
               </div>
+<<<<<<< Updated upstream
             ))}
           </RevealOnScroll>
 
@@ -58,9 +59,11 @@ export function Skills() {
                   ))}
                 </div>
               ))}
+=======
+>>>>>>> Stashed changes
             </div>
           </RevealOnScroll>
-        </div>
+        ))}
       </div>
     </Section>
   );

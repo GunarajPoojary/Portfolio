@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Chip } from "@/components/ui/Chip";
 import type { Project } from "@/types";
 
+<<<<<<< Updated upstream
 interface ProjectCardProps {
   project: Project;
 }
@@ -55,15 +56,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
             fill
             className="object-contain"
           />
+=======
+export function ProjectCard({ project }: { project: Project }) {
+  const initials = project.title.split(/[\s-]/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+
+  return (
+    <Link href={`/projects/${project.slug}`} className="group block border border-[var(--line-strong)] p-6 transition-colors hover:border-[var(--paper)]">
+      <div className="relative bracket aspect-video mb-5 border border-[var(--line)] flex items-center justify-center">
+        <span className="bracket-tr" /><span className="bracket-bl" />
+        {project.thumbnail && !project.thumbnail.includes("placeholder") ? (
+          <Image src={project.thumbnail} alt={project.title} fill className="object-contain" />
+>>>>>>> Stashed changes
         ) : (
-          <span
-            className="absolute inset-0 flex items-center justify-center font-display text-[4.6rem]"
-            style={{ color: "rgba(243,243,234,.18)" }}
-            aria-hidden="true"
-          >
-            {initials}
-          </span>
+          <span className="font-display text-[3rem] text-[var(--muted)]">{initials}</span>
         )}
+<<<<<<< Updated upstream
 
         {/* Initials badge */}
         <span className="absolute top-3.5 left-3.5 w-10 h-10 bg-[var(--black)] rounded-[5px] flex items-center justify-center font-display text-[.85rem] text-[var(--paper)] z-[2]">
@@ -72,10 +79,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         {/* Status flag */}
         <span className="absolute top-3.5 right-3.5 z-[2] font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-2.5 py-1 rounded-[3px] bg-[var(--accent)] text-[var(--black)]">
+=======
+        <span className="absolute top-3 right-3 font-label text-[.64rem] uppercase tracking-[.05em] border border-[var(--line-strong)] px-2 py-1">
+>>>>>>> Stashed changes
           {project.status}
         </span>
       </div>
 
+<<<<<<< Updated upstream
       {/* Metadata */}
       <div className="pt-4">
         <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
@@ -125,3 +136,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
     </Link>
   );
 }
+=======
+      <h3 className="font-display uppercase text-[1rem] mb-2">{project.title}</h3>
+      <p className="font-label text-[.72rem] uppercase tracking-[.04em] text-[var(--muted)] mb-3">
+        {[...project.languages, project.engine].join(" · ")}
+      </p>
+      <p className="text-[var(--muted-light)] text-[.85rem] mb-4 line-clamp-2">{project.overview}</p>
+
+      <div className="flex flex-wrap gap-2">
+        {project.genres?.map((g) => <Chip key={g}>{g}</Chip>)}
+        {project.platforms.slice(0, 2).map((p) => <Chip key={p.name}>{p.name}</Chip>)}
+      </div>
+    </Link>
+  );
+}
+>>>>>>> Stashed changes

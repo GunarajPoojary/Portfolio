@@ -3,15 +3,17 @@ import { cn } from "@/lib/utils";
 
 interface SectionProps {
   id?: string;
+<<<<<<< Updated upstream
   title?: string;                 // ← add this
+=======
+  title?: string;
+  index?: string; // e.g. "01" — feeds data-index for SectionRail/useActiveSection
+>>>>>>> Stashed changes
   children: ReactNode;
   className?: string;
-  dark?: boolean;
-  pattern?: "light" | "dark" | "none";
-  cornerSlice?: "dark" | "accent" | "none";
-  "data-index"?: string;
 }
 
+<<<<<<< Updated upstream
 export function Section({
   id,
   title,                          // ← add this
@@ -46,6 +48,15 @@ export function Section({
       )}
       {title && <h2 className="section-title">{title}</h2>}   {/* ← add this */}
       {children}
+=======
+export function Section({ id, title, index, children, className }: SectionProps) {
+  return (
+    <section id={id} data-index={index} className={cn("border-t border-[var(--line)]", className)}>
+      <div className="max-w-[var(--container)] mx-auto px-7 border-l border-r border-[var(--line)]">
+        {title && <h2 className="section-title">{title}</h2>}
+        {children}
+      </div>
+>>>>>>> Stashed changes
     </section>
   );
 }

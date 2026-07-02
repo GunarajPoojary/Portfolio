@@ -7,6 +7,7 @@ interface ProjectSectionProps {
   title: string;
   num: string;
   children: ReactNode;
+<<<<<<< Updated upstream
   dark?: boolean;
   pattern?: "light" | "dark" | "none";
   className?: string;
@@ -31,6 +32,15 @@ export function ProjectSection({
       )}
     >
       <div className="max-w-[var(--container)] mx-auto px-7">
+=======
+  className?: string;
+}
+
+export function ProjectSection({ title, num, children, className }: ProjectSectionProps) {
+  return (
+    <div className={cn("relative py-16 border-t border-[var(--line)]", className)}>
+      <div className="mx-auto max-w-[var(--container)] px-7 border-l border-r border-[var(--line)]">
+>>>>>>> Stashed changes
         <RevealOnScroll className="mb-10">
           <TagLabel word={title} num={num} />
         </RevealOnScroll>
@@ -38,4 +48,8 @@ export function ProjectSection({
       </div>
     </div>
   );
+<<<<<<< Updated upstream
 }
+=======
+}
+>>>>>>> Stashed changes

@@ -6,14 +6,22 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
+<<<<<<< Updated upstream
    DESIGN TOKENS
    Every color, font, radius, and easing lives here.
    To retheme the entire site: edit these variables only.
    Components never hardcode colors — they reference tokens.
+=======
+   DESIGN TOKENS — "OUTLINE" THEME
+   Near-black canvas, white hairline borders, no fills, no shadows.
+   To retheme: edit these variables only. Components never
+   hardcode colors — they reference tokens.
+>>>>>>> Stashed changes
    ============================================================ */
 
 :root {
   /* --- Color palette --- */
+<<<<<<< Updated upstream
   --black:            oklch(0.10 0 0);
   --panel:            oklch(0.13 0 0);
   --paper:            oklch(0.96 0.004 95);       /* warm off-white */
@@ -44,20 +52,47 @@
   --ring:             var(--accent);
   --destructive:      var(--red);
   --radius:           0.375rem;
+=======
+  --black:       oklch(26.248% 0.00298 16.797);
+  --paper:       oklch(0.97 0 0);
+  --muted:       oklch(0.62 0 0);
+  --muted-light: oklch(0.78 0 0);
+  --line:        oklch(88.737% 0.01547 17.091 / 0.16);   /* soft dividers between sections */
+  --line-strong: oklch(1 0 0 / 85%);   /* card/nav/footer outlines */
+  --red:         oklch(0.60 0.22 22);
+
+  /* --- Semantic aliases --- */
+  --background:          var(--black);
+  --foreground:          var(--paper);
+  --card:                transparent;
+  --card-foreground:     var(--paper);
+  --primary:             var(--paper);
+  --primary-foreground:  var(--black);
+  --secondary:           transparent;
+  --secondary-foreground: var(--paper);
+  --muted-color:         transparent;
+  --muted-foreground:    var(--muted);
+  --border:              var(--line);
+  --input:               var(--line);
+  --ring:                var(--paper);
+  --destructive:         var(--red);
+  --radius:              0px;          /* outline design is sharp-cornered */
+>>>>>>> Stashed changes
 
   /* --- Typography --- */
-  --font-display:     'Anton', sans-serif;
-  --font-label:       'Barlow Condensed', sans-serif;
-  --font-body:        'Inter', sans-serif;
-  --font-sans:        var(--font-body);
-  --font-mono:        ui-monospace, 'Cascadia Code', monospace;
+  --font-display: 'Space Mono', monospace;
+  --font-label:   'Space Mono', monospace;
+  --font-body:    'Inter', sans-serif;
+  --font-sans:    var(--font-body);
+  --font-mono:    'Space Mono', monospace;
 
   /* --- Motion --- */
-  --ease:             cubic-bezier(.2,.8,.2,1);
-  --ease-in:          cubic-bezier(.4,0,1,1);
-  --ease-out:         cubic-bezier(0,0,.2,1);
+  --ease:     cubic-bezier(.2,.8,.2,1);
+  --ease-in:  cubic-bezier(.4,0,1,1);
+  --ease-out: cubic-bezier(0,0,.2,1);
 
   /* --- Layout --- */
+<<<<<<< Updated upstream
   --nav-h:            72px;
   --container:        1240px;
 
@@ -69,12 +104,12 @@
   /* --- Line colors --- */
   --line:             oklch(0.10 0 0 / 12%);
   --line-dark:        oklch(1 0 0 / 12%);
+=======
+  --nav-h:     72px;
+  --container: 1200px;
+>>>>>>> Stashed changes
 }
 
-/* ============================================================
-   TAILWIND @theme BRIDGE
-   Maps our tokens to Tailwind's CSS variable system.
-   ============================================================ */
 @theme inline {
   --color-background:           var(--background);
   --color-foreground:           var(--foreground);
@@ -86,35 +121,25 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted:                var(--muted-color);
   --color-muted-foreground:     var(--muted-foreground);
-  --color-accent:               var(--accent);
-  --color-accent-foreground:    var(--ink);
-  --color-border:               var(--border);
+  --color-border:                var(--border);
   --color-input:                var(--input);
-  --color-ring:                 var(--ring);
-  --color-destructive:          var(--destructive);
+  --color-ring:                  var(--ring);
+  --color-destructive:            var(--destructive);
 
-  --font-sans:                  var(--font-body);
-  --font-mono:                  var(--font-mono);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
 
-  --radius-sm:   calc(var(--radius) * 0.6);
-  --radius-md:   calc(var(--radius) * 0.8);
-  --radius-lg:   var(--radius);
-  --radius-xl:   calc(var(--radius) * 2);
-  --radius-2xl:  calc(var(--radius) * 3);
+  --radius-sm:  0px;
+  --radius-md:  0px;
+  --radius-lg:  0px;
+  --radius-xl:  0px;
+  --radius-2xl: 0px;
 }
 
-/* ============================================================
-   BASE STYLES
-   ============================================================ */
 @layer base {
-  *, *::before, *::after {
-    box-sizing: border-box;
-  }
+  *, *::before, *::after { box-sizing: border-box; }
 
-  html {
-    scroll-behavior: smooth;
-    font-family: var(--font-body);
-  }
+  html { scroll-behavior: smooth; font-family: var(--font-body); }
 
   body {
     @apply bg-background text-foreground;
@@ -125,25 +150,13 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     text-transform: uppercase;
-    line-height: 0.95;
-    letter-spacing: 0.01em;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
   }
 
-  img, svg {
-    display: block;
-    max-width: 100%;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul { margin: 0; padding: 0; list-style: none; }
 
   button {
     font-family: var(--font-body);
@@ -154,14 +167,11 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--accent);
-    outline-offset: 3px;
+    outline: 2px solid var(--paper);
+    outline-offset: 2px;
   }
 
-  section {
-    scroll-margin-top: var(--nav-h);
-    position: relative;
-  }
+  section { scroll-margin-top: var(--nav-h); position: relative; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -169,32 +179,32 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.001ms !important;
     }
-    html {
-      scroll-behavior: auto;
-    }
+    html { scroll-behavior: auto; }
   }
 }
 
 /* ============================================================
+<<<<<<< Updated upstream
    UTILITY CLASSES
    Design-system-level utilities not in Tailwind core.
+=======
+   UTILITY CLASSES — Outline design language
+>>>>>>> Stashed changes
    ============================================================ */
 @layer utilities {
-  /* Typography roles */
-  .font-display  { font-family: var(--font-display); }
-  .font-label    { font-family: var(--font-label); }
-  .font-body     { font-family: var(--font-body); }
+  .font-display { font-family: var(--font-display); }
+  .font-label   { font-family: var(--font-label); }
+  .font-body    { font-family: var(--font-body); }
 
-  /* Eyebrow label */
   .eyebrow {
     font-family: var(--font-label);
-    font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     color: var(--muted);
   }
 
+<<<<<<< Updated upstream
   /* Skewed accent section label */
   .tag-label {
     display: inline-flex;
@@ -223,28 +233,37 @@
   }
 
   /* Section title */
+=======
+>>>>>>> Stashed changes
   .section-title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 4vw, 3rem);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
     text-transform: uppercase;
-    margin-bottom: 0.6rem;
-    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
   }
 
+<<<<<<< Updated upstream
   /* Diagonal corner slice decoration */
   .corner-slice {
+=======
+  /* Corner-bracket signature — the one recurring motif */
+  .bracket { position: relative; }
+  .bracket::before,
+  .bracket::after {
+    content: "";
+>>>>>>> Stashed changes
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 140px;
-    height: 140px;
-    clip-path: polygon(0 0, 100% 0, 0 100%);
-    overflow: hidden;
-    z-index: 1;
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--paper);
+    pointer-events: none;
   }
-  .corner-slice::before {
-    content: '';
+  .bracket::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .bracket::after   { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+  .bracket-tr, .bracket-bl {
     position: absolute;
+<<<<<<< Updated upstream
     inset: -20% -20%;
     background-image: repeating-linear-gradient(
       135deg,
@@ -260,8 +279,16 @@
       oklch(0.10 0 0 / 18%) 0 2px,
       transparent 2px 13px
     );
+=======
+    width: 14px;
+    height: 14px;
+    border: 1px solid var(--paper);
+>>>>>>> Stashed changes
   }
+  .bracket-tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+  .bracket-bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
 
+<<<<<<< Updated upstream
   /* Film strip decoration */
   .filmstrip {
     height: 26px;
@@ -303,48 +330,40 @@
   }
 
   /* Scroll reveal */
+=======
+  /* Scroll reveal — unchanged behavior, monochrome */
+>>>>>>> Stashed changes
   .reveal {
     opacity: 0;
-    transform: translateY(28px);
-    transition:
-      opacity 0.7s var(--ease),
-      transform 0.7s var(--ease);
+    transform: translateY(24px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
   }
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-  /* Status dot pulse */
+  /* Availability indicator — simplified, no accent color */
   .status-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: var(--accent);
+    background: var(--paper);
     animation: pulse 1.8s ease-in-out infinite;
     flex-shrink: 0;
   }
   @keyframes pulse {
     0%, 100% { opacity: 1; }
-    50%       { opacity: 0.35; }
+    50% { opacity: 0.3; }
   }
 }
 
 ===== app/layout.tsx =====
 import type { Metadata } from "next";
-import { Anton, Barlow_Condensed, Inter } from "next/font/google";
+import { Space_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { author } from "@/data/author";
 
-const anton = Anton({
+const spaceMono = Space_Mono({
   variable: "--font-display",
-  weight: "400",
-  subsets: ["latin"],
-});
-
-const barlowCondensed = Barlow_Condensed({
-  variable: "--font-label",
-  weight: ["500", "600", "700"],
+  weight: ["400", "700"],
   subsets: ["latin"],
 });
 
@@ -358,16 +377,16 @@ export const metadata: Metadata = {
   description: author.bio,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
+<<<<<<< Updated upstream
     <html
       lang="en"
       className={`${anton.variable} ${barlowCondensed.variable} ${inter.variable} h-full antialiased`}
     >
+=======
+    <html lang="en" className={`${spaceMono.variable} ${inter.variable} h-full antialiased bg-background`}>
+>>>>>>> Stashed changes
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
       </body>
@@ -431,13 +450,12 @@ export async function generateStaticParams() {
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-
   if (!project) notFound();
 
   return (
     <>
       <Navbar />
-      <main className="p-8 space-y-8">
+      <main>
         <ProjectHeader project={project} />
         <ProjectCover project={project} />
         <ProjectOverview project={project} />
@@ -457,7 +475,6 @@ export default async function ProjectPage({ params }: Props) {
   );
 }
 
-
 ===== components/layout/Footer.tsx =====
 import { author } from "@/data/author";
 
@@ -468,6 +485,7 @@ const initials = author.name
 
 export function Footer() {
   return (
+<<<<<<< Updated upstream
     <footer className="bg-[var(--black)] text-[var(--paper)]">
       <div className="max-w-[var(--container)] mx-auto px-7">
 
@@ -521,12 +539,20 @@ export function Footer() {
             style={{ fontSize: "clamp(2.2rem,6vw,3.6rem)" }}
           >
             {author.name.toUpperCase()}
+=======
+    <footer className="border-t border-[var(--line-strong)]">
+      <div className="max-w-[var(--container)] mx-auto px-7 border-l border-r border-[var(--line)]">
+        <div className="text-center py-16">
+          <strong className="block font-display uppercase" style={{ fontSize: "clamp(2rem,5vw,3rem)" }}>
+            {author.name}
+>>>>>>> Stashed changes
           </strong>
-          <small className="font-label tracking-[.22em] uppercase text-[.78rem] text-[var(--muted-light)]">
+          <small className="font-label tracking-[.2em] uppercase text-[.72rem] text-[var(--muted)]">
             {author.title}
           </small>
         </div>
 
+<<<<<<< Updated upstream
         {/* Footer links */}
         <div className="flex justify-center gap-7 flex-wrap font-label font-semibold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] mb-10">
           <a href={author.resumeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">Resume</a>
@@ -536,10 +562,22 @@ export function Footer() {
             </a>
           ))}
           <a href={`mailto:${author.email}`} className="hover:text-[var(--accent)] transition-colors">Contact</a>
+=======
+        <div className="flex justify-center gap-3 flex-wrap pb-12">
+          {author.socials.map((social) => (
+            <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer"
+               className="font-label tracking-[.06em] uppercase text-[.78rem] border border-[var(--line-strong)] px-5 py-2.5 transition-colors hover:bg-[var(--paper)] hover:text-[var(--black)]">
+              {social.label}
+            </a>
+          ))}
+          <a href={`mailto:${author.email}`}
+             className="font-label tracking-[.06em] uppercase text-[.78rem] border border-[var(--line-strong)] px-5 py-2.5 transition-colors hover:bg-[var(--paper)] hover:text-[var(--black)]">
+            Email
+          </a>
+>>>>>>> Stashed changes
         </div>
 
-        {/* Legal */}
-        <p className="text-center text-[.74rem] text-[var(--muted)] pb-9 leading-relaxed">
+        <p className="text-center text-[.72rem] text-[var(--muted)] pb-9 border-t border-[var(--line)] pt-6">
           © {new Date().getFullYear()} {author.name}. All rights reserved.
         </p>
       </div>
@@ -547,37 +585,41 @@ export function Footer() {
   );
 }
 
-
 ===== components/layout/NavBar.tsx =====
 "use client";
 
 import Link from "next/link";
 import { useState } from "react";
 import { author } from "@/data/author";
-import { Pill, PillArrow } from "@/components/ui/Pill";
+import { Pill } from "@/components/ui/Pill";
 
 const navLinks = [
+<<<<<<< Updated upstream
   { label: "Home",     href: "/#home",     nav: "home" },
   { label: "Projects", href: "/#projects", nav: "projects" },
   { label: "About",    href: "/#about",    nav: "about" },
   { label: "Skills",   href: "/#skills",   nav: "skills" },
   { label: "Contact",  href: "/#contact",  nav: "contact" },
+=======
+  { label: "Home", href: "/#home" },
+  { label: "Projects", href: "/#projects" },
+  { label: "About", href: "/#about" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Contact", href: "/#contact" },
+>>>>>>> Stashed changes
 ];
 
-// Initials from author name e.g. "Gunaraj Poojary" → "GP"
-const initials = author.name
-  .split(" ")
-  .map((n) => n[0])
-  .join("");
+const initials = author.name.split(" ").map((n) => n[0]).join("");
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 bg-[var(--black)] border-b border-[var(--line-dark)]"
+      className="fixed top-0 left-0 right-0 z-50 bg-[var(--black)]/90 backdrop-blur-sm border-b border-[var(--line-strong)]"
       style={{ height: "var(--nav-h)" }}
     >
+<<<<<<< Updated upstream
       <div
         className="max-w-[var(--container)] mx-auto px-7 flex items-center justify-between gap-6 h-full"
       >
@@ -588,87 +630,78 @@ export function Navbar() {
             style={{ clipPath: "polygon(15% 0,100% 0,85% 100%,0 100%)" }}
           >
             <span className="font-display text-[var(--black)] text-[1rem]">{initials}</span>
+=======
+      <div className="max-w-[var(--container)] mx-auto px-7 h-full grid grid-cols-[auto_1fr_auto] items-center gap-6">
+        {/* Logo — left */}
+        <Link href="/#home" className="flex items-center gap-3" aria-label={`${author.name} — home`}>
+          <span className="w-9 h-9 border border-[var(--line-strong)] flex items-center justify-center flex-shrink-0">
+            <span className="font-display text-[.8rem]">{initials}</span>
+>>>>>>> Stashed changes
           </span>
-          <span className="flex flex-col leading-none">
-            <strong className="font-label font-bold text-[var(--paper)] tracking-[.04em] text-[1rem] uppercase">
-              {author.name.toUpperCase()}
-            </strong>
-            <small className="font-label font-medium text-[var(--muted-light)] tracking-[.16em] text-[.62rem] uppercase">
-              {author.title}
-            </small>
+          <span className="hidden sm:flex flex-col leading-none">
+            <strong className="font-label tracking-[.06em] text-[.85rem] uppercase">{author.name}</strong>
+            <small className="font-label text-[var(--muted)] tracking-[.14em] text-[.62rem] uppercase">{author.title}</small>
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
+        {/* Nav links — centered */}
+        <nav className="hidden lg:flex items-center justify-center gap-2" aria-label="Primary">
           {navLinks.map((link) => (
             <Link
-              key={link.nav}
+              key={link.label}
               href={link.href}
+<<<<<<< Updated upstream
               data-nav={link.nav}
               className="font-label font-semibold tracking-[.05em] uppercase text-[.86rem] text-[var(--muted-light)] px-4 py-2 rounded-full transition-colors duration-200 hover:text-[var(--paper)]"
+=======
+              className="relative font-label tracking-[.08em] uppercase text-[.8rem] text-[var(--muted-light)] px-4 py-2 transition-colors duration-200 hover:text-[var(--paper)]"
+>>>>>>> Stashed changes
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        {/* Right side */}
-        <div className="flex items-center gap-3">
-          <span className="hidden md:flex items-center gap-2 font-label font-semibold tracking-[.05em] uppercase text-[.72rem] text-[var(--paper)] border border-[var(--line-dark)] rounded-full px-3 py-1.5">
-            <span className="status-dot" />
-            Open to work
-          </span>
-
-          <Pill href="/#contact" variant="accent" className="group hidden sm:inline-flex">
-            Hire Me <PillArrow />
+        {/* Resume — right */}
+        <div className="flex items-center gap-3 justify-end">
+          <Pill href={author.resumeUrl} variant="solid" external className="hidden sm:inline-flex">
+            Resume
           </Pill>
 
-          {/* Mobile burger */}
           <button
-            className="lg:hidden flex flex-col justify-center gap-[5px] w-[38px] h-[38px]"
+            className="lg:hidden flex flex-col justify-center gap-[5px] w-9 h-9"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle menu"
             aria-expanded={open}
           >
-            <span
-              className="block w-full h-[2px] bg-[var(--paper)] transition-transform duration-200"
-              style={open ? { transform: "translateY(7px) rotate(45deg)" } : {}}
-            />
-            <span
-              className="block w-full h-[2px] bg-[var(--paper)] transition-opacity duration-200"
-              style={open ? { opacity: 0 } : {}}
-            />
-            <span
-              className="block w-full h-[2px] bg-[var(--paper)] transition-transform duration-200"
-              style={open ? { transform: "translateY(-7px) rotate(-45deg)" } : {}}
-            />
+            <span className="block w-full h-px bg-[var(--paper)] transition-transform" style={open ? { transform: "translateY(6px) rotate(45deg)" } : {}} />
+            <span className="block w-full h-px bg-[var(--paper)] transition-opacity" style={open ? { opacity: 0 } : {}} />
+            <span className="block w-full h-px bg-[var(--paper)] transition-transform" style={open ? { transform: "translateY(-6px) rotate(-45deg)" } : {}} />
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden bg-[var(--black)] border-t border-[var(--line-dark)]">
+        <div className="lg:hidden bg-[var(--black)] border-t border-[var(--line-strong)]">
           <ul className="flex flex-col px-7 py-2 pb-5">
             {navLinks.map((link) => (
-              <li key={link.nav}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="block font-label font-semibold uppercase tracking-[.05em] text-[var(--paper)] py-3.5 border-b border-[var(--line-dark)] text-[1rem]"
-                >
+              <li key={link.label}>
+                <Link href={link.href} onClick={() => setOpen(false)} className="block font-label uppercase tracking-[.05em] py-3.5 border-b border-[var(--line)] text-[.95rem]">
                   {link.label}
                 </Link>
               </li>
             ))}
+            <li>
+              <a href={author.resumeUrl} target="_blank" rel="noopener noreferrer" className="block font-label uppercase tracking-[.05em] py-3.5 text-[.95rem]">
+                Resume
+              </a>
+            </li>
           </ul>
         </div>
       )}
     </header>
   );
 }
-
 
 ===== components/project/CodeSampleBlock.tsx =====
 import fs from "fs/promises";
@@ -724,6 +757,7 @@ export async function CodeSampleBlock({ sample }: Props) {
 
 import { useState } from "react";
 
+<<<<<<< Updated upstream
 interface FileEntry {
   name: string;
   html: string;
@@ -759,12 +793,29 @@ function CodeFileEntry({ name, html }: FileEntry) {
           dangerouslySetInnerHTML={{ __html: html }}
         />
       )}
+=======
+interface FileEntry { name: string; html: string; }
+interface Props { title: string; description?: string; files: FileEntry[]; }
+
+function CodeFileEntry({ name, html }: FileEntry) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div className="border border-[var(--line-strong)]">
+      <div className="flex items-center justify-between border-b border-[var(--line)] px-5 py-3">
+        <span className="font-mono text-[.8rem] text-[var(--muted-light)]">{name}.cs</span>
+        <button onClick={() => setExpanded((v) => !v)} className="font-label border border-[var(--line-strong)] px-3 py-1.5 text-[.66rem] tracking-[.06em] uppercase hover:bg-[var(--paper)] hover:text-[var(--black)] transition-colors">
+          {expanded ? "Collapse" : "Expand"}
+        </button>
+      </div>
+      {expanded && <div className="overflow-x-auto p-4 text-sm" dangerouslySetInnerHTML={{ __html: html }} />}
+>>>>>>> Stashed changes
     </div>
   );
 }
 
 export function CodeSampleBlockClient({ title, description, files }: Props) {
   return (
+<<<<<<< Updated upstream
     <div
       className="rounded-[6px] overflow-hidden"
       style={{ background: "rgba(243,243,234,.06)" }}
@@ -780,14 +831,23 @@ export function CodeSampleBlockClient({ title, description, files }: Props) {
         {files.map((file) => (
           <CodeFileEntry key={file.name} {...file} />
         ))}
+=======
+    <div className="border border-[var(--line-strong)]">
+      <div className="border-b border-[var(--line)] px-6 py-4">
+        <p className="font-label text-[.92rem]">{title}</p>
+        {description && <p className="font-label mt-1 text-[.76rem] text-[var(--muted)]">{description}</p>}
+      </div>
+      <div className="space-y-3 p-4">
+        {files.map((file) => <CodeFileEntry key={file.name} {...file} />)}
+>>>>>>> Stashed changes
       </div>
     </div>
   );
 }
 
-
 ===== components/project/MediaGrid.tsx =====
 import type { Screenshot, Video } from "@/types";
+<<<<<<< Updated upstream
 
 interface MediaGridProps {
   screenshots?: Screenshot[];
@@ -805,12 +865,21 @@ function ScreenshotItem({ s, index }: { s: Screenshot; index: number }) {
       {s.caption && (
         <p className="text-xs text-muted-foreground p-2">{s.caption}</p>
       )}
+=======
+
+function ScreenshotItem({ s, index }: { s: Screenshot; index: number }) {
+  return (
+    <div className="border border-[var(--line-strong)]">
+      <img src={s.image || "/placeholder.svg"} alt={s.caption ?? `Screenshot ${index + 1}`} className="w-full object-cover" />
+      {s.caption && <p className="font-label p-2 text-xs text-[var(--muted)]">{s.caption}</p>}
+>>>>>>> Stashed changes
     </div>
   );
 }
 
 function VideoItem({ v, index }: { v: Video; index: number }) {
   return (
+<<<<<<< Updated upstream
     <div className="border">
       {v.type === "youtube" ? (
         <iframe
@@ -827,12 +896,22 @@ function VideoItem({ v, index }: { v: Video; index: number }) {
           {v.title ?? v.caption}
         </p>
       )}
+=======
+    <div className="border border-[var(--line-strong)]">
+      {v.type === "youtube" ? (
+        <iframe src={`https://www.youtube.com/embed/${v.url}`} title={v.title ?? `Video ${index + 1}`} className="aspect-video w-full" allowFullScreen />
+      ) : (
+        <video src={v.url} controls className="w-full" />
+      )}
+      {(v.title || v.caption) && <p className="font-label p-2 text-xs text-[var(--muted)]">{v.title ?? v.caption}</p>}
+>>>>>>> Stashed changes
     </div>
   );
 }
 
 export function ScreenshotGrid({ screenshots }: { screenshots?: Screenshot[] }) {
   if (!screenshots || screenshots.length === 0) return null;
+<<<<<<< Updated upstream
 
   return (
     <div className="grid grid-cols-2 gap-4">
@@ -841,10 +920,14 @@ export function ScreenshotGrid({ screenshots }: { screenshots?: Screenshot[] }) 
       ))}
     </div>
   );
+=======
+  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">{screenshots.map((s, i) => <ScreenshotItem key={i} s={s} index={i} />)}</div>;
+>>>>>>> Stashed changes
 }
 
 export function VideoGrid({ videos }: { videos?: Video[] }) {
   if (!videos || videos.length === 0) return null;
+<<<<<<< Updated upstream
 
   return (
     <div className="grid grid-cols-2 gap-4">
@@ -862,8 +945,14 @@ export function MediaGrid({ screenshots, videos }: MediaGridProps) {
       <VideoGrid videos={videos} />
     </>
   );
+=======
+  return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">{videos.map((v, i) => <VideoItem key={i} v={v} index={i} />)}</div>;
 }
 
+export function MediaGrid({ screenshots, videos }: { screenshots?: Screenshot[]; videos?: Video[] }) {
+  return <><ScreenshotGrid screenshots={screenshots} /><VideoGrid videos={videos} /></>;
+>>>>>>> Stashed changes
+}
 
 ===== components/project/ProjectCard.tsx =====
 import Link from "next/link";
@@ -871,6 +960,7 @@ import Image from "next/image";
 import { Chip } from "@/components/ui/Chip";
 import type { Project } from "@/types";
 
+<<<<<<< Updated upstream
 interface ProjectCardProps {
   project: Project;
 }
@@ -923,15 +1013,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
             fill
             className="object-contain"
           />
+=======
+export function ProjectCard({ project }: { project: Project }) {
+  const initials = project.title.split(/[\s-]/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+
+  return (
+    <Link href={`/projects/${project.slug}`} className="group block border border-[var(--line-strong)] p-6 transition-colors hover:border-[var(--paper)]">
+      <div className="relative bracket aspect-video mb-5 border border-[var(--line)] flex items-center justify-center">
+        <span className="bracket-tr" /><span className="bracket-bl" />
+        {project.thumbnail && !project.thumbnail.includes("placeholder") ? (
+          <Image src={project.thumbnail} alt={project.title} fill className="object-contain" />
+>>>>>>> Stashed changes
         ) : (
-          <span
-            className="absolute inset-0 flex items-center justify-center font-display text-[4.6rem]"
-            style={{ color: "rgba(243,243,234,.18)" }}
-            aria-hidden="true"
-          >
-            {initials}
-          </span>
+          <span className="font-display text-[3rem] text-[var(--muted)]">{initials}</span>
         )}
+<<<<<<< Updated upstream
 
         {/* Initials badge */}
         <span className="absolute top-3.5 left-3.5 w-10 h-10 bg-[var(--black)] rounded-[5px] flex items-center justify-center font-display text-[.85rem] text-[var(--paper)] z-[2]">
@@ -940,10 +1036,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
 
         {/* Status flag */}
         <span className="absolute top-3.5 right-3.5 z-[2] font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-2.5 py-1 rounded-[3px] bg-[var(--accent)] text-[var(--black)]">
+=======
+        <span className="absolute top-3 right-3 font-label text-[.64rem] uppercase tracking-[.05em] border border-[var(--line-strong)] px-2 py-1">
+>>>>>>> Stashed changes
           {project.status}
         </span>
       </div>
 
+<<<<<<< Updated upstream
       {/* Metadata */}
       <div className="pt-4">
         <div className="flex items-center gap-2.5 mb-2.5 flex-wrap">
@@ -989,11 +1089,21 @@ export function ProjectCard({ project }: ProjectCardProps) {
             </span>
           )}
         </div>
+=======
+      <h3 className="font-display uppercase text-[1rem] mb-2">{project.title}</h3>
+      <p className="font-label text-[.72rem] uppercase tracking-[.04em] text-[var(--muted)] mb-3">
+        {[...project.languages, project.engine].join(" · ")}
+      </p>
+      <p className="text-[var(--muted-light)] text-[.85rem] mb-4 line-clamp-2">{project.overview}</p>
+
+      <div className="flex flex-wrap gap-2">
+        {project.genres?.map((g) => <Chip key={g}>{g}</Chip>)}
+        {project.platforms.slice(0, 2).map((p) => <Chip key={p.name}>{p.name}</Chip>)}
+>>>>>>> Stashed changes
       </div>
     </Link>
   );
 }
-
 
 ===== components/project/sections/ProjectChallenges.tsx =====
 import { ProjectSection } from "./ProjectSection";
@@ -1005,38 +1115,26 @@ export function ProjectChallenges({ project }: { project: Project }) {
   if (!challenges || challenges.length === 0) return null;
 
   return (
-    <ProjectSection title="Engineering Challenges" num="09" pattern="light">
+    <ProjectSection title="Engineering Challenges" num="09">
       <div className="space-y-6">
         {challenges.map((c, i) => (
           <RevealOnScroll key={i}>
-            <div
-              className="p-6 rounded-[6px]"
-              style={{
-                background: "var(--paper-dim)",
-                clipPath: "polygon(0 0,100% 0,100% 94%,98% 100%,0 100%)",
-              }}
-            >
+            <div className="border border-[var(--line-strong)] p-6">
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div>
-                  <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--accent)] mb-2">
-                    Challenge
-                  </p>
-                  <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.challenge}</p>
+                  <p className="font-label tracking-[.1em] uppercase text-[.66rem] text-[var(--muted)] mb-2">Challenge</p>
+                  <p className="leading-[1.65] text-[.9rem]">{c.challenge}</p>
                 </div>
                 {c.action && (
                   <div>
-                    <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--muted)] mb-2">
-                      Action
-                    </p>
-                    <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.action}</p>
+                    <p className="font-label tracking-[.1em] uppercase text-[.66rem] text-[var(--muted)] mb-2">Action</p>
+                    <p className="leading-[1.65] text-[.9rem]">{c.action}</p>
                   </div>
                 )}
                 {c.result && (
                   <div>
-                    <p className="font-label font-bold tracking-[.1em] uppercase text-[.68rem] text-[var(--muted)] mb-2">
-                      Result
-                    </p>
-                    <p className="text-[var(--ink)] leading-[1.65] text-[.92rem]">{c.result}</p>
+                    <p className="font-label tracking-[.1em] uppercase text-[.66rem] text-[var(--muted)] mb-2">Result</p>
+                    <p className="leading-[1.65] text-[.9rem]">{c.result}</p>
                   </div>
                 )}
               </div>
@@ -1047,7 +1145,6 @@ export function ProjectChallenges({ project }: { project: Project }) {
     </ProjectSection>
   );
 }
-
 
 ===== components/project/sections/ProjectCodeSamples.tsx =====
 import { ProjectSection } from "./ProjectSection";
@@ -1079,24 +1176,16 @@ import type { Project } from "@/types";
 
 export function ProjectContributions({ project }: { project: Project }) {
   return (
-    <ProjectSection title="My Contributions" num="05" pattern="light">
+    <ProjectSection title="My Contributions" num="05">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {project.contributions.map((c) => (
           <RevealOnScroll key={c.category}>
-            <div
-              className="p-6 rounded-[6px] h-full"
-              style={{
-                background: "var(--paper-dim)",
-                clipPath: "polygon(0 0,100% 0,100% 92%,96% 100%,0 100%)",
-              }}
-            >
-              <h4 className="font-label font-bold tracking-[.08em] uppercase text-[.78rem] text-[var(--muted)] mb-4">
-                {c.category}
-              </h4>
+            <div className="border border-[var(--line-strong)] p-6 h-full">
+              <h4 className="font-label tracking-[.08em] uppercase text-[.76rem] text-[var(--muted)] mb-4">{c.category}</h4>
               <ul className="space-y-2.5">
                 {c.items.map((item, i) => (
-                  <li key={i} className="flex gap-3 items-start text-[.92rem] text-[var(--ink)] leading-[1.6]">
-                    <span className="text-[var(--accent)] font-bold mt-0.5 flex-shrink-0">—</span>
+                  <li key={i} className="flex gap-3 items-start text-[.9rem] leading-[1.6]">
+                    <span className="text-[var(--muted)] mt-0.5 flex-shrink-0">—</span>
                     {item}
                   </li>
                 ))}
@@ -1108,7 +1197,6 @@ export function ProjectContributions({ project }: { project: Project }) {
     </ProjectSection>
   );
 }
-
 
 ===== components/project/sections/ProjectCover.tsx =====
 // Cover image is rendered inside ProjectHeader for visual hierarchy.
@@ -1128,56 +1216,34 @@ export function ProjectEditorTools({ project }: { project: Project }) {
   if (!project.editorTools || project.editorTools.length === 0) return null;
 
   return (
-    <ProjectSection title="Editor Tools" num="07" pattern="light">
+    <ProjectSection title="Editor Tools" num="07">
       {project.editorTools.map((tool) => (
         <RevealOnScroll key={tool.title} className="mb-16 last:mb-0">
-          <h3
-            className="font-display uppercase text-[var(--ink)] mb-4"
-            style={{ fontSize: "clamp(1.4rem,3vw,2rem)" }}
-          >
+          <h3 className="font-display uppercase mb-4" style={{ fontSize: "clamp(1.3rem,2.6vw,1.8rem)" }}>
             {tool.title}
           </h3>
 
           {tool.description && (
-            <p className="text-[var(--muted)] leading-[1.75] text-[.95rem] max-w-[640px] mb-6">
-              {tool.description}
-            </p>
+            <p className="text-[var(--muted-light)] leading-[1.75] text-[.92rem] max-w-[640px] mb-6">{tool.description}</p>
           )}
 
           {tool.howToUse && (
-            <div
-              className="p-6 mb-6 rounded-[6px]"
-              style={{
-                background: "var(--paper-dim)",
-                clipPath: "polygon(0 0,100% 0,100% 94%,98% 100%,0 100%)",
-              }}
-            >
-              <h4 className="font-label font-bold tracking-[.08em] uppercase text-[.78rem] text-[var(--muted)] mb-3">
-                How to Use
-              </h4>
-              <p className="text-[var(--ink)] leading-[1.75] text-[.92rem] whitespace-pre-line">
-                {tool.howToUse.trim()}
-              </p>
+            <div className="border border-[var(--line-strong)] p-6 mb-6">
+              <h4 className="font-label tracking-[.08em] uppercase text-[.74rem] text-[var(--muted)] mb-3">How to Use</h4>
+              <p className="leading-[1.75] text-[.9rem] whitespace-pre-line">{tool.howToUse.trim()}</p>
             </div>
           )}
 
           {tool.videos && tool.videos.length > 0 && (
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
               {tool.videos.map((v, i) => (
-                <div key={i} className="overflow-hidden rounded-[6px]">
+                <div key={i} className="border border-[var(--line-strong)]">
                   {v.type === "youtube" ? (
-                    <iframe
-                      src={`https://www.youtube.com/embed/${v.url}`}
-                      title={v.title ?? `Video ${i + 1}`}
-                      className="w-full aspect-video"
-                      allowFullScreen
-                    />
+                    <iframe src={`https://www.youtube.com/embed/${v.url}`} title={v.title ?? `Video ${i + 1}`} className="w-full aspect-video" allowFullScreen />
                   ) : (
-                    <video src={v.url} controls className="w-full rounded-[6px]" />
+                    <video src={v.url} controls className="w-full" />
                   )}
-                  {v.title && (
-                    <p className="font-label text-[.74rem] text-[var(--muted)] mt-2">{v.title}</p>
-                  )}
+                  {v.title && <p className="font-label text-[.72rem] text-[var(--muted)] p-2">{v.title}</p>}
                 </div>
               ))}
             </div>
@@ -1186,18 +1252,11 @@ export function ProjectEditorTools({ project }: { project: Project }) {
           {tool.screenshots && tool.screenshots.length > 0 && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {tool.screenshots.map((s, i) => (
-                <div key={i} className="overflow-hidden rounded-[6px]">
-                  <div className="relative aspect-video bg-[var(--paper-dim)]">
-                    <Image
-                      src={s.image}
-                      alt={s.caption ?? `Screenshot ${i + 1}`}
-                      fill
-                      className="object-contain"
-                    />
+                <div key={i} className="border border-[var(--line-strong)]">
+                  <div className="relative aspect-video">
+                    <Image src={s.image} alt={s.caption ?? `Screenshot ${i + 1}`} fill className="object-contain" />
                   </div>
-                  {s.caption && (
-                    <p className="font-label text-[.74rem] text-[var(--muted)] mt-2">{s.caption}</p>
-                  )}
+                  {s.caption && <p className="font-label text-[.72rem] text-[var(--muted)] p-2">{s.caption}</p>}
                 </div>
               ))}
             </div>
@@ -1208,7 +1267,6 @@ export function ProjectEditorTools({ project }: { project: Project }) {
   );
 }
 
-
 ===== components/project/sections/ProjectFeatures.tsx =====
 import { ProjectSection } from "./ProjectSection";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
@@ -1218,15 +1276,15 @@ export function ProjectFeatures({ project }: { project: Project }) {
   if (!project.features || project.features.length === 0) return null;
 
   return (
-    <ProjectSection title="Features" num="03" pattern="light">
+    <ProjectSection title="Features" num="03">
       <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {project.features.map((feature, i) => (
           <RevealOnScroll key={i}>
-            <li className="flex gap-4 items-start">
-              <span className="font-display text-[var(--accent)] text-[1.4rem] leading-none mt-0.5 flex-shrink-0">
+            <li className="flex gap-4 items-start border border-[var(--line)] p-4">
+              <span className="font-display text-[var(--muted)] text-[1.1rem] leading-none mt-0.5 flex-shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="text-[var(--ink)] leading-[1.7] text-[.95rem]">{feature}</p>
+              <p className="text-[.92rem] leading-[1.6]">{feature}</p>
             </li>
           </RevealOnScroll>
         ))}
@@ -1235,13 +1293,16 @@ export function ProjectFeatures({ project }: { project: Project }) {
   );
 }
 
-
 ===== components/project/sections/ProjectHeader.tsx =====
 import Image from "next/image";
 import Link from "next/link";
 import { Chip } from "@/components/ui/Chip";
+<<<<<<< Updated upstream
 import { Pill, PillArrow } from "@/components/ui/Pill";
 import { FilmStrip } from "@/components/ui/FilmStrip";
+=======
+import { Pill } from "@/components/ui/Pill";
+>>>>>>> Stashed changes
 import type { Project } from "@/types";
 
 export function ProjectHeader({ project }: { project: Project }) {
@@ -1253,6 +1314,7 @@ export function ProjectHeader({ project }: { project: Project }) {
     .toUpperCase();
 
   return (
+<<<<<<< Updated upstream
     <div
       className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col"
       style={{ paddingTop: "var(--nav-h)" }}
@@ -1323,8 +1385,40 @@ export function ProjectHeader({ project }: { project: Project }) {
                   className="font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)]"
                 >
                   {project.status}
-                </span>
+=======
+    <div className="border-b border-[var(--line-strong)]" style={{ paddingTop: "var(--nav-h)" }}>
+      <div className="mx-auto max-w-[var(--container)] px-7 py-16 border-l border-r border-[var(--line)]">
+        <Link href="/#projects" className="font-label mb-8 inline-flex items-center gap-2 text-[.78rem] tracking-[.05em] uppercase text-[var(--muted)] hover:text-[var(--paper)] transition-colors">
+          ← Back to Projects
+        </Link>
 
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_auto]">
+          <div className="max-w-[680px]">
+            <p className="eyebrow mb-3">{project.projectType} · {project.engine}</p>
+
+            <h1 className="mb-4 font-display uppercase" style={{ fontSize: "clamp(2.2rem,5.5vw,4rem)" }}>
+              {project.title}
+            </h1>
+
+            {project.subtitle && (
+              <p className="mb-6 leading-relaxed text-[var(--muted-light)] text-[1.02rem]">{project.subtitle}</p>
+            )}
+
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <span className="font-label border border-[var(--line-strong)] px-3 py-1.5 text-[.68rem] tracking-[.05em] uppercase">
+                {project.status}
+              </span>
+              {project.duration?.start && (
+                <span className="font-label text-[.85rem] text-[var(--muted)]">
+                  {project.duration.start}{project.duration.end ? ` — ${project.duration.end}` : " — Present"}
+>>>>>>> Stashed changes
+                </span>
+              )}
+              {project.genres?.map((g) => <Chip key={g}>{g}</Chip>)}
+              {project.platforms.map((p) => <Chip key={p.name}>{p.name}</Chip>)}
+            </div>
+
+<<<<<<< Updated upstream
                 {project.duration?.start && (
                   <span className="font-label font-bold text-[.88rem] text-[var(--muted-light)]">
                     {project.duration.start}
@@ -1393,16 +1487,44 @@ export function ProjectHeader({ project }: { project: Project }) {
                   className="object-contain"
                 />
               </div>
+=======
+            <div className="flex flex-wrap gap-3">
+              {project.links?.repository?.github && (
+                <Pill href={project.links.repository.github} variant="solid" external>GitHub</Pill>
+              )}
+              {project.links?.playable?.itch && (
+                <Pill href={project.links.playable.itch} variant="outline" external>itch.io</Pill>
+              )}
+              {project.links?.playable?.steam && (
+                <Pill href={project.links.playable.steam} variant="outline" external>Steam</Pill>
+              )}
+              {project.links?.playable?.googlePlay && (
+                <Pill href={project.links.playable.googlePlay} variant="outline" external>Google Play</Pill>
+              )}
+              {project.links?.playable?.website && (
+                <Pill href={project.links.playable.website} variant="outline" external>Website</Pill>
+              )}
+            </div>
+
+            {project.disclaimer && (
+              <p className="mt-5 border-t border-[var(--line)] pt-4 text-[.78rem] text-[var(--muted)]">
+                {project.disclaimer}
+              </p>
+>>>>>>> Stashed changes
             )}
           </div>
+
+          {project.cover && (
+            <div className="relative bracket w-full flex-shrink-0 border border-[var(--line-strong)] lg:w-[360px]" style={{ aspectRatio: "16/9" }}>
+              <span className="bracket-tr" /><span className="bracket-bl" />
+              <Image src={project.cover} alt={`${project.title} cover`} fill className="object-contain" />
+            </div>
+          )}
         </div>
       </div>
-
-      <FilmStrip />
     </div>
   );
 }
-
 
 ===== components/project/sections/ProjectLessonsLearned.tsx =====
 import { ProjectSection } from "./ProjectSection";
@@ -1414,15 +1536,15 @@ export function ProjectLessonsLearned({ project }: { project: Project }) {
   if (!lessons || lessons.length === 0) return null;
 
   return (
-    <ProjectSection title="Lessons Learned" num="10" dark pattern="dark">
+    <ProjectSection title="Lessons Learned" num="10">
       <ul className="space-y-4">
         {lessons.map((lesson, i) => (
           <RevealOnScroll key={i}>
-            <li className="flex gap-5 items-start border-b border-[var(--line-dark)] pb-4 last:border-0 last:pb-0">
-              <span className="font-display text-[var(--accent)] text-[1.4rem] leading-none mt-0.5 flex-shrink-0">
+            <li className="flex gap-5 items-start border-b border-[var(--line)] pb-4 last:border-0 last:pb-0">
+              <span className="font-display text-[var(--muted)] text-[1.1rem] leading-none mt-0.5 flex-shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="text-[var(--muted-light)] leading-[1.7] text-[.95rem]">{lesson}</p>
+              <p className="text-[var(--muted-light)] leading-[1.7] text-[.92rem]">{lesson}</p>
             </li>
           </RevealOnScroll>
         ))}
@@ -1430,7 +1552,6 @@ export function ProjectLessonsLearned({ project }: { project: Project }) {
     </ProjectSection>
   );
 }
-
 
 ===== components/project/sections/ProjectLinks.tsx =====
 // Links are rendered directly in ProjectHeader for visual hierarchy.
@@ -1452,30 +1573,19 @@ export function ProjectMedia({ project }: { project: Project }) {
   if (!hasScreenshots && !hasVideos) return null;
 
   return (
-    <ProjectSection title="Media" num="04" dark pattern="dark">
+    <ProjectSection title="Media" num="04">
       {hasVideos && (
         <RevealOnScroll className="mb-10">
-          <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-5">
-            Videos
-          </h4>
+          <h4 className="font-label tracking-[.1em] uppercase text-[.76rem] text-[var(--muted)] mb-5">Videos</h4>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {project.videos!.map((v, i) => (
-              <div key={i} className="overflow-hidden rounded-[6px]">
+              <div key={i} className="border border-[var(--line-strong)]">
                 {v.type === "youtube" ? (
-                  <iframe
-                    src={`https://www.youtube.com/embed/${v.url}`}
-                    title={v.title ?? `Video ${i + 1}`}
-                    className="w-full aspect-video"
-                    allowFullScreen
-                  />
+                  <iframe src={`https://www.youtube.com/embed/${v.url}`} title={v.title ?? `Video ${i + 1}`} className="w-full aspect-video" allowFullScreen />
                 ) : (
-                  <video src={v.url} controls className="w-full rounded-[6px]" />
+                  <video src={v.url} controls className="w-full" />
                 )}
-                {(v.title || v.caption) && (
-                  <p className="font-label text-[.74rem] text-[var(--muted-light)] mt-2">
-                    {v.title ?? v.caption}
-                  </p>
-                )}
+                {(v.title || v.caption) && <p className="font-label text-[.72rem] text-[var(--muted)] p-2">{v.title ?? v.caption}</p>}
               </div>
             ))}
           </div>
@@ -1484,25 +1594,14 @@ export function ProjectMedia({ project }: { project: Project }) {
 
       {hasScreenshots && (
         <RevealOnScroll>
-          <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-5">
-            Screenshots
-          </h4>
+          <h4 className="font-label tracking-[.1em] uppercase text-[.76rem] text-[var(--muted)] mb-5">Screenshots</h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {project.screenshots!.map((s, i) => (
-              <div key={i} className="overflow-hidden rounded-[6px]">
-                <div className="relative aspect-video bg-[rgba(243,243,234,.06)]">
-                  <Image
-                    src={s.image}
-                    alt={s.caption ?? `Screenshot ${i + 1}`}
-                    fill
-                    className="object-contain"
-                  />
+              <div key={i} className="border border-[var(--line-strong)]">
+                <div className="relative aspect-video">
+                  <Image src={s.image} alt={s.caption ?? `Screenshot ${i + 1}`} fill className="object-contain" />
                 </div>
-                {s.caption && (
-                  <p className="font-label text-[.74rem] text-[var(--muted-light)] mt-2">
-                    {s.caption}
-                  </p>
-                )}
+                {s.caption && <p className="font-label text-[.72rem] text-[var(--muted)] p-2">{s.caption}</p>}
               </div>
             ))}
           </div>
@@ -1512,42 +1611,34 @@ export function ProjectMedia({ project }: { project: Project }) {
   );
 }
 
-
 ===== components/project/sections/ProjectOverview.tsx =====
-import { Section } from "@/components/ui/Section";
+import { ProjectSection } from "./ProjectSection";
 import type { Project } from "@/types";
 
 export function ProjectOverview({ project }: { project: Project }) {
-  return (
-    <Section title="Overview">
-      <p>{project.overview}</p>
+  const facts = [
+    { label: "Engine", value: project.engine },
+    { label: "Languages", value: project.languages.join(", ") },
+    { label: "Team Size", value: project.teamSize ?? "—" },
+    { label: "Duration", value: project.duration ? `${project.duration.start} — ${project.duration.end ?? "Present"}` : "—" },
+  ];
 
-      <div className="grid grid-cols-2 gap-4">
-        <div className="border p-4 space-y-1">
-          <p className="text-sm text-muted-foreground">Engine</p>
-          <p>{project.engine}</p>
-        </div>
-        <div className="border p-4 space-y-1">
-          <p className="text-sm text-muted-foreground">Languages</p>
-          <p>{project.languages.join(", ")}</p>
-        </div>
-        <div className="border p-4 space-y-1">
-          <p className="text-sm text-muted-foreground">Team Size</p>
-          <p>{project.teamSize ?? "—"}</p>
-        </div>
-        <div className="border p-4 space-y-1">
-          <p className="text-sm text-muted-foreground">Duration</p>
-          <p>
-            {project.duration
-              ? `${project.duration.start} — ${project.duration.end ?? "Present"}`
-              : "—"}
-          </p>
-        </div>
+  return (
+    <ProjectSection title="Overview" num="01">
+      <p className="text-[var(--muted-light)] leading-[1.75] text-[.95rem] max-w-[680px] mb-8">
+        {project.overview}
+      </p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {facts.map((f) => (
+          <div key={f.label} className="border border-[var(--line-strong)] p-4">
+            <p className="font-label tracking-[.08em] uppercase text-[.68rem] text-[var(--muted)] mb-1">{f.label}</p>
+            <p className="text-[.9rem]">{f.value}</p>
+          </div>
+        ))}
       </div>
-    </Section>
+    </ProjectSection>
   );
 }
-
 
 ===== components/project/sections/ProjectSection.tsx =====
 import type { ReactNode } from "react";
@@ -1559,6 +1650,7 @@ interface ProjectSectionProps {
   title: string;
   num: string;
   children: ReactNode;
+<<<<<<< Updated upstream
   dark?: boolean;
   pattern?: "light" | "dark" | "none";
   className?: string;
@@ -1583,6 +1675,15 @@ export function ProjectSection({
       )}
     >
       <div className="max-w-[var(--container)] mx-auto px-7">
+=======
+  className?: string;
+}
+
+export function ProjectSection({ title, num, children, className }: ProjectSectionProps) {
+  return (
+    <div className={cn("relative py-16 border-t border-[var(--line)]", className)}>
+      <div className="mx-auto max-w-[var(--container)] px-7 border-l border-r border-[var(--line)]">
+>>>>>>> Stashed changes
         <RevealOnScroll className="mb-10">
           <TagLabel word={title} num={num} />
         </RevealOnScroll>
@@ -1591,7 +1692,6 @@ export function ProjectSection({
     </div>
   );
 }
-
 
 ===== components/project/sections/ProjectTeam.tsx =====
 import { ProjectSection } from "./ProjectSection";
@@ -1602,31 +1702,15 @@ export function ProjectTeam({ project }: { project: Project }) {
   if (!project.contributors || project.contributors.length === 0) return null;
 
   return (
-    <ProjectSection title="Team" num="02" dark pattern="dark">
+    <ProjectSection title="Team" num="02">
       <RevealOnScroll>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {project.contributors.map((c, i) => (
-            <div
-              key={i}
-              className="p-5 rounded-[6px]"
-              style={{
-                background: "rgba(243,243,234,.06)",
-                clipPath: "polygon(0 0,100% 0,100% 90%,95% 100%,0 100%)",
-              }}
-            >
-              <p className="font-label font-bold text-[.95rem] text-[var(--paper)] mb-1">
-                {c.name.trim()}
-              </p>
-              <p className="font-label tracking-[.04em] uppercase text-[.72rem] text-[var(--muted-light)]">
-                {c.role.trim()}
-              </p>
+            <div key={i} className="border border-[var(--line-strong)] p-5">
+              <p className="font-label text-[.92rem] mb-1">{c.name.trim()}</p>
+              <p className="font-label tracking-[.04em] uppercase text-[.7rem] text-[var(--muted)]">{c.role.trim()}</p>
               {c.website && (
-                <a
-                  href={c.website}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block mt-2 font-label text-[.72rem] text-[var(--accent)] hover:underline"
-                >
+                <a href={c.website} target="_blank" rel="noopener noreferrer" className="block mt-2 font-label text-[.7rem] text-[var(--muted-light)] hover:text-[var(--paper)] underline">
                   {c.website.replace("https://", "")}
                 </a>
               )}
@@ -1637,7 +1721,6 @@ export function ProjectTeam({ project }: { project: Project }) {
     </ProjectSection>
   );
 }
-
 
 ===== components/project/sections/ProjectTechnologies.tsx =====
 import { ProjectSection } from "./ProjectSection";
@@ -1652,67 +1735,43 @@ const categoryOrder: TechnologyCategory[] = [
 
 export function ProjectTechnologies({ project }: { project: Project }) {
   const grouped = categoryOrder.reduce<Record<string, string[]>>((acc, cat) => {
-    const names = project.technologies
-      .filter((t) => t.category === cat)
-      .map((t) => t.name);
+    const names = project.technologies.filter((t) => t.category === cat).map((t) => t.name);
     if (names.length) acc[cat] = names;
     return acc;
   }, {});
 
   return (
-    <ProjectSection title="Technologies" num="06" dark pattern="dark">
+    <ProjectSection title="Technologies" num="06">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        {/* Tech by category */}
         <RevealOnScroll>
           <div className="space-y-6">
             {Object.entries(grouped).map(([cat, names]) => (
               <div key={cat}>
-                <h4 className="font-label tracking-[.12em] uppercase text-[.78rem] text-[var(--muted-light)] mb-3">
-                  {cat}
-                </h4>
+                <h4 className="font-label tracking-[.1em] uppercase text-[.74rem] text-[var(--muted)] mb-3">{cat}</h4>
                 <div className="flex flex-wrap gap-2">
-                  {names.map((name) => (
-                    <Chip key={name} className="border-[var(--line-dark)] text-[var(--muted-light)]">
-                      {name}
-                    </Chip>
-                  ))}
+                  {names.map((name) => <Chip key={name}>{name}</Chip>)}
                 </div>
               </div>
             ))}
           </div>
         </RevealOnScroll>
 
-        {/* Architecture */}
         {project.architecture && (
           <RevealOnScroll>
-            <div
-              className="p-8 rounded-[6px]"
-              style={{
-                background: "rgba(243,243,234,.06)",
-                clipPath: "polygon(0 0,100% 0,100% 92%,90% 100%,0 100%)",
-              }}
-            >
+            <div className="border border-[var(--line-strong)] p-8">
               {project.architecture.principles && project.architecture.principles.length > 0 && (
                 <div className="mb-6">
-                  <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-4">
-                    Principles
-                  </h4>
+                  <h4 className="font-label tracking-[.1em] uppercase text-[.76rem] text-[var(--muted)] mb-4">Principles</h4>
                   <div className="flex flex-wrap gap-2">
-                    {project.architecture.principles.map((p) => (
-                      <Chip key={p} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p}</Chip>
-                    ))}
+                    {project.architecture.principles.map((p) => <Chip key={p}>{p}</Chip>)}
                   </div>
                 </div>
               )}
               {project.architecture.patterns && project.architecture.patterns.length > 0 && (
                 <div>
-                  <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--accent)] mb-4">
-                    Patterns
-                  </h4>
+                  <h4 className="font-label tracking-[.1em] uppercase text-[.76rem] text-[var(--muted)] mb-4">Patterns</h4>
                   <div className="flex flex-wrap gap-2">
-                    {project.architecture.patterns.map((p) => (
-                      <Chip key={p} className="border-[var(--line-dark)] text-[var(--muted-light)]">{p}</Chip>
-                    ))}
+                    {project.architecture.patterns.map((p) => <Chip key={p}>{p}</Chip>)}
                   </div>
                 </div>
               )}
@@ -1724,7 +1783,6 @@ export function ProjectTechnologies({ project }: { project: Project }) {
   );
 }
 
-
 ===== components/sections/About.tsx =====
 import Image from "next/image";
 import { author } from "@/data/author";
@@ -1734,12 +1792,23 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function About() {
   return (
+<<<<<<< Updated upstream
     <Section id="about" data-index="02" dark pattern="dark" cornerSlice="accent" className="py-28">
       <div className="max-w-[var(--container)] mx-auto px-7">
+=======
+    <Section id="about" index="02" className="py-24">
+      <RevealOnScroll><TagLabel word="About" num="02" /></RevealOnScroll>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-14 items-start">
+>>>>>>> Stashed changes
         <RevealOnScroll>
-          <TagLabel word="About" num="02" />
+          <div className="relative bracket w-[220px] h-[220px] border border-[var(--line-strong)]">
+            <span className="bracket-tr" /><span className="bracket-bl" />
+            {author.avatar && <Image src={author.avatar} alt={author.name} fill className="object-cover" />}
+          </div>
         </RevealOnScroll>
 
+<<<<<<< Updated upstream
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Bio */}
           <RevealOnScroll>
@@ -1794,20 +1863,30 @@ export function About() {
             </div>
           </RevealOnScroll>
         </div>
+=======
+        <RevealOnScroll>
+          <h3 className="section-title !text-[1.4rem] !mb-4">{author.title}</h3>
+          <p className="text-[var(--muted-light)] leading-relaxed max-w-[600px]">{author.bio}</p>
+        </RevealOnScroll>
+>>>>>>> Stashed changes
       </div>
     </Section>
   );
 }
 
-
 ===== components/sections/Contact.tsx =====
 import { author } from "@/data/author";
 import { Section } from "@/components/ui/Section";
+<<<<<<< Updated upstream
 import { Pill, PillArrow } from "@/components/ui/Pill";
+=======
+import { TagLabel } from "@/components/ui/TagLabel";
+>>>>>>> Stashed changes
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Contact() {
   return (
+<<<<<<< Updated upstream
     <Section id="contact" data-index="04" dark pattern="dark" cornerSlice="accent" className="py-28">
       <div className="max-w-[var(--container)] mx-auto px-7">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-14 border-b border-[var(--line-dark)]">
@@ -1823,53 +1902,47 @@ export function Contact() {
               Reach out with a project or a question.
             </p>
           </RevealOnScroll>
+=======
+    <Section id="contact" index="04" className="py-24">
+      <RevealOnScroll className="mb-10"><TagLabel word="Contact" num="04" /></RevealOnScroll>
+>>>>>>> Stashed changes
 
-          <RevealOnScroll>
-            <div className="flex flex-col gap-4">
-              <a
-                href={`mailto:${author.email}`}
-                className="flex items-center gap-3 text-[var(--paper)] group"
-              >
-                <span className="font-label font-bold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] group-hover:text-[var(--accent)] transition-colors">
-                  Email
-                </span>
-                <span className="text-[var(--paper)] group-hover:text-[var(--accent)] transition-colors">
-                  {author.email}
-                </span>
-              </a>
-
-              <div className="flex flex-wrap gap-3 mt-2">
-                {author.socials.map((social) => (
-                  <Pill
-                    key={social.label}
-                    href={social.href}
-                    variant="dark"
-                    external
-                    className="border border-[var(--line-dark)]"
-                  >
-                    {social.label} →
-                  </Pill>
-                ))}
-              </div>
-            </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {author.socials.map((social) => (
+          <RevealOnScroll key={social.label}>
+            <a href={social.href} target="_blank" rel="noopener noreferrer"
+               className="block text-center border border-[var(--line-strong)] py-10 transition-colors hover:bg-[var(--paper)] hover:text-[var(--black)]">
+              <span className="block font-label tracking-[.15em] uppercase text-[.68rem] opacity-60 mb-2">{social.label}</span>
+            </a>
           </RevealOnScroll>
-        </div>
+        ))}
+        <RevealOnScroll>
+          <a href={`mailto:${author.email}`}
+             className="block text-center border border-[var(--line-strong)] py-10 transition-colors hover:bg-[var(--paper)] hover:text-[var(--black)]">
+            <span className="block font-label tracking-[.15em] uppercase text-[.68rem] opacity-60 mb-2">Email</span>
+            <span className="font-label text-[.85rem]">{author.email}</span>
+          </a>
+        </RevealOnScroll>
       </div>
     </Section>
   );
 }
 
-
 ===== components/sections/Hero.tsx =====
 import { author } from "@/data/author";
 import { getFeaturedProjects } from "@/lib/projects";
+<<<<<<< Updated upstream
 import { Pill, PillArrow } from "@/components/ui/Pill";
 import { FilmStrip } from "@/components/ui/FilmStrip";
+=======
+import { Pill } from "@/components/ui/Pill";
+>>>>>>> Stashed changes
 
 export function Hero() {
   const featured = getFeaturedProjects().slice(0, 4);
 
   return (
+<<<<<<< Updated upstream
     <section
       id="home"
       data-index="00"
@@ -1949,12 +2022,40 @@ export function Hero() {
                 </Pill>
               )}
             </div>
+=======
+    <section id="home" data-index="00" className="pt-[var(--nav-h)]">
+      <div className="hero-frame bracket relative mx-6 my-6 h-[80vh] min-h-[520px] overflow-hidden">
+        <span className="bracket-tr" />
+        <span className="bracket-bl" />
+
+        {author.heroVideo && (
+          <video
+            autoPlay muted loop playsInline
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ filter: "grayscale(1) contrast(1.1)" }}
+          >
+            <source src={author.heroVideo} type="video/mp4" />
+          </video>
+        )}
+
+        <div className="absolute inset-0 flex flex-col justify-end p-10 bg-gradient-to-t from-[var(--black)] via-transparent to-transparent">
+          <p className="eyebrow mb-3">Portfolio — {author.title}</p>
+          <h1 className="font-display uppercase leading-[1.05]" style={{ fontSize: "clamp(2.4rem,6vw,4.6rem)" }}>
+            {author.name}
+          </h1>
+          <p className="text-[var(--muted-light)] leading-relaxed mt-4 max-w-[520px] text-[.95rem]">
+            {author.bio}
+          </p>
+          <div className="flex flex-wrap gap-3 items-center mt-6">
+            <Pill href="/#projects" variant="solid">View Projects</Pill>
+            <Pill href="/#contact" variant="outline">Get in Touch</Pill>
+>>>>>>> Stashed changes
           </div>
         </div>
       </div>
 
-      {/* Featured project strip */}
       {featured.length > 0 && (
+<<<<<<< Updated upstream
         <div className="relative z-[2] border-t border-[var(--line-dark)] bg-[rgba(0,0,0,.35)]">
           <div className="max-w-[var(--container)] mx-auto px-7 flex items-center gap-5 py-4 flex-wrap">
             <span className="font-label font-bold tracking-[.14em] uppercase text-[.74rem] text-[var(--muted-light)] flex-shrink-0">
@@ -1968,18 +2069,30 @@ export function Hero() {
                   className="font-label font-bold text-[.82rem] tracking-[.04em] border border-[var(--line-dark)] rounded-lg px-4 py-2 text-[var(--muted-light)] transition-all duration-200 hover:text-[var(--paper)] hover:border-[var(--paper)]"
                 >
                   {project.title.slice(0, 12)}
+=======
+        <div className="border-y border-[var(--line)] mx-6">
+          <div className="flex items-center gap-5 py-4 flex-wrap px-1">
+            <span className="font-label tracking-[.14em] uppercase text-[.72rem] text-[var(--muted)] flex-shrink-0">Featured</span>
+            <div className="flex gap-2 flex-wrap">
+              {featured.map((project) => (
+                <a key={project.slug} href={`/projects/${project.slug}`}
+                   className="font-label text-[.78rem] tracking-[.04em] border border-[var(--line-strong)] px-4 py-2 transition-colors hover:bg-[var(--paper)] hover:text-[var(--black)]">
+                  {project.title}
+>>>>>>> Stashed changes
                 </a>
               ))}
             </div>
           </div>
         </div>
       )}
+<<<<<<< Updated upstream
 
       <FilmStrip />
+=======
+>>>>>>> Stashed changes
     </section>
   );
 }
-
 
 ===== components/sections/Projects.tsx =====
 "use client";
@@ -1990,7 +2103,7 @@ import { ProjectCard } from "@/components/project/ProjectCard";
 import { TagLabel } from "@/components/ui/TagLabel";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 import { Section } from "@/components/ui/Section";
-import { Pill, PillArrow } from "@/components/ui/Pill";
+import { Pill } from "@/components/ui/Pill";
 
 export function Projects() {
   const [showAll, setShowAll] = useState(false);
@@ -1998,9 +2111,9 @@ export function Projects() {
   const featured = allProjects.filter((p) => p.featured).slice(0, 3);
   const rest = allProjects.filter((p) => !featured.includes(p));
   const visible = showAll ? allProjects : featured;
-  const hasMore = rest.length > 0;
 
   return (
+<<<<<<< Updated upstream
     <Section id="projects" data-index="01" pattern="light" cornerSlice="dark" className="py-28">
       <div className="max-w-[var(--container)] mx-auto px-7">
         <RevealOnScroll className="mb-10">
@@ -2030,11 +2143,35 @@ export function Projects() {
             </Pill>
           </div>
         )}
+=======
+    <Section id="projects" index="01" className="py-24">
+      <RevealOnScroll className="mb-10">
+        <TagLabel word="Projects" num="01" />
+        <h2 className="section-title">Shipped &amp; in progress</h2>
+        <p className="text-[var(--muted)] max-w-[560px]">
+          Games, tools, and systems — spanning gameplay programming, editor tooling, and performance engineering.
+        </p>
+      </RevealOnScroll>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {visible.map((project) => (
+          <RevealOnScroll key={project.slug}>
+            <ProjectCard project={project} />
+          </RevealOnScroll>
+        ))}
+>>>>>>> Stashed changes
       </div>
+
+      {rest.length > 0 && (
+        <div className="flex justify-center mt-10">
+          <Pill variant="outline" onClick={() => setShowAll((v) => !v)}>
+            {showAll ? "Show Less" : "View All Projects"}
+          </Pill>
+        </div>
+      )}
     </Section>
   );
 }
-
 
 ===== components/sections/Skills.tsx =====
 import { skills } from "@/data/skills";
@@ -2044,11 +2181,8 @@ import { Chip } from "@/components/ui/Chip";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Skills() {
-  // Split categories: first two in left column with chips, rest in the dark card
-  const chipCategories = skills.slice(0, 2);
-  const cardCategories = skills.slice(2);
-
   return (
+<<<<<<< Updated upstream
     <Section id="skills" data-index="03" pattern="light" cornerSlice="dark" className="py-28">
       <div className="max-w-[var(--container)] mx-auto px-7">
         <RevealOnScroll className="mb-10">
@@ -2058,21 +2192,25 @@ export function Skills() {
             Core technologies and the tools I rely on day to day.
           </p>
         </RevealOnScroll>
+=======
+    <Section id="skills" index="03" className="py-24">
+      <RevealOnScroll className="mb-10">
+        <TagLabel word="Skills" num="03" />
+        <h2 className="section-title">What I bring to a team</h2>
+      </RevealOnScroll>
+>>>>>>> Stashed changes
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-16">
-          {/* Left: chip categories */}
-          <RevealOnScroll>
-            {chipCategories.map((category) => (
-              <div key={category.category} className="mb-8">
-                <h4 className="font-label tracking-[.12em] uppercase text-[.82rem] text-[var(--muted)] mb-4">
-                  {category.category}
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill) => (
-                    <Chip key={skill.name}>{skill.name}</Chip>
-                  ))}
-                </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {skills.map((category) => (
+          <RevealOnScroll key={category.category}>
+            <div className="border border-[var(--line-strong)] p-6 h-full">
+              <h4 className="font-label tracking-[.1em] uppercase text-[.78rem] text-[var(--muted)] mb-4">
+                {category.category}
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => <Chip key={skill.name}>{skill.name}</Chip>)}
               </div>
+<<<<<<< Updated upstream
             ))}
           </RevealOnScroll>
 
@@ -2097,19 +2235,27 @@ export function Skills() {
                   ))}
                 </div>
               ))}
+=======
+>>>>>>> Stashed changes
             </div>
           </RevealOnScroll>
-        </div>
+        ))}
       </div>
     </Section>
   );
 }
 
+<<<<<<< Updated upstream
 
 ===== components/ui/Button.tsx =====
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Slot } from "radix-ui"
+=======
+===== components/ui/button.tsx =====
+import { Button as ButtonPrimitive } from '@base-ui/react/button'
+import { cva, type VariantProps } from 'class-variance-authority'
+>>>>>>> Stashed changes
 
 import { cn } from "@/lib/utils"
 
@@ -2186,6 +2332,7 @@ interface ChipProps {
 
 export function Chip({ children, className }: ChipProps) {
   return (
+<<<<<<< Updated upstream
     <span
       className={cn(
         "inline-block font-label font-semibold tracking-[.04em] uppercase text-[.72rem]",
@@ -2193,33 +2340,17 @@ export function Chip({ children, className }: ChipProps) {
         className
       )}
     >
+=======
+    <span className={cn(
+      "inline-block font-label tracking-[.06em] uppercase text-[.68rem]",
+      "px-3 py-1 border border-[var(--line-strong)] text-[var(--muted)]",
+      className
+    )}>
+>>>>>>> Stashed changes
       {children}
     </span>
   );
 }
-
-
-===== components/ui/FilmStrip.tsx =====
-"use client";
-
-import { useEffect, useRef } from "react";
-
-export function FilmStrip() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!ref.current) return;
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < 80; i++) {
-      const s = document.createElement("span");
-      frag.appendChild(s);
-    }
-    ref.current.appendChild(frag);
-  }, []);
-
-  return <div ref={ref} className="filmstrip" aria-hidden="true" />;
-}
-
 
 ===== components/ui/Pill.tsx =====
 import type { ReactNode } from "react";
@@ -2228,7 +2359,7 @@ import { cn } from "@/lib/utils";
 
 interface PillProps {
   children: ReactNode;
-  variant?: "accent" | "dark" | "outline";
+  variant?: "solid" | "outline";
   href?: string;
   onClick?: () => void;
   className?: string;
@@ -2236,6 +2367,7 @@ interface PillProps {
 }
 
 const variantClasses = {
+<<<<<<< Updated upstream
   accent:  "bg-[var(--accent)] text-[var(--black)] hover:bg-[var(--accent-deep)]",
   dark:    "bg-[var(--black)] text-[var(--paper)] hover:shadow-[0_0_0_2px_var(--accent)_inset]",
   outline: "bg-transparent border-2 border-current hover:border-[var(--accent)] hover:text-[var(--accent)]",
@@ -2243,44 +2375,30 @@ const variantClasses = {
 
 const baseClasses =
   "inline-flex items-center gap-2 font-label font-bold uppercase tracking-[.06em] text-[.85rem] px-6 py-3 rounded-full transition-all duration-200 ease-[var(--ease)] whitespace-nowrap hover:-translate-y-0.5";
+=======
+  solid: "bg-[var(--paper)] text-[var(--black)] border border-[var(--paper)] hover:bg-transparent hover:text-[var(--paper)]",
+  outline: "bg-transparent text-[var(--paper)] border border-[var(--line-strong)] hover:border-[var(--paper)]",
+};
 
-export function Pill({
-  children,
-  variant = "accent",
-  href,
-  onClick,
-  className,
-  external = false,
-}: PillProps) {
+const baseClasses =
+  "inline-flex items-center gap-2 font-label font-medium uppercase tracking-[.1em] text-[.78rem] px-6 py-3 transition-colors duration-200 whitespace-nowrap";
+>>>>>>> Stashed changes
+
+export function Pill({ children, variant = "outline", href, onClick, className, external = false }: PillProps) {
   const classes = cn(baseClasses, variantClasses[variant], className);
-
   if (href) {
     return (
-      <Link
-        href={href}
-        className={classes}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
+      <Link href={href} className={classes} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {children}
       </Link>
     );
   }
-
-  return (
-    <button onClick={onClick} className={classes}>
-      {children}
-    </button>
-  );
+  return <button onClick={onClick} className={classes}>{children}</button>;
 }
 
 export function PillArrow() {
-  return (
-    <span className="text-[1.05em] transition-transform duration-200 group-hover:translate-x-0.5">
-      →
-    </span>
-  );
+  return <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>;
 }
-
 
 ===== components/ui/RevealOnScroll.tsx =====
 "use client";
@@ -2327,15 +2445,17 @@ import { cn } from "@/lib/utils";
 
 interface SectionProps {
   id?: string;
+<<<<<<< Updated upstream
   title?: string;                 // ← add this
+=======
+  title?: string;
+  index?: string; // e.g. "01" — feeds data-index for SectionRail/useActiveSection
+>>>>>>> Stashed changes
   children: ReactNode;
   className?: string;
-  dark?: boolean;
-  pattern?: "light" | "dark" | "none";
-  cornerSlice?: "dark" | "accent" | "none";
-  "data-index"?: string;
 }
 
+<<<<<<< Updated upstream
 export function Section({
   id,
   title,                          // ← add this
@@ -2370,6 +2490,15 @@ export function Section({
       )}
       {title && <h2 className="section-title">{title}</h2>}   {/* ← add this */}
       {children}
+=======
+export function Section({ id, title, index, children, className }: SectionProps) {
+  return (
+    <section id={id} data-index={index} className={cn("border-t border-[var(--line)]", className)}>
+      <div className="max-w-[var(--container)] mx-auto px-7 border-l border-r border-[var(--line)]">
+        {title && <h2 className="section-title">{title}</h2>}
+        {children}
+      </div>
+>>>>>>> Stashed changes
     </section>
   );
 }
@@ -2382,13 +2511,13 @@ interface TagLabelProps {
 
 export function TagLabel({ word, num }: TagLabelProps) {
   return (
-    <div className="tag-label">
-      <span className="tag-word">{word}</span>
-      <span className="tag-num">{num}</span>
+    <div className="inline-flex items-center gap-2.5 border border-[var(--line-strong)] px-3 py-1.5 mb-6 font-label tracking-[.15em] uppercase text-[.72rem] text-[var(--muted)]">
+      <span>{num}</span>
+      <span className="w-3 h-px bg-[var(--line-strong)]" />
+      <span>{word}</span>
     </div>
   );
 }
-
 
 ===== data/author.ts =====
 import type { Author } from "@/types/types";
@@ -2398,6 +2527,7 @@ export const author: Author = {
   title: "Unity Developer",
   bio: "Unity Developer specializing in gameplay programming, gameplay systems, editor tooling, and performance optimization.",
   avatar: "/profile.jpg",
+  heroVideo: "/videos/showreel.mp4",
   resumeUrl: "/Gunaraj Poojary Resume.pdf",
   email: "gunarajpoojary579@gmail.com",
   socials: [
@@ -3315,6 +3445,10 @@ export const skills: SkillCategory[] = [
   },
 ];
 
+<<<<<<< Updated upstream
+=======
+
+>>>>>>> Stashed changes
 ===== lib/projects.ts =====
 import { projects } from "@/data/projects";
 import type { Project } from "@/types";
@@ -3357,8 +3491,8 @@ export async function highlight(code: string, lang: string = "csharp"): Promise<
 
 
 ===== lib/utils.ts =====
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
+import { clsx, type ClassValue } from 'clsx'
+import { twMerge } from 'tailwind-merge'
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -3375,6 +3509,7 @@ export interface Author {
   title: string;
   bio: string;
   avatar: string;
+  heroVideo?: string; // new
   resumeUrl: string;
   email: string;
   socials: Social[];

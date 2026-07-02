@@ -1,8 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Chip } from "@/components/ui/Chip";
+<<<<<<< Updated upstream
 import { Pill, PillArrow } from "@/components/ui/Pill";
 import { FilmStrip } from "@/components/ui/FilmStrip";
+=======
+import { Pill } from "@/components/ui/Pill";
+>>>>>>> Stashed changes
 import type { Project } from "@/types";
 
 export function ProjectHeader({ project }: { project: Project }) {
@@ -14,6 +18,7 @@ export function ProjectHeader({ project }: { project: Project }) {
     .toUpperCase();
 
   return (
+<<<<<<< Updated upstream
     <div
       className="bg-[var(--black)] text-[var(--paper)] relative overflow-hidden flex flex-col"
       style={{ paddingTop: "var(--nav-h)" }}
@@ -84,8 +89,40 @@ export function ProjectHeader({ project }: { project: Project }) {
                   className="font-label font-bold tracking-[.05em] uppercase text-[.68rem] px-3 py-1.5 rounded-[3px] bg-[var(--accent)] text-[var(--black)]"
                 >
                   {project.status}
-                </span>
+=======
+    <div className="border-b border-[var(--line-strong)]" style={{ paddingTop: "var(--nav-h)" }}>
+      <div className="mx-auto max-w-[var(--container)] px-7 py-16 border-l border-r border-[var(--line)]">
+        <Link href="/#projects" className="font-label mb-8 inline-flex items-center gap-2 text-[.78rem] tracking-[.05em] uppercase text-[var(--muted)] hover:text-[var(--paper)] transition-colors">
+          ← Back to Projects
+        </Link>
 
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_auto]">
+          <div className="max-w-[680px]">
+            <p className="eyebrow mb-3">{project.projectType} · {project.engine}</p>
+
+            <h1 className="mb-4 font-display uppercase" style={{ fontSize: "clamp(2.2rem,5.5vw,4rem)" }}>
+              {project.title}
+            </h1>
+
+            {project.subtitle && (
+              <p className="mb-6 leading-relaxed text-[var(--muted-light)] text-[1.02rem]">{project.subtitle}</p>
+            )}
+
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <span className="font-label border border-[var(--line-strong)] px-3 py-1.5 text-[.68rem] tracking-[.05em] uppercase">
+                {project.status}
+              </span>
+              {project.duration?.start && (
+                <span className="font-label text-[.85rem] text-[var(--muted)]">
+                  {project.duration.start}{project.duration.end ? ` — ${project.duration.end}` : " — Present"}
+>>>>>>> Stashed changes
+                </span>
+              )}
+              {project.genres?.map((g) => <Chip key={g}>{g}</Chip>)}
+              {project.platforms.map((p) => <Chip key={p.name}>{p.name}</Chip>)}
+            </div>
+
+<<<<<<< Updated upstream
                 {project.duration?.start && (
                   <span className="font-label font-bold text-[.88rem] text-[var(--muted-light)]">
                     {project.duration.start}
@@ -154,12 +191,45 @@ export function ProjectHeader({ project }: { project: Project }) {
                   className="object-contain"
                 />
               </div>
+=======
+            <div className="flex flex-wrap gap-3">
+              {project.links?.repository?.github && (
+                <Pill href={project.links.repository.github} variant="solid" external>GitHub</Pill>
+              )}
+              {project.links?.playable?.itch && (
+                <Pill href={project.links.playable.itch} variant="outline" external>itch.io</Pill>
+              )}
+              {project.links?.playable?.steam && (
+                <Pill href={project.links.playable.steam} variant="outline" external>Steam</Pill>
+              )}
+              {project.links?.playable?.googlePlay && (
+                <Pill href={project.links.playable.googlePlay} variant="outline" external>Google Play</Pill>
+              )}
+              {project.links?.playable?.website && (
+                <Pill href={project.links.playable.website} variant="outline" external>Website</Pill>
+              )}
+            </div>
+
+            {project.disclaimer && (
+              <p className="mt-5 border-t border-[var(--line)] pt-4 text-[.78rem] text-[var(--muted)]">
+                {project.disclaimer}
+              </p>
+>>>>>>> Stashed changes
             )}
           </div>
+
+          {project.cover && (
+            <div className="relative bracket w-full flex-shrink-0 border border-[var(--line-strong)] lg:w-[360px]" style={{ aspectRatio: "16/9" }}>
+              <span className="bracket-tr" /><span className="bracket-bl" />
+              <Image src={project.cover} alt={`${project.title} cover`} fill className="object-contain" />
+            </div>
+          )}
         </div>
       </div>
-
-      <FilmStrip />
     </div>
   );
+<<<<<<< Updated upstream
 }
+=======
+}
+>>>>>>> Stashed changes

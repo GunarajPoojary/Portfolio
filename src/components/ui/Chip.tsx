@@ -7,6 +7,7 @@ interface ChipProps {
 
 export function Chip({ children, className }: ChipProps) {
   return (
+<<<<<<< Updated upstream
     <span
       className={cn(
         "inline-block font-label font-semibold tracking-[.04em] uppercase text-[.72rem]",
@@ -14,6 +15,13 @@ export function Chip({ children, className }: ChipProps) {
         className
       )}
     >
+=======
+    <span className={cn(
+      "inline-block font-label tracking-[.06em] uppercase text-[.68rem]",
+      "px-3 py-1 border border-[var(--line-strong)] text-[var(--muted)]",
+      className
+    )}>
+>>>>>>> Stashed changes
       {children}
     </span>
   );

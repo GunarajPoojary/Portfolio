@@ -1,10 +1,15 @@
 import { author } from "@/data/author";
 import { Section } from "@/components/ui/Section";
+<<<<<<< Updated upstream
 import { Pill, PillArrow } from "@/components/ui/Pill";
+=======
+import { TagLabel } from "@/components/ui/TagLabel";
+>>>>>>> Stashed changes
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function Contact() {
   return (
+<<<<<<< Updated upstream
     <Section id="contact" data-index="04" dark pattern="dark" cornerSlice="accent" className="py-28">
       <div className="max-w-[var(--container)] mx-auto px-7">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start py-14 border-b border-[var(--line-dark)]">
@@ -20,37 +25,27 @@ export function Contact() {
               Reach out with a project or a question.
             </p>
           </RevealOnScroll>
+=======
+    <Section id="contact" index="04" className="py-24">
+      <RevealOnScroll className="mb-10"><TagLabel word="Contact" num="04" /></RevealOnScroll>
+>>>>>>> Stashed changes
 
-          <RevealOnScroll>
-            <div className="flex flex-col gap-4">
-              <a
-                href={`mailto:${author.email}`}
-                className="flex items-center gap-3 text-[var(--paper)] group"
-              >
-                <span className="font-label font-bold tracking-[.05em] uppercase text-[.82rem] text-[var(--muted-light)] group-hover:text-[var(--accent)] transition-colors">
-                  Email
-                </span>
-                <span className="text-[var(--paper)] group-hover:text-[var(--accent)] transition-colors">
-                  {author.email}
-                </span>
-              </a>
-
-              <div className="flex flex-wrap gap-3 mt-2">
-                {author.socials.map((social) => (
-                  <Pill
-                    key={social.label}
-                    href={social.href}
-                    variant="dark"
-                    external
-                    className="border border-[var(--line-dark)]"
-                  >
-                    {social.label} →
-                  </Pill>
-                ))}
-              </div>
-            </div>
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {author.socials.map((social) => (
+          <RevealOnScroll key={social.label}>
+            <a href={social.href} target="_blank" rel="noopener noreferrer"
+               className="block text-center border border-[var(--line-strong)] py-10 transition-colors hover:bg-[var(--paper)] hover:text-[var(--black)]">
+              <span className="block font-label tracking-[.15em] uppercase text-[.68rem] opacity-60 mb-2">{social.label}</span>
+            </a>
           </RevealOnScroll>
-        </div>
+        ))}
+        <RevealOnScroll>
+          <a href={`mailto:${author.email}`}
+             className="block text-center border border-[var(--line-strong)] py-10 transition-colors hover:bg-[var(--paper)] hover:text-[var(--black)]">
+            <span className="block font-label tracking-[.15em] uppercase text-[.68rem] opacity-60 mb-2">Email</span>
+            <span className="font-label text-[.85rem]">{author.email}</span>
+          </a>
+        </RevealOnScroll>
       </div>
     </Section>
   );

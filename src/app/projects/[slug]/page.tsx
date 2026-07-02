@@ -28,13 +28,12 @@ export async function generateStaticParams() {
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-
   if (!project) notFound();
 
   return (
     <>
       <Navbar />
-      <main className="p-8 space-y-8">
+      <main>
         <ProjectHeader project={project} />
         <ProjectCover project={project} />
         <ProjectOverview project={project} />

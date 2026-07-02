@@ -6,12 +6,23 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 
 export function About() {
   return (
+<<<<<<< Updated upstream
     <Section id="about" data-index="02" dark pattern="dark" cornerSlice="accent" className="py-28">
       <div className="max-w-[var(--container)] mx-auto px-7">
+=======
+    <Section id="about" index="02" className="py-24">
+      <RevealOnScroll><TagLabel word="About" num="02" /></RevealOnScroll>
+
+      <div className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-14 items-start">
+>>>>>>> Stashed changes
         <RevealOnScroll>
-          <TagLabel word="About" num="02" />
+          <div className="relative bracket w-[220px] h-[220px] border border-[var(--line-strong)]">
+            <span className="bracket-tr" /><span className="bracket-bl" />
+            {author.avatar && <Image src={author.avatar} alt={author.name} fill className="object-cover" />}
+          </div>
         </RevealOnScroll>
 
+<<<<<<< Updated upstream
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Bio */}
           <RevealOnScroll>
@@ -66,6 +77,12 @@ export function About() {
             </div>
           </RevealOnScroll>
         </div>
+=======
+        <RevealOnScroll>
+          <h3 className="section-title !text-[1.4rem] !mb-4">{author.title}</h3>
+          <p className="text-[var(--muted-light)] leading-relaxed max-w-[600px]">{author.bio}</p>
+        </RevealOnScroll>
+>>>>>>> Stashed changes
       </div>
     </Section>
   );

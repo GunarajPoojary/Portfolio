@@ -3,6 +3,7 @@ export interface Author {
   title: string;
   bio: string;
   avatar: string;
+  heroVideo?: string; // new
   resumeUrl: string;
   email: string;
   socials: Social[];
