@@ -1,0 +1,2862 @@
+===== app/globals.css =====
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- Design tokens (from Target design) ---------- */
+:root {
+  --paper: #3a3a38;
+  --ink: #f5f5f0;
+  --muted: #adada6;
+  --gap: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Portfolio design system tokens, exposed as Tailwind utilities
+     (bg-paper, text-ink, border-ink, text-muted, etc.) */
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted-ink: var(--muted);
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+p {
+  line-height: 1.6;
+}
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+  }
+  body {
+    @apply bg-paper text-ink;
+    line-height: 1.55;
+  }
+  h1 {
+    @apply font-bold;
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    @apply font-semibold;
+    letter-spacing: -0.015em;
+  }
+  h3,
+  h4 {
+    @apply font-medium;
+    letter-spacing: -0.01em;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+
+===== app/layout.tsx =====
+import type { Metadata } from "next";
+import "./globals.css";
+import { author } from "@/data/author";
+
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+});
+
+export const metadata: Metadata = {
+  title: `${author.name} — ${author.title}`,
+  description: author.bio,
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col font-sans">{children}</body>
+    </html>
+  );
+}
+
+
+===== app/page.tsx =====
+import { Navbar } from "@/components/layout/NavBar";
+import { Footer } from "@/components/layout/Footer";
+
+import { Hero } from "@/components/sections/Hero";
+import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
+import { About } from "@/components/sections/About";
+import { Contact } from "@/components/sections/Contact";
+
+export default function HomePage() {
+  return (
+    <>
+      <Navbar />
+
+      <main>
+        <Hero />
+        <FeaturedProjects />
+        <About />
+        <Contact />
+      </main>
+
+      <Footer />
+    </>
+  );
+}
+
+
+===== app/projects/[slug]/page.tsx =====
+import { notFound } from "next/navigation";
+import { getProjectBySlug, getProjects } from "@/lib/projects";
+import { Label } from "@/components/ui/Label";
+import { Navbar } from "@/components/layout/NavBar";
+import { Footer } from "@/components/layout/Footer";
+import { BackLink } from "@/components/layout/BackLink";
+import { SectionWrap } from "@/components/layout/SectionWrap";
+import { ProjectHeader } from "@/components/project/ProjectHeader";
+import { ProjectCover } from "@/components/project/ProjectCover";
+import {
+  ProjectOverview,
+  ProjectFeatureList,
+} from "@/components/project/ProjectOverview";
+import { ProjectGallery } from "@/components/project/ProjectGallery";
+import { ProjectInfoGrid } from "@/components/project/ProjectInfoGrid";
+import { ProjectTeam } from "@/components/project/ProjectTeam";
+import { ProjectContributions } from "@/components/project/ProjectContributions";
+import { ProjectEditorTools } from "@/components/project/ProjectEditorTools";
+import { CodeSampleBlock } from "@/components/project/CodeSampleBlock";
+import { ProjectChallenges } from "@/components/project/ProjectChallenges";
+import { ProjectLinks } from "@/components/project/ProjectLinks";
+import { ProjectTOC } from "@/components/project/ProjectTOC";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+export async function generateStaticParams() {
+  return getProjects().map((p) => ({ slug: p.slug }));
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+
+  if (!project) notFound();
+
+  const hasFeatures = (project.features?.length ?? 0) > 0;
+  const hasGallery =
+    (project.screenshots?.length ?? 0) > 0 || (project.videos?.length ?? 0) > 0;
+  const hasEditorTools = (project.editorTools?.length ?? 0) > 0;
+  const hasCodeSamples = (project.codeSamples?.length ?? 0) > 0;
+  const hasChallengesOrLessons =
+    (project.challenges?.filter((c) => c.challenge.trim()).length ?? 0) > 0 ||
+    (project.lessonsLearned?.filter((l) => l.trim()).length ?? 0) > 0;
+  const hasLinks = !!project.links;
+
+  const tocItems = [
+    { id: "overview", label: "Overview" },
+    ...(hasFeatures ? [{ id: "features", label: "Highlights" }] : []),
+    ...(hasGallery ? [{ id: "gallery", label: "Gallery" }] : []),
+    { id: "technology", label: "Technology" },
+    { id: "role", label: "My Role" },
+    ...(hasEditorTools ? [{ id: "editor-tools", label: "Tooling" }] : []),
+    ...(hasCodeSamples ? [{ id: "code-samples", label: "Portfolio" }] : []),
+    ...(hasChallengesOrLessons ? [{ id: "challenges", label: "Engineering" }] : []),
+    ...(hasLinks ? [{ id: "links", label: "Resources" }] : []),
+  ];
+
+  return (
+    <>
+      <Navbar isHome={false} />
+      <ProjectTOC items={tocItems} />
+
+      <main>
+        {/* Header + Team + Cover (no top divider — mirrors the design's first wrap) */}
+        <div className="max-w-[1040px] mx-auto px-[var(--gap)]">
+          <BackLink href="/#work">← Back to Work</BackLink>
+          <ProjectHeader project={project} />
+
+          {project.contributors && project.contributors.length > 0 && (
+            <div className="pb-10">
+              <Label>Credits</Label>
+              <h2 className="mt-1.5 mb-[0.9rem] text-[clamp(1.5rem,3.5vw,2rem)]">
+                Team
+              </h2>
+              <ProjectTeam contributors={project.contributors} />
+            </div>
+          )}
+
+          <ProjectCover cover={project.cover} title={project.title} />
+        </div>
+
+        {/* Overview */}
+        <SectionWrap id="overview" label="Overview" title="What This Project Is">
+          <ProjectOverview overview={project.overview} />
+        </SectionWrap>
+
+        {/* Key Features */}
+        {hasFeatures && (
+          <SectionWrap id="features" label="Highlights" title="Key Features">
+            <ProjectFeatureList features={project.features!} />
+          </SectionWrap>
+        )}
+
+        {/* Gallery */}
+        {hasGallery && (
+          <SectionWrap id="gallery" label="Gallery" title="Screenshots & Media">
+            <ProjectGallery
+              screenshots={project.screenshots}
+              videos={project.videos}
+            />
+          </SectionWrap>
+        )}
+
+        {/* Technology */}
+        <SectionWrap id="technology" label="Details" title="Technology">
+          <ProjectInfoGrid project={project} />
+        </SectionWrap>
+
+        {/* My Contributions */}
+        <SectionWrap id="role" label="My Role" title="Contributions">
+          <ProjectContributions contributions={project.contributions} />
+        </SectionWrap>
+
+        {/* Editor Tools */}
+        {hasEditorTools && (
+          <SectionWrap id="editor-tools" label="Tooling" title="Editor Tools">
+            <ProjectEditorTools tools={project.editorTools!} />
+          </SectionWrap>
+        )}
+
+        {/* Code Samples */}
+        {hasCodeSamples && (
+          <SectionWrap id="code-samples" label="Portfolio" title="Code Samples">
+            <div className="flex flex-col gap-6">
+              {project.codeSamples!.map((sample) => (
+                <CodeSampleBlock key={sample.title} sample={sample} />
+              ))}
+            </div>
+          </SectionWrap>
+        )}
+
+        {/* Engineering Challenges & Lessons */}
+        {hasChallengesOrLessons && (
+          <SectionWrap id="challenges" label="Engineering" title="Challenges & Lessons">
+            <ProjectChallenges
+              challenges={project.challenges}
+              lessonsLearned={project.lessonsLearned}
+            />
+          </SectionWrap>
+        )}
+
+        {/* Links */}
+        {hasLinks && (
+          <SectionWrap id="links" label="Resources" title="Links">
+            <ProjectLinks links={project.links!} />
+          </SectionWrap>
+        )}
+
+        {/* Disclaimer */}
+        {project.disclaimer && (
+          <SectionWrap>
+            <div className="border border-ink p-4 font-mono text-[0.8rem] text-muted-ink">
+              {project.disclaimer}
+            </div>
+          </SectionWrap>
+        )}
+      </main>
+
+      <Footer isHome={false} />
+    </>
+  );
+}
+
+===== components/layout/BackLink.tsx =====
+import Link from "next/link";
+
+interface BackLinkProps {
+  href: string;
+  children: React.ReactNode;
+}
+
+export function BackLink({ href, children }: BackLinkProps) {
+  return (
+    <Link
+      href={href}
+      className="inline-block mt-8 font-mono text-[0.78rem] border-b-2 border-ink pb-px"
+    >
+      {children}
+    </Link>
+  );
+}
+
+
+===== components/layout/Footer.tsx =====
+import { author } from "@/data/author";
+
+interface FooterProps {
+  /** Pass false on pages other than the homepage so "back to top" becomes `/#top`. */
+  isHome?: boolean;
+}
+
+export function Footer({ isHome = true }: FooterProps) {
+  return (
+    <footer className="px-[var(--gap)] pb-7">
+      <div className="max-w-[1040px] mx-auto border-t-2 border-ink pt-7 flex items-center justify-between flex-wrap gap-3 font-mono text-[0.75rem] text-muted-ink">
+        <span>
+          © {new Date().getFullYear()} {author.name}
+        </span>
+        <a
+          href={isHome ? "#top" : "/#top"}
+          className="hover:text-ink hover:underline underline-offset-4"
+        >
+          Back to top ↑
+        </a>
+      </div>
+    </footer>
+  );
+}
+
+
+===== components/layout/NavBar.tsx =====
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { author } from "@/data/author";
+
+interface NavbarProps {
+  /** Pass false on pages other than the homepage so links become `/#section`. */
+  isHome?: boolean;
+}
+
+const NAV_LINKS = [
+  { label: "Work", hash: "work" },
+  { label: "About", hash: "about" },
+  { label: "Contact", hash: "contact" },
+];
+
+export function Navbar({ isHome = true }: NavbarProps) {
+  const [open, setOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("");
+
+  const hrefFor = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`);
+
+  // Scrollspy: highlight the nav link for whichever section is centered in view.
+  useEffect(() => {
+    if (!isHome) return;
+
+    const sections = NAV_LINKS.map((link) => document.getElementById(link.hash)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveHash(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  const linkClass = (hash: string) =>
+    `text-[0.85rem] font-medium hover:underline underline-offset-4 ${
+      isHome && activeHash === hash ? "underline decoration-2" : ""
+    }`;
+
+  return (
+    <header className="sticky top-0 z-50 bg-paper border-b-2 border-ink">
+      <div className="max-w-[1040px] mx-auto grid grid-cols-[auto_1fr_auto] items-center gap-4 px-[var(--gap)] py-3">
+        <Link href="/" className="text-[1.05rem] font-bold tracking-[-0.01em]">
+          {author.name}
+        </Link>
+
+        <div className="hidden min-[681px]:flex justify-center relative">
+          <nav>
+            <ul className="flex list-none gap-8 m-0 p-0">
+              {NAV_LINKS.map((link) => (
+                <li key={link.hash}>
+                  <a href={hrefFor(link.hash)} className={linkClass(link.hash)}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="flex items-center gap-2 justify-self-end">
+          <a
+            href={author.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-[0.72rem] tracking-[0.03em] px-3 py-[0.35rem] border-2 border-ink whitespace-nowrap transition-colors hover:bg-ink hover:text-paper"
+          >
+            Resume
+          </a>
+          <button
+            className="min-[681px]:hidden border-2 border-ink bg-paper px-3 py-[0.35rem] font-mono text-[0.72rem] cursor-pointer"
+            aria-label="Toggle menu"
+            onClick={() => setOpen((prev) => !prev)}
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <ul className="min-[681px]:hidden flex flex-col gap-0 bg-paper border-b-2 border-ink list-none m-0 p-0">
+          {NAV_LINKS.map((link) => (
+            <li key={link.hash} className="border-t border-ink">
+              <a
+                href={hrefFor(link.hash)}
+                className={`block px-[var(--gap)] py-4 ${
+                  isHome && activeHash === link.hash ? "underline decoration-2" : ""
+                }`}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </header>
+  );
+}
+
+===== components/layout/SectionWrap.tsx =====
+import { Label } from "@/components/ui/Label";
+import { cn } from "@/lib/utils";
+
+interface SectionWrapProps {
+  id?: string;
+  label?: string;
+  title?: string;
+  description?: string;
+  /** The first section on a page skips the top divider (the header already has one). */
+  noTopBorder?: boolean;
+  /** Let the top divider stretch full-bleed instead of stopping at the content column (e.g. Hero -> Projects). */
+  fullWidthBorder?: boolean;
+  headAlign?: "left" | "center";
+  className?: string;
+  children: React.ReactNode;
+}
+
+export function SectionWrap({
+  id,
+  label,
+  title,
+  description,
+  noTopBorder = false,
+  fullWidthBorder = false,
+  headAlign = "left",
+  className,
+  children,
+}: SectionWrapProps) {
+  return (
+    <section
+      id={id}
+      className={cn(
+        "pb-14",
+        !noTopBorder && fullWidthBorder && "border-t-2 border-ink"
+      )}
+    >
+      <div
+        className={cn(
+          "max-w-[1040px] mx-auto px-[var(--gap)] pt-14",
+          !noTopBorder && !fullWidthBorder && "border-t-2 border-ink",
+          className
+        )}
+      >
+        {(label || title || description) && (
+          <div
+            className={cn(
+              "mb-9",
+              headAlign === "center" && "text-center mx-auto"
+            )}
+          >
+            {label && <Label>{label}</Label>}
+            {title && (
+              <h2 className="mt-1.5 text-[clamp(1.5rem,3.5vw,2rem)]">
+                {title}
+              </h2>
+            )}
+            {description && (
+              <p className="mt-2 max-w-[480px] text-[0.92rem] text-muted-ink">
+                {description}
+              </p>
+            )}
+          </div>
+        )}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+
+===== components/project/CodeSampleBlock.tsx =====
+import fs from "fs/promises";
+import path from "path";
+import { highlight } from "@/lib/shiki";
+import type { CodeSample } from "@/types";
+import { CodeSampleBlockClient } from "@/components/project/CodeSampleBlockClient";
+
+interface Props {
+  sample: CodeSample;
+}
+
+async function readAndHighlight(filePath: string, name: string): Promise<string> {
+  try {
+    const fullPath = path.join(process.cwd(), "public", filePath);
+    const code = await fs.readFile(fullPath, "utf-8");
+    return await highlight(code, "csharp");
+  } catch (err) {
+    console.error("[CodeSampleBlock] Error loading", filePath, err);
+    return `<pre style="padding:1.5rem"><code>// Could not load ${name}</code></pre>`;
+  }
+}
+
+export async function CodeSampleBlock({ sample }: Props) {
+  try {
+    const highlightedFiles = await Promise.all(
+      sample.files.map(async (file) => ({
+        name: file.name,
+        html: await readAndHighlight(file.path, file.name),
+      }))
+    );
+
+    return (
+      <CodeSampleBlockClient
+        title={sample.title}
+        description={sample.description}
+        files={highlightedFiles}
+      />
+    );
+  } catch (err) {
+    console.error("[CodeSampleBlock] Fatal error:", err);
+    return (
+      <div className="border-2 border-ink p-6">
+        <p className="text-[0.9rem] text-muted-ink">
+          Failed to load code sample: {sample.title}
+        </p>
+      </div>
+    );
+  }
+}
+
+
+===== components/project/CodeSampleBlockClient.tsx =====
+"use client";
+
+import { useState } from "react";
+
+interface HighlightedFile {
+  name: string;
+  html: string;
+}
+
+interface CodeSampleBlockClientProps {
+  title: string;
+  description?: string;
+  files: HighlightedFile[];
+}
+
+export function CodeSampleBlockClient({
+  title,
+  description,
+  files,
+}: CodeSampleBlockClientProps) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeFile = files[activeIndex];
+
+  return (
+    <div className="border-2 border-ink">
+      <div className="p-6 pb-0">
+        <h3 className="text-[1.1rem]">{title}</h3>
+        {description && (
+          <p className="text-[0.9rem] text-muted-ink mt-1">{description}</p>
+        )}
+      </div>
+
+      <div className="flex flex-wrap gap-2 px-6 pt-4">
+        {files.map((file, i) => (
+          <button
+            key={file.name}
+            type="button"
+            onClick={() => setActiveIndex(i)}
+            className={`font-mono text-[0.72rem] tracking-[0.04em] border-2 border-ink px-3 py-1.5 transition-colors cursor-pointer ${
+              i === activeIndex
+                ? "bg-ink text-paper"
+                : "hover:bg-ink hover:text-paper"
+            }`}
+          >
+            {file.name}
+          </button>
+        ))}
+      </div>
+
+      {activeFile && (
+        <div
+          className="mt-4 overflow-x-auto text-[0.8rem] [&_pre]:p-6 [&_pre]:m-0"
+          dangerouslySetInnerHTML={{ __html: activeFile.html }}
+        />
+      )}
+    </div>
+  );
+}
+
+
+===== components/project/ProjectCard.tsx =====
+import Link from "next/link";
+import type { Project } from "@/types";
+import { Tag } from "@/components/ui/Tag";
+
+interface ProjectCardProps {
+  project: Project;
+  hidden?: boolean;
+}
+
+export function ProjectCard({ project, hidden = false }: ProjectCardProps) {
+  const tags = [
+    project.engine,
+    project.languages[0],
+    project.genres?.[0] ?? project.projectType,
+  ].filter(Boolean);
+
+  return (
+    <article className={`flex flex-col gap-3 ${hidden ? "hidden" : ""}`}>
+      <div className="w-full aspect-video border border-ink overflow-hidden bg-ink/[0.04] flex items-center justify-center">
+        <img
+          src={project.thumbnail}
+          alt={project.title}
+          className="w-full h-full object-contain"
+        />
+      </div>
+
+      <h3 className="text-[1.1rem]">{project.title}</h3>
+
+      <p className="text-[0.85rem] text-muted-ink grow">
+        {project.subtitle ?? project.overview}
+      </p>
+
+      <div className="flex flex-wrap gap-1.5">
+        {tags.map((tag) => (
+          <Tag key={tag}>{tag}</Tag>
+        ))}
+      </div>
+
+      <Link
+        href={`/projects/${project.slug}`}
+        className="self-start font-mono text-[0.78rem] border-b-2 border-ink pb-px"
+      >
+        View Detail →
+      </Link>
+    </article>
+  );
+}
+
+===== components/project/ProjectChallenges.tsx =====
+import type { Challenge } from "@/types";
+
+interface ProjectChallengesProps {
+  challenges?: Challenge[];
+  lessonsLearned?: string[];
+}
+
+function ChallengeRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="grid grid-cols-[100px_1fr] max-[560px]:grid-cols-1 gap-3 mb-[0.6rem] text-[0.85rem]">
+      <span className="font-mono text-[0.7rem] uppercase tracking-[0.05em] text-muted-ink">
+        {label}
+      </span>
+      <span className="text-muted-ink">{value}</span>
+    </div>
+  );
+}
+
+export function ProjectChallenges({
+  challenges,
+  lessonsLearned,
+}: ProjectChallengesProps) {
+  const validChallenges = challenges?.filter((c) => c.challenge.trim()) ?? [];
+  const validLessons = lessonsLearned?.filter((l) => l.trim()) ?? [];
+
+  if (validChallenges.length === 0 && validLessons.length === 0) return null;
+
+  return (
+    <div className="flex flex-col divide-y divide-ink">
+      {validChallenges.map((challenge, i) => (
+        <div key={i} className="py-6 first:pt-0 last:pb-0">
+          <ChallengeRow label="Challenge" value={challenge.challenge} />
+          {challenge.action && (
+            <ChallengeRow label="Action" value={challenge.action} />
+          )}
+          {challenge.result && (
+            <ChallengeRow label="Result" value={challenge.result} />
+          )}
+        </div>
+      ))}
+
+      {validLessons.length > 0 && (
+        <div className="py-6 first:pt-0 last:pb-0">
+          <h4 className="text-[0.95rem] mb-3">Lessons Learned</h4>
+          <ul className="flex flex-col gap-3 list-none m-0 p-0">
+            {validLessons.map((lesson, i) => (
+              <li
+                key={i}
+                className="relative pl-6 text-[0.9rem] text-muted-ink"
+              >
+                <span className="absolute left-0 text-ink">—</span>
+                {lesson}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+===== components/project/ProjectContributions.tsx =====
+import type { Contribution } from "@/types";
+
+interface ProjectContributionsProps {
+  contributions: Contribution[];
+}
+
+export function ProjectContributions({
+  contributions,
+}: ProjectContributionsProps) {
+  return (
+    <div className="flex flex-col divide-y divide-ink">
+      {contributions.map((contribution) => (
+        <div key={contribution.category} className="py-6 first:pt-0 last:pb-0">
+          <h4 className="text-[0.95rem] mb-3">{contribution.category}</h4>
+          <ul className="flex flex-col gap-3 list-none m-0 p-0">
+            {contribution.items.map((item, i) => (
+              <li
+                key={i}
+                className="relative pl-6 text-[0.9rem] text-muted-ink"
+              >
+                <span className="absolute left-0 text-ink">—</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+
+===== components/project/ProjectCover.tsx =====
+interface ProjectCoverProps {
+  cover?: string;
+  title: string;
+}
+
+export function ProjectCover({ cover, title }: ProjectCoverProps) {
+  if (!cover) return null;
+
+  return (
+    <div className="w-full aspect-[16/8] border-2 border-ink overflow-hidden mb-14 bg-ink/[0.04] flex items-center justify-center">
+      <img src={cover} alt={`${title} cover`} className="w-full h-full object-contain" />
+    </div>
+  );
+}
+
+===== components/project/ProjectEditorTools.tsx =====
+import type { EditorTool } from "@/types";
+import { ProjectGallery } from "@/components/project/ProjectGallery";
+
+interface ProjectEditorToolsProps {
+  tools: EditorTool[];
+}
+
+export function ProjectEditorTools({ tools }: ProjectEditorToolsProps) {
+  return (
+    <div className="flex flex-col gap-6">
+      {tools.map((tool) => (
+        <div key={tool.title} className="border-2 border-ink p-6 flex flex-col gap-4">
+          <h3 className="text-[1.1rem]">{tool.title}</h3>
+
+          {tool.description && (
+            <p className="text-[0.9rem] text-muted-ink">{tool.description}</p>
+          )}
+
+          {tool.howToUse && (
+            <div className="border border-ink p-4">
+              <p className="font-mono text-[0.7rem] uppercase tracking-[0.05em] text-muted-ink mb-2">
+                How to Use
+              </p>
+              <p className="text-[0.9rem] whitespace-pre-line text-muted-ink">
+                {tool.howToUse.trim()}
+              </p>
+            </div>
+          )}
+
+          {(tool.screenshots?.length || tool.videos?.length) && (
+            <ProjectGallery screenshots={tool.screenshots} videos={tool.videos} />
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+
+===== components/project/ProjectFilterBar.tsx =====
+interface ProjectFilterBarProps {
+  categories: string[];
+  active: string;
+  onSelect: (category: string) => void;
+}
+
+export function ProjectFilterBar({
+  categories,
+  active,
+  onSelect,
+}: ProjectFilterBarProps) {
+  return (
+    <div className="flex flex-wrap gap-[0.6rem] mb-6">
+      {categories.map((category) => {
+        const isActive = category === active;
+        return (
+          <button
+            key={category}
+            type="button"
+            onClick={() => onSelect(category)}
+            className={`font-mono text-[0.72rem] tracking-[0.03em] border-2 border-ink px-[0.85rem] py-[0.4rem] transition-colors cursor-pointer ${
+              isActive
+                ? "bg-ink text-paper"
+                : "bg-transparent text-ink hover:bg-ink hover:text-paper"
+            }`}
+          >
+            {category}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+===== components/project/ProjectGallery.tsx =====
+import type { Screenshot, Video } from "@/types";
+import { Label } from "@/components/ui/Label";
+
+interface ProjectGalleryProps {
+  screenshots?: Screenshot[];
+  videos?: Video[];
+}
+
+export function ProjectGallery({
+  screenshots = [],
+  videos = [],
+}: ProjectGalleryProps) {
+  if (screenshots.length === 0 && videos.length === 0) return null;
+
+  return (
+    <div className="flex flex-col gap-10">
+      {videos.length > 0 && (
+        <div>
+          <Label>Videos</Label>
+          <div className="mt-3 flex flex-col gap-6">
+            {videos.map((video, i) => (
+              <figure
+                key={`video-${i}`}
+                className="border-2 border-ink bg-ink/[0.04] overflow-hidden m-0"
+              >
+                {video.type === "youtube" ? (
+                  <iframe
+                    src={`https://www.youtube.com/embed/${video.url}`}
+                    title={video.title ?? `Video ${i + 1}`}
+                    className="w-full aspect-video"
+                    allowFullScreen
+                  />
+                ) : (
+                  <video
+                    src={video.url}
+                    controls
+                    className="w-full aspect-video object-contain"
+                  />
+                )}
+                {(video.title || video.caption) && (
+                  <figcaption className="font-mono text-[0.7rem] text-muted-ink px-[0.85rem] py-[0.6rem] border-t border-ink">
+                    {video.title ?? video.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {screenshots.length > 0 && (
+        <div>
+          <Label>Screenshots</Label>
+          <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6">
+            {screenshots.map((shot, i) => (
+              <figure
+                key={`shot-${i}`}
+                className="border-2 border-ink bg-ink/[0.04] overflow-hidden m-0"
+              >
+                <div className="w-full aspect-video flex items-center justify-center">
+                  <img
+                    src={shot.image}
+                    alt={shot.caption ?? `Screenshot ${i + 1}`}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                {shot.caption && (
+                  <figcaption className="font-mono text-[0.7rem] text-muted-ink px-[0.85rem] py-[0.6rem] border-t border-ink">
+                    {shot.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+
+===== components/project/ProjectHeader.tsx =====
+import type { Project } from "@/types";
+import { Label } from "@/components/ui/Label";
+import { Tag } from "@/components/ui/Tag";
+
+interface ProjectHeaderProps {
+  project: Project;
+}
+
+function formatDuration(project: Project) {
+  if (!project.duration) return null;
+  return `${project.duration.start} — ${project.duration.end ?? "Present"}`;
+}
+
+export function ProjectHeader({ project }: ProjectHeaderProps) {
+  const duration = formatDuration(project);
+
+  return (
+    <div className="pt-6 pb-10">
+      <Label>
+        {project.projectType} · {project.status}
+      </Label>
+      <h1 className="mt-2 text-[clamp(1.9rem,4.5vw,2.8rem)]">{project.title}</h1>
+      {project.subtitle && (
+        <p className="mt-[0.6rem] max-w-[640px] text-muted-ink text-base">
+          {project.subtitle}
+        </p>
+      )}
+
+      <div className="flex flex-wrap gap-2 mt-5">
+        <Tag bold>{project.engine}</Tag>
+        {project.platforms.map((platform) => (
+          <Tag bold key={platform.name}>
+            {platform.name}
+          </Tag>
+        ))}
+        {project.genres?.map((genre) => (
+          <Tag bold key={genre}>
+            {genre}
+          </Tag>
+        ))}
+        {duration && <Tag bold>{duration}</Tag>}
+      </div>
+    </div>
+  );
+}
+
+
+===== components/project/ProjectInfoGrid.tsx =====
+import type { Project } from "@/types";
+import { Tag } from "@/components/ui/Tag";
+
+interface ProjectInfoGridProps {
+  project: Project;
+}
+
+interface InfoBoxProps {
+  title: string;
+  children: React.ReactNode;
+}
+
+function InfoBox({ title, children }: InfoBoxProps) {
+  return (
+    <div>
+      <h4 className="text-[0.95rem] mb-[0.9rem]">{title}</h4>
+      {children}
+    </div>
+  );
+}
+
+export function ProjectInfoGrid({ project }: ProjectInfoGridProps) {
+  return (
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8">
+      <InfoBox title="Technology">
+        <div className="flex flex-wrap gap-[0.4rem]">
+          <Tag>{project.engine}</Tag>
+          {project.languages.map((lang) => (
+            <Tag key={lang}>{lang}</Tag>
+          ))}
+          {project.technologies.map((tech) => (
+            <Tag key={tech.name}>{tech.name}</Tag>
+          ))}
+        </div>
+      </InfoBox>
+
+      {project.architecture && (
+        <InfoBox title="Architecture">
+          <div className="flex flex-wrap gap-[0.4rem]">
+            {project.architecture.principles?.map((p) => (
+              <Tag key={p}>{p}</Tag>
+            ))}
+            {project.architecture.patterns?.map((p) => (
+              <Tag key={p}>{p}</Tag>
+            ))}
+          </div>
+        </InfoBox>
+      )}
+    </div>
+  );
+}
+
+
+===== components/project/ProjectLinks.tsx =====
+import type { ProjectLinks as ProjectLinksType } from "@/types";
+
+interface ProjectLinksProps {
+  links: ProjectLinksType;
+}
+
+function LinkButton({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
+    >
+      {children}
+    </a>
+  );
+}
+
+export function ProjectLinks({ links }: ProjectLinksProps) {
+  return (
+    <div className="flex flex-wrap gap-[0.9rem]">
+      {links.repository?.github && (
+        <LinkButton href={links.repository.github}>Repository</LinkButton>
+      )}
+      {links.repository?.sourceCode && (
+        <LinkButton href={links.repository.sourceCode}>Source Code</LinkButton>
+      )}
+      {links.playable?.itch && <LinkButton href={links.playable.itch}>Play on itch.io</LinkButton>}
+      {links.playable?.steam && <LinkButton href={links.playable.steam}>Play on Steam</LinkButton>}
+      {links.playable?.googlePlay && (
+        <LinkButton href={links.playable.googlePlay}>Google Play</LinkButton>
+      )}
+      {links.playable?.appStore && <LinkButton href={links.playable.appStore}>App Store</LinkButton>}
+      {links.playable?.website && <LinkButton href={links.playable.website}>Play / Website</LinkButton>}
+    </div>
+  );
+}
+
+
+===== components/project/ProjectOverview.tsx =====
+interface ProjectOverviewProps {
+  overview: string;
+}
+
+export function ProjectOverview({ overview }: ProjectOverviewProps) {
+  return <p className="max-w-[720px] text-muted-ink text-[0.95rem]">{overview}</p>;
+}
+
+interface ProjectFeatureListProps {
+  features: string[];
+}
+
+export function ProjectFeatureList({ features }: ProjectFeatureListProps) {
+  return (
+    <ul className="flex flex-col gap-3 list-none m-0 p-0">
+      {features.map((feature, i) => (
+        <li key={i} className="relative pl-6 text-[0.9rem] text-muted-ink">
+          <span className="absolute left-0 text-ink">—</span>
+          {feature}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+
+===== components/project/ProjectTeam.tsx =====
+import type { Contributor } from "@/types";
+import { Tag } from "@/components/ui/Tag";
+
+interface ProjectTeamProps {
+  contributors: Contributor[];
+}
+
+export function ProjectTeam({ contributors }: ProjectTeamProps) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {contributors.map((contributor, i) => {
+        const content = (
+          <>
+            <span>{contributor.name}</span>
+            <span className="text-muted-ink"> · {contributor.role}</span>
+          </>
+        );
+
+        return contributor.website ? (
+          <a
+            key={i}
+            href={contributor.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:bg-ink hover:text-paper transition-colors"
+          >
+            <Tag bold>{content}</Tag>
+          </a>
+        ) : (
+          <Tag bold key={i}>
+            {content}
+          </Tag>
+        );
+      })}
+    </div>
+  );
+}
+
+
+===== components/project/ProjectTOC.tsx =====
+"use client";
+
+import { useEffect, useState } from "react";
+
+interface TOCItem {
+  id: string;
+  label: string;
+}
+
+interface ProjectTOCProps {
+  items: TOCItem[];
+}
+
+export function ProjectTOC({ items }: ProjectTOCProps) {
+  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
+
+  useEffect(() => {
+    const sections = items
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [items]);
+
+  if (items.length === 0) return null;
+
+  function linkClass(id: string) {
+    const base =
+      "inline-block font-mono text-[0.7rem] tracking-[0.03em] px-3 py-1.5 border-2 transition-colors";
+
+    if (id === activeId) {
+      return base + " border-ink bg-ink text-paper";
+    }
+
+    return base + " border-transparent text-muted-ink hover:text-ink";
+  }
+
+  return (
+    <nav className="sticky top-[57px] z-40 bg-paper border-b-2 border-ink overflow-x-auto">
+      <ul className="flex list-none gap-1 m-0 p-0 max-w-[1040px] mx-auto px-[var(--gap)] py-2.5 whitespace-nowrap">
+        {items.map((item) => (
+          <li key={item.id}>
+            <a href={"#" + item.id} className={linkClass(item.id)}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+===== components/sections/About.tsx =====
+import Image from "next/image";
+import { author } from "@/data/author";
+import { getProjects } from "@/lib/projects";
+import { getSkillStamps } from "@/lib/skills";
+import { SectionWrap } from "@/components/layout/SectionWrap";
+import { Tag } from "@/components/ui/Tag";
+
+export function About() {
+  const stamps = getSkillStamps(6);
+  const shippedCount = getProjects().filter((p) => p.status === "Released").length;
+
+  return (
+    <SectionWrap id="about" label="About" title="Who's Building This">
+      <div className="grid grid-cols-[200px_1fr] max-[640px]:grid-cols-1 gap-10 items-start">
+        <div className="w-full aspect-square border-2 border-ink overflow-hidden">
+          <Image
+            src={author.avatar}
+            alt={author.name}
+            width={200}
+            height={200}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        <div>
+          <p className="mb-4">{author.bio}</p>
+          <p className="mb-4">{author.heroSubtitle}</p>
+
+          <div className="flex flex-wrap gap-2 mt-5">
+            {stamps.map((stamp) => (
+              <Tag key={stamp}>{stamp}</Tag>
+            ))}
+            <Tag>{shippedCount} Projects Shipped</Tag>
+          </div>
+        </div>
+      </div>
+    </SectionWrap>
+  );
+}
+
+
+===== components/sections/Contact.tsx =====
+import { author } from "@/data/author";
+import { SectionWrap } from "@/components/layout/SectionWrap";
+
+export function Contact() {
+  return (
+    <SectionWrap
+      id="contact"
+      label="Contact"
+      title="Let's Build Something"
+      headAlign="center"
+    >
+      <div className="max-w-[560px] mx-auto p-9 text-center border-2 border-ink">
+        <h3 className="text-[1.3rem]">
+          Got a project, role, or idea to talk about?
+        </h3>
+
+        <p className="text-muted-ink mt-[0.6rem] mb-6 text-[0.9rem]">
+          I read every message — usually within a couple of days.
+        </p>
+
+        <a
+          href={`mailto:${author.email}`}
+          className="inline-block font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-ink text-paper transition-colors hover:bg-paper hover:text-ink"
+        >
+          {author.email}
+        </a>
+
+        <div className="flex gap-3 justify-center flex-wrap mt-6">
+          {author.socials.map((social) => (
+            <a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              className="px-4 py-2 border-2 border-ink font-mono text-sm transition-colors hover:bg-ink hover:text-paper"
+            >
+              {social.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </SectionWrap>
+  );
+}
+
+
+===== components/sections/FeaturedProjects.tsx =====
+"use client";
+
+import { useMemo, useState } from "react";
+import { getProjects } from "@/lib/projects";
+import { ProjectCard } from "@/components/project/ProjectCard";
+import { ProjectFilterBar } from "@/components/project/ProjectFilterBar";
+import { SectionWrap } from "@/components/layout/SectionWrap";
+
+const INITIAL_COUNT = 3;
+
+function primaryCategory(project: ReturnType<typeof getProjects>[number]) {
+  return project.genres?.[0] ?? project.projectType;
+}
+
+export function FeaturedProjects() {
+  const projects = useMemo(() => getProjects(), []);
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(projects.map(primaryCategory)));
+    return ["All", ...unique];
+  }, [projects]);
+
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [expanded, setExpanded] = useState(false);
+
+  const visibleProjects = useMemo(() => {
+    return projects.filter((project, index) => {
+      const matchesCategory =
+        activeCategory === "All" || primaryCategory(project) === activeCategory;
+      const isExtra = index >= INITIAL_COUNT;
+      const visible =
+        matchesCategory && (expanded || !isExtra || activeCategory !== "All");
+      return visible;
+    });
+  }, [projects, activeCategory, expanded]);
+
+  const showViewAll =
+    activeCategory === "All" && projects.length > INITIAL_COUNT;
+
+  return (
+    <SectionWrap
+      id="work"
+      label="Selected Work"
+      title="Shipped & Prototyped"
+      description={`${projects.length} projects across gameplay systems, tools, and full releases.`}
+      fullWidthBorder
+    >
+      <ProjectFilterBar
+        categories={categories}
+        active={activeCategory}
+        onSelect={(category) => {
+          setActiveCategory(category);
+        }}
+      />
+
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-6">
+        {visibleProjects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
+      </div>
+
+      {showViewAll && (
+        <div className="text-center mt-8">
+          <button
+            type="button"
+            onClick={() => setExpanded((prev) => !prev)}
+            className="font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
+          >
+            {expanded ? "Show Fewer Projects" : "View All Projects"}
+          </button>
+        </div>
+      )}
+    </SectionWrap>
+  );
+}
+
+
+===== components/sections/Hero.tsx =====
+import { author } from "@/data/author";
+import { Label } from "@/components/ui/Label";
+
+export function Hero() {
+  return (
+    <section
+      id="top"
+      className="min-h-screen flex flex-col justify-center items-center text-center max-w-[760px] mx-auto px-[var(--gap)] py-[clamp(3.5rem,9vw,6.5rem)]"
+    >
+      <Label className="mb-[1.1rem]">{author.title}</Label>
+      <h1 className="text-[clamp(2.2rem,5.5vw,3.6rem)] leading-[1.15]">
+        {author.tagline}
+      </h1>
+      <p className="max-w-[480px] mx-auto mt-5 text-muted-ink text-base">
+        {author.heroSubtitle}
+      </p>
+      <div className="flex gap-[0.9rem] justify-center flex-wrap mt-8">
+        <a
+          href="#work"
+          className="font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-ink text-paper transition-colors hover:bg-paper hover:text-ink"
+        >
+          View Work
+        </a>
+        <a
+          href="#contact"
+          className="font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
+        >
+          Say Hello
+        </a>
+      </div>
+    </section>
+  );
+}
+
+
+===== components/ui/Button.tsx =====
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+import { Slot } from "radix-ui"
+
+import { cn } from "@/lib/utils"
+
+const buttonVariants = cva(
+  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        outline:
+          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+        ghost:
+          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
+        destructive:
+          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default:
+          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
+        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
+        icon: "size-8",
+        "icon-xs":
+          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm":
+          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
+        "icon-lg": "size-9",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+function Button({
+  className,
+  variant = "default",
+  size = "default",
+  asChild = false,
+  ...props
+}: React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean
+  }) {
+  const Comp = asChild ? Slot.Root : "button"
+
+  return (
+    <Comp
+      data-slot="button"
+      data-variant={variant}
+      data-size={size}
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+
+export { Button, buttonVariants }
+
+
+===== components/ui/Label.tsx =====
+import { cn } from "@/lib/utils";
+
+interface LabelProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/** Small uppercase monospace overline used above headings throughout the site. */
+export function Label({ children, className }: LabelProps) {
+  return (
+    <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted-ink">
+      {children}
+    </span>
+  );
+}
+
+
+===== components/ui/Tag.tsx =====
+import { cn } from "@/lib/utils";
+
+interface TagProps {
+  children: React.ReactNode;
+  className?: string;
+  /** Slightly larger/heavier chip, used for meta chips in the project header. */
+  bold?: boolean;
+}
+
+/** Small filled pill. Purely informational — never interactive/clickable. */
+export function Tag({ children, className, bold = false }: TagProps) {
+  return (
+    <span
+      className={cn(
+        "inline-block font-mono rounded-full bg-ink/[0.08] text-ink/90",
+        bold
+          ? "text-[0.7rem] tracking-[0.02em] px-3 py-1"
+          : "text-[0.66rem] tracking-[0.02em] px-2.5 py-0.5",
+        className
+      )}
+    >
+      {children}
+    </span>
+  );
+}
+
+===== data/author.ts =====
+import type { Author } from "@/types/types";
+
+export const author: Author = {
+  name: "Gunaraj Poojary",
+  title: "Unity Developer",
+  bio: "Unity Developer specializing in gameplay programming, gameplay systems, editor tooling, and performance optimization.",
+  avatar: "/profile.jpg",
+  resumeUrl: "/Gunaraj Poojary Resume.pdf",
+  email: "gunarajpoojary579@gmail.com",
+  socials: [
+    {
+      label: "GitHub",
+      href: "https://github.com/gunarajpoojary",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://linkedin.com/in/gunarajpoojary",
+    },
+    {
+      label: "itch.io",
+      href: "https://gunarajpoojary.itch.io",
+    },
+  ],
+};
+
+
+===== data/projects.ts =====
+import type { Project } from "@/types";
+
+export const projects: Project[] = [
+  {
+    slug: "this-is-blast-clone",
+    title: "This Is Blast! Clone",
+    subtitle: "A 3D block-based puzzle shooter",
+    featured: true,
+    order: 1,
+
+    status: "Released",
+    projectType: "Game",
+
+    thumbnail: "/images/projects/thisisblast/Level17.jpg",
+    cover: "/images/projects/thisisblast/Level17.jpg",
+    screenshots: [
+      {
+        image: "/images/projects/thisisblast/Level1.jpg",
+        caption: "Level 1",
+      },
+      {
+        image: "/images/projects/thisisblast/Level2.jpg",
+        caption: "Level 2",
+      },
+      {
+        image: "/images/projects/thisisblast/Level6.jpg",
+        caption: "Level 6",
+      },
+      {
+        image: "/images/projects/thisisblast/Level8.jpg",
+        caption: "Level 8",
+      },
+      {
+        image: "/images/projects/thisisblast/Level9.jpg",
+        caption: "Level 9",
+      },
+      {
+        image: "/images/projects/thisisblast/Level16.jpg",
+        caption: "Level 16",
+      },
+      {
+        image: "/images/projects/thisisblast/Level16WithGuide.jpg",
+        caption: "Connected Shooter Type Tutorial",
+      },
+      {
+        image: "/images/projects/thisisblast/Level17.jpg",
+        caption: "Level 17",
+      },
+      {
+        image: "/images/projects/thisisblast/Level19.jpg",
+        caption: "Level 19",
+      },
+    ],
+    videos: [
+      {
+        type: "video",
+        url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
+        caption: "Level 17 gameplay",
+      },
+      {
+        type: "youtube",
+        url: "1WTmm501YAIn5FYw4fGZttcogTjcHBAsW",
+        caption: "Level 1-20 gameplay",
+      },
+    ],
+
+    codeSamples: [
+      {
+        title: "Core Game Objects",
+        description: "Core Blocks Implementation",
+        files: [
+          {
+            name: "ColorBlock",
+            path: "/codes/projects/thisisblast/ColorBlock.cs",
+          },
+          { name: "Shooter", path: "/codes/projects/thisisblast/Shooter.cs" },
+        ],
+      },
+    ],
+
+    overview:
+      "A 3D mobile puzzle shooter built in Unity featuring the complete gameplay loop, progression systems, tutorials, and polished player experience.",
+    features: [
+      "Designed and developed a complete vertical slice containing the first 20 playable levels.",
+      "Created engaging color-matching puzzle gameplay with progressively challenging levels.",
+      "Implemented multiple block types with unique behaviors and mechanics to increase gameplay variety.",
+      "Designed a shooter merge mechanic that rewards strategic planning and resource management.",
+      "Built a progression system introducing new mechanics and features as players advance.",
+      "Developed an interactive tutorial system to onboard new players through gameplay.",
+      "Implemented win/lose conditions, rewards, and level progression.",
+      "Created responsive UI, animations, and visual feedback to improve game feel and player satisfaction.",
+      "Optimized gameplay systems and assets to ensure smooth performance on mobile devices.",
+      "Built reusable tools and workflows that accelerated level creation and future content development.",
+    ],
+
+    // Classification
+    genres: ["Puzzle"],
+    platforms: [{ name: "Android" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "Particle System", category: "Package" },
+      { name: "Editor Scripting", category: "Tool" },
+      { name: "Unity UI (UGUI)", category: "Tool" },
+      { name: "DOTween", category: "Package" },
+    ],
+    architecture: {
+      principles: ["SOLID", "OOP"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Game Developer" }],
+
+    // My Role
+    roles: ["Game Developer"],
+    contributions: [
+      {
+        category: "Tools",
+        items: [
+          "Designed and developed custom level editor tool using UI Toolkit",
+        ],
+      },
+      {
+        category: "Gameplay",
+        items: ["Built a vertical slice clone containing first 20 levels of This Is Blast! game"],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge: "Low FPS due to usage high poly count 3D models",
+        action: "Reduced poly counts on 3D models using Blender",
+        result: "Boosted FPS significantly",
+      },
+    ],
+    lessonsLearned: [
+      "Learned how to make designer-friendly tools to help boost productivity",
+    ],
+
+    // Timeline
+    duration: {
+      start: "2026-04",
+      end: "2026-05",
+    },
+
+    // Editor Tools
+    editorTools: [
+      {
+        title: "Level Editor",
+        description:
+          "The Level Editor is a tool used to create and edit levels for This is Blast. It allows you to place blocks, configure shooters, adjust level settings, and organize levels without editing data manually.",
+        howToUse: `
+        Open the tool from **Tools > Level Editor**.
+        Create a new level entry or select an existing one, then assign a Level Data asset.
+        Configure the level settings such as Level Index, Block Layers, Block Rows, Docks, and Shooter Grid Size.
+        Drag Block Palette and Shooter Palette assets into their respective palette sections.
+        Select the layer you want to edit from the Layers panel.
+        Click a block or shooter palette to make it the active selection.
+        Left-click on the grid to place blocks or shooters, and right-click to erase them.
+        Use the mouse wheel to zoom the editor canvas for easier editing.
+        Check the Status panel to ensure the number of blocks matches the required shooter ammo.
+        Save the project to persist the changes made to the level assets.
+        `,
+        screenshots: [
+          {
+            image: "/images/projects/thisisblast/BlockPalette.png",
+            caption: "Block palette and grid view",
+          },
+          {
+            image: "/images/projects/thisisblast/EditorToolSnapshot.png",
+            caption: "Level Editor Window",
+          },
+          {
+            image: "/images/projects/thisisblast/ShooterPalette.png",
+            caption: "Shooter configuration panel",
+          },
+          {
+            image: "/images/projects/thisisblast/LevelData.png",
+            caption: "Level Data in ScriptableObject",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github: "https://github.com/GunarajPoojary/Unity3D-This-Is-A-Blast",
+      },
+    },
+
+    disclaimer: "This is an assessment given by game studio for testing.",
+  },
+
+  // Dynamic Inventory System
+  {
+    slug: "dynamic-inventory-system",
+    title: "Dynamic Inventory System",
+    subtitle: "A Gameplay System",
+    featured: true,
+    order: 2,
+
+    status: "Released",
+    projectType: "Gameplay System",
+
+    thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
+    cover: "/images/projects/inventorysystem/inventory-system-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
+    ],
+
+    overview:
+      "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
+    features: [
+      "Three item categories: Weapons (non-stackable), Armor (non-stackable), Resources (stackable)",
+      "Stack handling for resources with ItemStack helper",
+      "Automatic compaction of inventory after removals (shifts items left)",
+      "Tab-based UI with capacity counters (e.g. 12/40)",
+      "Auto-selection of first occupied slot when opening/switching tabs",
+      "Shop generated from ScriptableObject database (SOItemDatabase)",
+      "DOTween-based UI polish: button press/hover, slot select scale, popup animations",
+      "ScriptableObject-driven animation configuration (SOTweenButtonConfig)",
+      "Event-driven communication via GameEvents (decoupled systems)",
+      "MVP (Model–View–Presenter) structure for clean separation and testability",
+    ],
+
+    // Classification
+    genres: ["RPG"],
+    platforms: [{ name: "Windows" }],
+
+    // Technology
+    engine: "Unity 6",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "Unity UI (UGUI)", category: "Tool" },
+      { name: "DOTween", category: "Package" },
+    ],
+    architecture: {
+      principles: ["SOLID", "OOP"],
+      patterns: ["Observer", "Object Pooling", "MVP"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+
+    // My Role
+    roles: ["Gameplay Programmer", "UI Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Implemented core mechanics"],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-04",
+      end: "2025-05",
+    },
+
+    codeSamples: [
+      {
+        title: "Gameplay System",
+        description: "Inventory System",
+        files: [
+          {
+            name: "Inventory Model",
+            path: "/codes/projects/inventorysystem/Inventory.cs",
+          },
+          {
+            name: "Inventory Presenter",
+            path: "/codes/projects/inventorysystem/InventoryPresenter.cs",
+          },
+          {
+            name: "Inventory Manager",
+            path: "/codes/projects/inventorysystem/InventoryManager.cs",
+          },
+          {
+            name: "Item Stack",
+            path: "/codes/projects/inventorysystem/ItemStack.cs",
+          },
+          {
+            name: "Item Configuration",
+            path: "/codes/projects/inventorysystem/SOItemConfig.cs",
+          },
+          {
+            name: "Inventory UI",
+            path: "/codes/projects/inventorysystem/UIInventory.cs",
+          },
+          {
+            name: "Inventory Item Slot",
+            path: "/codes/projects/inventorysystem/UIInventoryItemSlot.cs",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github:
+          "https://github.com/GunarajPoojary/Unity3D-Dynamic-Inventory-System",
+      },
+    },
+  },
+
+  // Interaction System
+  {
+    slug: "interaction-system",
+    title: "Interaction System",
+    subtitle: "A gameplay mechanic",
+    featured: false,
+    order: 3,
+
+    status: "Released",
+    projectType: "Gameplay Mechanic",
+
+    thumbnail:
+      "/images/projects/interactionsystem/interaction-system-preview.png",
+    cover: "/images/projects/interactionsystem/interaction-system-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
+    ],
+
+    overview:
+      "A robust and extensible interaction system for third-person Unity games, designed to manage interactions with objects like chests, doors, NPCs, and in-world UI prompts. Built with modular architecture using ScriptableObjects for event-driven communication and clean separation between gameplay logic, input, and UI systems.",
+    features: [
+      "Third-person camera system with smooth player-controlled rotation using Cinemachine.",
+      "Modular interaction framework using IInteractable interface and ScriptableObject event channels.",
+      "Visual feedback system with outline highlights and floating UI prompts.",
+      "Event-driven architecture ensuring decoupled communication between systems.",
+      "Example interactable objects including chests, doors, computers, and NPCs.",
+      "Input handling powered by Unity's New Input System with flexible device bindings.",
+      "Billboard UI system that maintains camera-facing orientation.",
+      "Animation integration with DOTween for smooth object interactions.",
+    ],
+
+    // Classification
+    platforms: [{ name: "Windows" }],
+
+    // Technology
+    engine: "Unity 6",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "State Machines", category: "Pattern" },
+      { name: "DOTween", category: "Package" },
+    ],
+    architecture: {
+      principles: ["SOLID"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Implemented core mechanics of the game"],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-09",
+      end: "2025-09",
+    },
+
+    codeSamples: [
+      {
+        title: "Core Gameplay Mechanics",
+        description: "Character interaction system",
+        files: [
+          {
+            name: "Chest",
+            path: "/codes/projects/interactionsystem/Chest.cs",
+          },
+          {
+            name: "Door",
+            path: "/codes/projects/interactionsystem/Door.cs",
+          },
+          {
+            name: "DoorComputer",
+            path: "/codes/projects/interactionsystem/DoorComputer.cs",
+          },
+          {
+            name: "IInteractable",
+            path: "/codes/projects/interactionsystem/IInteractable.cs",
+          },
+          {
+            name: "Interactor",
+            path: "/codes/projects/interactionsystem/Interactor.cs",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github:
+          "https://github.com/GunarajPoojary/Unity3D-ThirdPerson_Interaction",
+      },
+    },
+  },
+
+  // Twisted Attraction
+  {
+    slug: "twisted-attraction",
+    title: "Twisted Attraction",
+    subtitle: "A 2D Horror Sidescroller",
+    featured: true,
+    order: 4,
+
+    status: "Released",
+    projectType: "Game",
+
+    thumbnail:
+      "/images/projects/twistedattraction/twistedattraction-preview.png",
+    cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
+
+    overview:
+      "This game was created during the Scream Jam 2025 by the team Fright Club. You play as an escape room technician trapped inside a surreal horror-themed escape room. This staged carnival play, has transformed into a haunted playground filled with living clown props, haunted marionettes and sinister puzzles that test your courage to your bones!",
+    features: [
+      "Challenge you mind by entering uniquely designed rooms, each featuring their own intricate puzzle!",
+      "Experience atmospheric and dark pixel art style paired with rich horror sound elements, pulling you deeper into this nightmare!",
+    ],
+
+    // Classification
+    genres: ["Horror", "Platform"],
+    platforms: [{ name: "Windows" }, { name: "Web" }],
+
+    // Technology
+    engine: "Unity",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "Input System", category: "Package" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Singleton"],
+    },
+
+    // Team
+    teamSize: 7,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Programmer" },
+      { name: "Christos Davillas", role: "Game design & Story" },
+      { name: "Zaid Alasfour", role: "Programming and Animations" },
+      { name: "Vangame", role: "Character and enemy art" },
+      { name: "Scinnahun", role: "Background, props and UI art" },
+      { name: "Mao_dev", role: "Music" },
+      { name: "Sofia Olivero", role: "Music and SFX" },
+    ],
+
+    // My Role
+    roles: ["Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: [
+          "Implemented character movement",
+          "Implemented inventory and interaction system",
+        ],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-10",
+      end: "2025-10",
+    },
+
+    lessonsLearned: [
+      "Learned how to collaborate effectively under tight jam deadlines.",
+      "Gained experience coordinating across art, music, and programming disciplines in a remote team.",
+    ],
+
+    // Links
+    links: {
+      playable: {
+        itch: "https://servorgul.itch.io/twisted-attraction",
+      },
+    },
+  },
+
+  // Gravity Manipulatin Puzzle
+  {
+    slug: "gravity-shift",
+    title: "Gravity Shift",
+    subtitle: "A gameplay mechanic",
+    featured: true,
+    order: 5,
+
+    status: "Released",
+    projectType: "Gameplay Mechanic",
+
+    thumbnail: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+    cover: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/gravityshift/gameplay.mp4" },
+    ],
+
+    overview:
+      "A physics-based puzzle prototype where players manipulate gravity directions to navigate challenging environments and collect objectives within time constraints. Features innovative hologram preview system for visualizing gravity shifts before applying them, demonstrating creative physics manipulation and player control mechanics within Unity.",
+    features: [
+      "Dynamic gravity shift system with real-time preview visualization using holographic projections.",
+      "Free-fall detection system that monitors player safety and triggers appropriate game states.",
+      "Collectible cube system driving game progression with score tracking and completion detection.",
+      "Event-driven architecture using ScriptableObjects for decoupled system communication.",
+      "Physics-based navigation requiring strategic planning and spatial reasoning skills.",
+    ],
+
+    // Classification
+    genres: ["Puzzle"],
+    platforms: [{ name: "Windows" }],
+
+    // Technology
+    engine: "Unity 2020.3 LTS",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine", category: "Package" },
+      { name: "Input System", category: "Package" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Observer", "Object Pooling"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Prototyped gravity shift"],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-05",
+      end: "2025-05",
+    },
+
+    codeSamples: [
+      {
+        title: "Core Gameplay Mechanics",
+        description: "Gravity Shifting",
+        files: [
+          {
+            name: "GravityShift",
+            path: "/codes/projects/gravityshift/GravityShift.cs",
+          },
+          {
+            name: "PlayerController",
+            path: "/codes/projects/gravityshift/PlayerController.cs",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github: "https://github.com/GunarajPoojary/Gravity_Manipulation_Puzzle",
+      },
+    },
+  },
+
+  // Universary
+  {
+    slug: "universary",
+    title: "Universary",
+    subtitle: "A Puzzle Adventure Jam Game",
+    featured: false,
+    order: 6,
+
+    status: "Released",
+    projectType: "Jam Game",
+
+    thumbnail: "/images/projects/universary/Universary.png",
+    cover: "/images/projects/universary/Universary.png",
+    screenshots: [
+      { image: "/images/projects/universary/image_2.png" },
+      { image: "/images/projects/universary/image_3.png" },
+      { image: "/images/projects/universary/image_4.png" },
+    ],
+
+    overview:
+      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity's free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It's a fast journey through Unity's legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
+
+    // Classification
+    genres: ["Adventure", "Puzzle"],
+    platforms: [{ name: "HTML5" }],
+
+    // Technology
+    engine: "Unity 6",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine 3", category: "Package" },
+      { name: "Input System", category: "Package" },
+      { name: "Unity Version Control", category: "Collaboration" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["StateMachine", "Singleton"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: [
+          "Implemented Third-person player movement using Cinemachine and Unity's Input System.",
+          "Implemented Player Interaction System for picking up items.",
+          "Implemented Enemy behaviour which contains patrol and chase behaviour and uses raycast based detection to detect player.",
+        ],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-11",
+      end: "2025-11",
+    },
+
+    // Links
+    links: {
+      playable: {
+        itch: "https://mepadev.itch.io/universary",
+      },
+    },
+  },
+
+  // RealFit
+  {
+    slug: "realfit",
+    title: "RealFit",
+    subtitle: "A Fitness Tracking Mobile App",
+    featured: false,
+    order: 7,
+
+    status: "Cancelled",
+    projectType: "App",
+
+    thumbnail: "/images/projects/project-preview-placeholder.png",
+    cover: "/images/projects/project-preview-placeholder.png",
+
+    screenshots: [
+      {
+        image: "/images/projects/realfit/screenshot-1.jpg",
+        caption: "Register Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-2.png",
+        caption: "Food Dairy Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-3.jpg",
+        caption: "BMR Result Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-4.jpg",
+        caption: "Home Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-5.jpg",
+        caption: "Fitness Trackers",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-6.jpg",
+        caption: "Exercise Preferences Configuration",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-7.jpg",
+        caption: "Food Selection",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-8.jpg",
+        caption: "Diet Nutrition Brief Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-9.jpg",
+        caption: "AI Recommended Meals",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-10.jpg",
+        caption: "Exercise Screen",
+      },
+    ],
+
+    overview:
+      "A fitness and wellness application designed to help users achieve health goals through interactive workouts, personalized diet plans, and AI-powered motion tracking. Built with Unity, the app integrates real-time pose estimation and gamification to keep users motivated.",
+
+    // Classification
+    genres: ["Health & Fitness"],
+    platforms: [{ name: "Android" }, { name: "IOS" }],
+
+    // Technology
+    engine: "Unity 2022.3",
+    languages: ["C#"],
+    technologies: [
+      { name: "Firebase", category: "SDK" },
+      { name: "Custom Backend API", category: "Third Party API" },
+      { name: "Google REST API", category: "Third Party API" },
+      { name: "DOTween", category: "Package" },
+      { name: "Github Desktop", category: "Tool" },
+      { name: "Responsive UI Design", category: "Design" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Singleton"],
+    },
+
+    // My Role
+    roles: ["Unity Developer Intern"],
+    contributions: [
+      {
+        category: "Unity Developer",
+        items: [
+          "Built a smart workout feature that tracks users' exercises in real time and provides personalized workout suggestions based on their movements.",
+          "Developed user profile and health features that collect information such as height, weight, fitness goals, and health conditions to create a more personalized fitness experience.",
+          "Created preference settings that allow users to customize their workout routines and dietary recommendations according to their individual needs and lifestyle.",
+          "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
+          "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
+          "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
+          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience.",
+        ],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge:
+          "Build size was high due to unoptimized texture import settings and high-quality sprite assets.",
+        action:
+          "Optimized Unity texture import settings by configuring platform-specific Texture Overrides, using ASTC compression for Android and iOS, disabling unnecessary mipmaps, and selecting appropriate compression quality for sprite assets.",
+        result:
+          "Reduced build size and texture memory usage while maintaining visual quality.",
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2024-09",
+      end: "2025-03",
+    },
+  },
+
+  // Project Galactic Adventure
+  {
+    slug: "project-galactic-adventure",
+    title: "Project Galactic Adventure",
+    subtitle: "A Space Simulation Game",
+    featured: false,
+    order: 8,
+
+    status: "In Progress",
+    projectType: "Game",
+
+    thumbnail: "/images/projects/project-preview-placeholder.png",
+    cover: "/images/projects/project-preview-placeholder.png",
+
+    overview:
+      "A City Builder and Colony Sim game about building and running your very own space station. Cater to civilians and outlaws alike, defend your station from hostile aliens and factions, and establish a radiant beacon in the vastness of the cosmos.",
+
+    // Classification
+    genres: ["Simulation"],
+    platforms: [{ name: "PC" }],
+
+    // Technology
+    engine: "Unity 6000.0.63f1",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine 3", category: "Package" },
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "A* Pathfinding", category: "AI" },
+      { name: "Version Control System", category: "Collaboration" },
+    ],
+
+    // My Role
+    roles: ["Game Programmer Intern"],
+    teamSize: 4,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Game Programmer Intern" },
+    ],
+    contributions: [
+      {
+        category: "Game Programmer",
+        items: [
+          "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
+          "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
+          "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
+          "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
+          "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
+        ],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge:
+          "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
+        action:
+          "Switched to StateMachine where each state uses different camera behaviours using composition and camera behaviour can be added or removed.",
+        result: "Adding and removing camera behaviour became easy.",
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-12",
+      end: "2026-01",
+    },
+
+    lessonsLearned: [
+      "Learned how to collaborate with designers and QA Testers effectively.",
+    ],
+  },
+];
+
+
+===== data/skills.ts =====
+import type { SkillCategory } from "@/types/types";
+
+export const skills: SkillCategory[] = [
+  {
+    category: "Game Development",
+    skills: [
+      { name: "Unity (2D/3D)" },
+      { name: "C#" },
+      { name: "Gameplay Systems Development" },
+      { name: "Editor Tools" },
+      { name: "ScriptableObjects" },
+      { name: "Event-Driven Architecture" },
+      { name: "State Machines" },
+      { name: "Coroutines" },
+      { name: "Async Programming" },
+      { name: "Physics & Collision Systems" },
+      { name: "Unity UI (UGUI)" },
+    ],
+  },
+  {
+    category: "Architecture & Programming",
+    skills: [
+      { name: "Object-Oriented Programming" },
+      { name: "SOLID Principles" },
+      { name: "Design Patterns" },
+      { name: "Clean Code" },
+      { name: "Component-Based Architecture" },
+    ],
+  },
+  {
+    category: "Optimization & Performance",
+    skills: [
+      { name: "Object Pooling" },
+      { name: "Memory Management" },
+      { name: "Performance Profiling" },
+      { name: "Build Size Optimization" },
+    ],
+  },
+  {
+    category: "Tools & Workflow",
+    skills: [
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "Visual Studio" },
+      { name: "Jira" },
+      { name: "Figma" },
+      { name: "Blender" },
+      { name: "AI-Assisted Development" },
+    ],
+  },
+];
+
+
+===== lib/projects.ts =====
+import { projects } from "@/data/projects";
+import type { Project } from "@/types";
+
+export function getProjects(): Project[] {
+  return [...projects].sort((a, b) => a.order - b.order);
+}
+
+export function getFeaturedProjects(): Project[] {
+  return getProjects().filter((p) => p.featured);
+}
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+
+===== lib/shiki.ts =====
+import { createHighlighter } from "shiki";
+
+let highlighterPromise: ReturnType<typeof createHighlighter> | null = null;
+
+function getHighlighter() {
+  if (!highlighterPromise) {
+    highlighterPromise = createHighlighter({
+      themes: ["github-dark"],
+      langs: ["csharp", "typescript", "javascript"],
+    });
+  }
+  return highlighterPromise;
+}
+
+export async function highlight(code: string, lang: string = "csharp"): Promise<string> {
+  const highlighter = await getHighlighter();
+  return highlighter.codeToHtml(code, {
+    lang,
+    theme: "github-dark",
+  });
+}
+
+
+===== lib/skills.ts =====
+import { skills } from "@/data/skills";
+
+/** Flattens all skill categories and returns the first `count` skill names. */
+export function getSkillStamps(count = 6): string[] {
+  return skills.flatMap((category) => category.skills.map((s) => s.name)).slice(0, count);
+}
+
+
+===== lib/utils.ts =====
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}
+
+
+===== types/index.ts =====
+export * from "./types";
+
+
+===== types/types.ts =====
+export interface Author {
+  name: string;
+  title: string;
+  /** Short punchy line used as the hero headline (h1). */
+  tagline: string;
+  /** One or two sentences under the hero headline. */
+  heroSubtitle: string;
+  bio: string;
+  avatar: string;
+  resumeUrl: string;
+  email: string;
+  socials: Social[];
+}
+
+export interface Social {
+  label: string;
+  href: string;
+}
+
+export interface SkillCategory {
+  category: string;
+  skills: Skill[];
+}
+
+export interface Skill {
+  name: string;
+}
+
+export type ProjectStatus =
+  | "Released"
+  | "In Progress"
+  | "In Development"
+  | "Prototype"
+  | "Archived"
+  | "Cancelled";
+
+export type ProjectType =
+  | "Game"
+  | "Gameplay System"
+  | "Gameplay Mechanic"
+  | "Jam Game"
+  | "Framework"
+  | "Tool"
+  | "Application"
+  | "App";
+
+export interface Project {
+  // Identity
+  slug: string;
+  title: string;
+  subtitle?: string;
+
+  featured: boolean;
+  order: number;
+
+  // Status
+  status: ProjectStatus;
+  projectType: ProjectType;
+
+  // Visuals
+  icon?: string;
+  thumbnail: string;
+  cover?: string;
+
+  screenshots?: Screenshot[];
+  videos?: Video[];
+
+  // Overview
+  overview: string;
+  features?: string[];
+
+  // Classification
+  genres?: string[];
+  platforms: Platform[];
+
+  // Technology
+  engine: string;
+  languages: string[];
+  technologies: Technology[];
+  architecture?: Architecture;
+
+  // Team
+  teamSize?: number;
+  contributors?: Contributor[];
+
+  // My Role
+  roles: string[];
+  contributions: Contribution[];
+
+  // Engineering
+  challenges?: Challenge[];
+  lessonsLearned?: string[];
+
+  // Timeline
+  duration?: Duration;
+
+  // Portfolio
+  codeSamples?: CodeSample[];
+
+  // Editor Tools
+  editorTools?: EditorTool[];
+
+  // Links
+  links?: ProjectLinks;
+
+  awards?: string[];
+
+  // Misc
+  disclaimer?: string;
+}
+
+export interface Challenge {
+  challenge: string;
+  action: string;
+  result: string;
+}
+
+export interface EditorTool {
+  title: string;
+  description?: string;
+  howToUse?: string;
+  screenshots?: Screenshot[];
+  videos?: Video[];
+}
+
+export interface Screenshot {
+  image: string;
+  caption?: string;
+}
+
+export interface Video {
+  title?: string;
+  type: "youtube" | "video";
+  url: string;
+  caption?: string;
+}
+
+export interface Platform {
+  name: string;
+}
+
+export type TechnologyCategory =
+  | "Engine"
+  | "Language"
+  | "Architecture"
+  | "Pattern"
+  | "Package"
+  | "Tool"
+  | "SDK"
+  | "AI"
+  | "Design"
+  | "Collaboration"
+  | "Third Party API";
+
+export interface Technology {
+  name: string;
+  category: TechnologyCategory;
+}
+
+export interface Architecture {
+  principles?: string[];
+  patterns?: string[];
+}
+
+export interface Contributor {
+  name: string;
+  role: string;
+  website?: string;
+}
+
+export interface Contribution {
+  category: string;
+  items: string[];
+}
+
+export interface Duration {
+  start: string;
+  end?: string;
+}
+
+export interface CodeSample {
+  title: string;
+  description?: string;
+
+  files: {
+    name: string;
+    path: string;
+  }[];
+
+  highlighted?: boolean;
+}
+
+export interface ProjectLinks {
+  repository?: {
+    github?: string;
+    sourceCode?: string;
+  };
+
+  playable?: {
+    steam?: string;
+    itch?: string;
+    googlePlay?: string;
+    appStore?: string;
+    website?: string;
+  };
+}
+
+
