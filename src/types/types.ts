@@ -130,7 +130,7 @@ export interface Screenshot {
 
 export interface Video {
   title?: string;
-  type: "youtube" | "video";
+  type: "youtube" | "video" | "drive";
   url: string;
   caption?: string;
 }

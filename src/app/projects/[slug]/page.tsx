@@ -19,7 +19,6 @@ import { ProjectEditorTools } from "@/components/project/ProjectEditorTools";
 import { CodeSampleBlock } from "@/components/project/CodeSampleBlock";
 import { ProjectChallenges } from "@/components/project/ProjectChallenges";
 import { ProjectLinks } from "@/components/project/ProjectLinks";
-import { ProjectTOC } from "@/components/project/ProjectTOC";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -45,24 +44,11 @@ export default async function ProjectPage({ params }: Props) {
     (project.lessonsLearned?.filter((l) => l.trim()).length ?? 0) > 0;
   const hasLinks = !!project.links;
 
-  const tocItems = [
-    { id: "overview", label: "Overview" },
-    ...(hasFeatures ? [{ id: "features", label: "Highlights" }] : []),
-    ...(hasGallery ? [{ id: "gallery", label: "Gallery" }] : []),
-    { id: "technology", label: "Technology" },
-    { id: "role", label: "My Role" },
-    ...(hasEditorTools ? [{ id: "editor-tools", label: "Tooling" }] : []),
-    ...(hasCodeSamples ? [{ id: "code-samples", label: "Portfolio" }] : []),
-    ...(hasChallengesOrLessons ? [{ id: "challenges", label: "Engineering" }] : []),
-    ...(hasLinks ? [{ id: "links", label: "Resources" }] : []),
-  ];
-
   return (
     <>
       <Navbar isHome={false} />
-      <ProjectTOC items={tocItems} />
 
-      <main>
+      <main id="top">
         {/* Header + Team + Cover (no top divider — mirrors the design's first wrap) */}
         <div className="max-w-[1040px] mx-auto px-[var(--gap)]">
           <BackLink href="/#work">← Back to Work</BackLink>
@@ -151,14 +137,28 @@ export default async function ProjectPage({ params }: Props) {
         {/* Disclaimer */}
         {project.disclaimer && (
           <SectionWrap>
-            <div className="border border-ink p-4 font-mono text-[0.8rem] text-muted-ink">
-              {project.disclaimer}
+            <div className="border border-ink p-4 flex items-start gap-3 font-mono text-[0.8rem] text-muted-ink">
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-4 h-4 shrink-0 mt-[0.15rem]"
+              >
+                <path d="M12 9v4" />
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+                <path d="M12 17h.01" />
+              </svg>
+              <span>{project.disclaimer}</span>
             </div>
           </SectionWrap>
         )}
       </main>
 
-      <Footer isHome={false} />
+      <Footer />
     </>
   );
 }

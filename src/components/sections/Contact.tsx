@@ -9,7 +9,7 @@ export function Contact() {
       title="Let's Build Something"
       headAlign="center"
     >
-      <div className="max-w-[560px] mx-auto p-9 text-center border-2 border-ink">
+      <div className="max-w-[560px] mx-auto text-center">
         <h3 className="text-[1.3rem]">
           Got a project, role, or idea to talk about?
         </h3>

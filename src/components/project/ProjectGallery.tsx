@@ -30,6 +30,15 @@ export function ProjectGallery({
                     className="w-full aspect-video"
                     allowFullScreen
                   />
+                ) : video.type === "drive" ? (
+                  <iframe
+                    src={video.url
+                      .replace("/view?usp=sharing", "/preview")
+                      .replace("/view", "/preview")}
+                    title={video.title ?? `Video ${i + 1}`}
+                    className="w-full aspect-video"
+                    allowFullScreen
+                  />
                 ) : (
                   <video
                     src={video.url}

@@ -58,8 +58,8 @@ export const projects: Project[] = [
         caption: "Level 17 gameplay",
       },
       {
-        type: "youtube",
-        url: "1WTmm501YAIn5FYw4fGZttcogTjcHBAsW",
+        type: "drive",
+        url: "https://drive.google.com/file/d/1WTmm501YAIn5FYw4fGZttcogTjcHBAsW/view?usp=sharing",
         caption: "Level 1-20 gameplay",
       },
     ],
@@ -187,15 +187,6 @@ export const projects: Project[] = [
         ],
       },
     ],
-
-    // Links
-    links: {
-      repository: {
-        github: "https://github.com/GunarajPoojary/Unity3D-This-Is-A-Blast",
-      },
-    },
-
-    disclaimer: "This is an assessment given by game studio for testing.",
   },
 
   // Dynamic Inventory System

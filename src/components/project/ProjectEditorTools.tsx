@@ -9,7 +9,7 @@ export function ProjectEditorTools({ tools }: ProjectEditorToolsProps) {
   return (
     <div className="flex flex-col gap-6">
       {tools.map((tool) => (
-        <div key={tool.title} className="border-2 border-ink p-6 flex flex-col gap-4">
+        <div key={tool.title} className="flex flex-col gap-4">
           <h3 className="text-[1.1rem]">{tool.title}</h3>
 
           {tool.description && (
