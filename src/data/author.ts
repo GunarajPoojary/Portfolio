@@ -7,7 +7,7 @@ tagline: "Gameplay Programmer & Unity Developer",
 
   heroSubtitle:
     "I build gameplay systems, editor tools, and polished experiences using Unity and C#.",
-  bio: "Unity Developer specializing in gameplay programming, gameplay systems, editor tooling, and performance optimization.",
+  bio: "Unity Developer with hands-on experience building 2D/3D gameplay systems, mechanics, and editor tools in Unity using C#. Comfortable working with animations, prefabs, particle systems, physics, and UI/event-driven workflows, with practical experience optimizing performance for mobile devices and collaborating closely with designers and artists in agile, cross-functional teams.",
   avatar: "/profile.jpg",
   resumeUrl: "/Gunaraj Poojary Resume.pdf",
   email: "gunarajpoojary579@gmail.com",

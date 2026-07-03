@@ -30,7 +30,6 @@ export function About() {
             {stamps.map((stamp) => (
               <Tag key={stamp}>{stamp}</Tag>
             ))}
-            <Tag>{shippedCount} Projects Shipped</Tag>
           </div>
         </div>
       </div>

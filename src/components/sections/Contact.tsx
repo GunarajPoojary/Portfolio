@@ -20,7 +20,7 @@ export function Contact() {
 
         <a
           href={`mailto:${author.email}`}
-          className="inline-block font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-ink text-paper transition-colors hover:bg-paper hover:text-ink"
+          className="inline-block font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-ink text-paper transition-colors"
         >
           {author.email}
         </a>

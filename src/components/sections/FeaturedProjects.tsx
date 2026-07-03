@@ -40,9 +40,9 @@ export function FeaturedProjects() {
   return (
     <SectionWrap
       id="work"
-      label="Selected Work"
-      title="Shipped & Prototyped"
-      description={`${projects.length} projects across gameplay systems, tools, and full releases.`}
+      label="Projects "
+      title="Selected Work"
+      description={`Collection of small worlds`}
       fullWidthBorder
     >
       <ProjectFilterBar
