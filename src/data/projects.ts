@@ -1,6 +1,7 @@
 import type { Project } from "@/types";
 
 export const projects: Project[] = [
+/*
   {
     slug: "this-is-blast-clone",
     title: "This Is Blast! Clone",
@@ -11,6 +12,12 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Game",
 
+    playableEmbed: {
+    url: "/games/my-unity-game/index.html",
+    aspectRatio: "16/9",
+    buildSize: "62 MB",
+  },
+  
     thumbnail: "/images/projects/thisisblast/Level17.jpg",
     cover: "/images/projects/thisisblast/Level17.jpg",
     screenshots: [
@@ -188,6 +195,7 @@ export const projects: Project[] = [
       },
     ],
   },
+  */
 
   // Dynamic Inventory System
   {
