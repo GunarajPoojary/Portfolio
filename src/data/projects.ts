@@ -198,222 +198,222 @@ export const projects: Project[] = [
   */
 
   // Dynamic Inventory System
-  {
-    slug: "dynamic-inventory-system",
-    title: "Dynamic Inventory System",
-    subtitle: "A Gameplay System",
-    featured: true,
-    order: 2,
+  // {
+  //   slug: "dynamic-inventory-system",
+  //   title: "Dynamic Inventory System",
+  //   subtitle: "A Gameplay System",
+  //   featured: true,
+  //   order: 2,
 
-    status: "Released",
-    projectType: "Gameplay System",
+  //   status: "Released",
+  //   projectType: "Gameplay System",
 
-    thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
-    cover: "/images/projects/inventorysystem/inventory-system-preview.png",
-    videos: [
-      { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
-    ],
+  //   thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
+  //   cover: "/images/projects/inventorysystem/inventory-system-preview.png",
+  //   videos: [
+  //     { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
+  //   ],
 
-    overview:
-      "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
-    features: [
-      "Three item categories: Weapons (non-stackable), Armor (non-stackable), Resources (stackable)",
-      "Stack handling for resources with ItemStack helper",
-      "Automatic compaction of inventory after removals (shifts items left)",
-      "Tab-based UI with capacity counters (e.g. 12/40)",
-      "Auto-selection of first occupied slot when opening/switching tabs",
-      "Shop generated from ScriptableObject database (SOItemDatabase)",
-      "DOTween-based UI polish: button press/hover, slot select scale, popup animations",
-      "ScriptableObject-driven animation configuration (SOTweenButtonConfig)",
-      "Event-driven communication via GameEvents (decoupled systems)",
-      "MVP (Model–View–Presenter) structure for clean separation and testability",
-    ],
+  //   overview:
+  //     "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
+  //   features: [
+  //     "Three item categories: Weapons (non-stackable), Armor (non-stackable), Resources (stackable)",
+  //     "Stack handling for resources with ItemStack helper",
+  //     "Automatic compaction of inventory after removals (shifts items left)",
+  //     "Tab-based UI with capacity counters (e.g. 12/40)",
+  //     "Auto-selection of first occupied slot when opening/switching tabs",
+  //     "Shop generated from ScriptableObject database (SOItemDatabase)",
+  //     "DOTween-based UI polish: button press/hover, slot select scale, popup animations",
+  //     "ScriptableObject-driven animation configuration (SOTweenButtonConfig)",
+  //     "Event-driven communication via GameEvents (decoupled systems)",
+  //     "MVP (Model–View–Presenter) structure for clean separation and testability",
+  //   ],
 
-    // Classification
-    genres: ["RPG"],
-    platforms: [{ name: "Windows" }],
+  //   // Classification
+  //   genres: ["RPG"],
+  //   platforms: [{ name: "Windows" }],
 
-    // Technology
-    engine: "Unity 6",
-    languages: ["C#"],
-    technologies: [
-      { name: "ScriptableObjects", category: "Architecture" },
-      { name: "Unity UI (UGUI)", category: "Tool" },
-      { name: "DOTween", category: "Package" },
-    ],
-    architecture: {
-      principles: ["SOLID", "OOP"],
-      patterns: ["Observer", "Object Pooling", "MVP"],
-    },
+  //   // Technology
+  //   engine: "Unity 6",
+  //   languages: ["C#"],
+  //   technologies: [
+  //     { name: "ScriptableObjects", category: "Architecture" },
+  //     { name: "Unity UI (UGUI)", category: "Tool" },
+  //     { name: "DOTween", category: "Package" },
+  //   ],
+  //   architecture: {
+  //     principles: ["SOLID", "OOP"],
+  //     patterns: ["Observer", "Object Pooling", "MVP"],
+  //   },
 
-    // Team
-    teamSize: 1,
-    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+  //   // Team
+  //   teamSize: 1,
+  //   contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
-    // My Role
-    roles: ["Gameplay Programmer", "UI Programmer"],
-    contributions: [
-      {
-        category: "Gameplay",
-        items: ["Implemented core mechanics"],
-      },
-    ],
+  //   // My Role
+  //   roles: ["Gameplay Programmer", "UI Programmer"],
+  //   contributions: [
+  //     {
+  //       category: "Gameplay",
+  //       items: ["Implemented core mechanics"],
+  //     },
+  //   ],
 
-    // Timeline
-    duration: {
-      start: "2025-04",
-      end: "2025-05",
-    },
+  //   // Timeline
+  //   duration: {
+  //     start: "2025-04",
+  //     end: "2025-05",
+  //   },
 
-    codeSamples: [
-      {
-        title: "Gameplay System",
-        description: "Inventory System",
-        files: [
-          {
-            name: "Inventory Model",
-            path: "/codes/projects/inventorysystem/Inventory.cs",
-          },
-          {
-            name: "Inventory Presenter",
-            path: "/codes/projects/inventorysystem/InventoryPresenter.cs",
-          },
-          {
-            name: "Inventory Manager",
-            path: "/codes/projects/inventorysystem/InventoryManager.cs",
-          },
-          {
-            name: "Item Stack",
-            path: "/codes/projects/inventorysystem/ItemStack.cs",
-          },
-          {
-            name: "Item Configuration",
-            path: "/codes/projects/inventorysystem/SOItemConfig.cs",
-          },
-          {
-            name: "Inventory UI",
-            path: "/codes/projects/inventorysystem/UIInventory.cs",
-          },
-          {
-            name: "Inventory Item Slot",
-            path: "/codes/projects/inventorysystem/UIInventoryItemSlot.cs",
-          },
-        ],
-      },
-    ],
+  //   codeSamples: [
+  //     {
+  //       title: "Gameplay System",
+  //       description: "Inventory System",
+  //       files: [
+  //         {
+  //           name: "Inventory Model",
+  //           path: "/codes/projects/inventorysystem/Inventory.cs",
+  //         },
+  //         {
+  //           name: "Inventory Presenter",
+  //           path: "/codes/projects/inventorysystem/InventoryPresenter.cs",
+  //         },
+  //         {
+  //           name: "Inventory Manager",
+  //           path: "/codes/projects/inventorysystem/InventoryManager.cs",
+  //         },
+  //         {
+  //           name: "Item Stack",
+  //           path: "/codes/projects/inventorysystem/ItemStack.cs",
+  //         },
+  //         {
+  //           name: "Item Configuration",
+  //           path: "/codes/projects/inventorysystem/SOItemConfig.cs",
+  //         },
+  //         {
+  //           name: "Inventory UI",
+  //           path: "/codes/projects/inventorysystem/UIInventory.cs",
+  //         },
+  //         {
+  //           name: "Inventory Item Slot",
+  //           path: "/codes/projects/inventorysystem/UIInventoryItemSlot.cs",
+  //         },
+  //       ],
+  //     },
+  //   ],
 
-    // Links
-    links: {
-      repository: {
-        github:
-          "https://github.com/GunarajPoojary/Unity3D-Dynamic-Inventory-System",
-      },
-    },
-  },
+  //   // Links
+  //   links: {
+  //     repository: {
+  //       github:
+  //         "https://github.com/GunarajPoojary/Unity3D-Dynamic-Inventory-System",
+  //     },
+  //   },
+  // },
 
-  // Interaction System
-  {
-    slug: "interaction-system",
-    title: "Interaction System",
-    subtitle: "A gameplay mechanic",
-    featured: false,
-    order: 3,
+  // // Interaction System
+  // {
+  //   slug: "interaction-system",
+  //   title: "Interaction System",
+  //   subtitle: "A gameplay mechanic",
+  //   featured: false,
+  //   order: 3,
 
-    status: "Released",
-    projectType: "Gameplay Mechanic",
+  //   status: "Released",
+  //   projectType: "Gameplay Mechanic",
 
-    thumbnail:
-      "/images/projects/interactionsystem/interaction-system-preview.png",
-    cover: "/images/projects/interactionsystem/interaction-system-preview.png",
-    videos: [
-      { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
-    ],
+  //   thumbnail:
+  //     "/images/projects/interactionsystem/interaction-system-preview.png",
+  //   cover: "/images/projects/interactionsystem/interaction-system-preview.png",
+  //   videos: [
+  //     { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
+  //   ],
 
-    overview:
-      "A robust and extensible interaction system for third-person Unity games, designed to manage interactions with objects like chests, doors, NPCs, and in-world UI prompts. Built with modular architecture using ScriptableObjects for event-driven communication and clean separation between gameplay logic, input, and UI systems.",
-    features: [
-      "Third-person camera system with smooth player-controlled rotation using Cinemachine.",
-      "Modular interaction framework using IInteractable interface and ScriptableObject event channels.",
-      "Visual feedback system with outline highlights and floating UI prompts.",
-      "Event-driven architecture ensuring decoupled communication between systems.",
-      "Example interactable objects including chests, doors, computers, and NPCs.",
-      "Input handling powered by Unity's New Input System with flexible device bindings.",
-      "Billboard UI system that maintains camera-facing orientation.",
-      "Animation integration with DOTween for smooth object interactions.",
-    ],
+  //   overview:
+  //     "A robust and extensible interaction system for third-person Unity games, designed to manage interactions with objects like chests, doors, NPCs, and in-world UI prompts. Built with modular architecture using ScriptableObjects for event-driven communication and clean separation between gameplay logic, input, and UI systems.",
+  //   features: [
+  //     "Third-person camera system with smooth player-controlled rotation using Cinemachine.",
+  //     "Modular interaction framework using IInteractable interface and ScriptableObject event channels.",
+  //     "Visual feedback system with outline highlights and floating UI prompts.",
+  //     "Event-driven architecture ensuring decoupled communication between systems.",
+  //     "Example interactable objects including chests, doors, computers, and NPCs.",
+  //     "Input handling powered by Unity's New Input System with flexible device bindings.",
+  //     "Billboard UI system that maintains camera-facing orientation.",
+  //     "Animation integration with DOTween for smooth object interactions.",
+  //   ],
 
-    // Classification
-    platforms: [{ name: "Windows" }],
+  //   // Classification
+  //   platforms: [{ name: "Windows" }],
 
-    // Technology
-    engine: "Unity 6",
-    languages: ["C#"],
-    technologies: [
-      { name: "ScriptableObjects", category: "Architecture" },
-      { name: "State Machines", category: "Pattern" },
-      { name: "DOTween", category: "Package" },
-    ],
-    architecture: {
-      principles: ["SOLID"],
-      patterns: ["Observer", "Object Pooling"],
-    },
+  //   // Technology
+  //   engine: "Unity 6",
+  //   languages: ["C#"],
+  //   technologies: [
+  //     { name: "ScriptableObjects", category: "Architecture" },
+  //     { name: "State Machines", category: "Pattern" },
+  //     { name: "DOTween", category: "Package" },
+  //   ],
+  //   architecture: {
+  //     principles: ["SOLID"],
+  //     patterns: ["Observer", "Object Pooling"],
+  //   },
 
-    // Team
-    teamSize: 1,
-    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+  //   // Team
+  //   teamSize: 1,
+  //   contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
-    // My Role
-    roles: ["Gameplay Programmer"],
-    contributions: [
-      {
-        category: "Gameplay",
-        items: ["Implemented core mechanics of the game"],
-      },
-    ],
+  //   // My Role
+  //   roles: ["Gameplay Programmer"],
+  //   contributions: [
+  //     {
+  //       category: "Gameplay",
+  //       items: ["Implemented core mechanics of the game"],
+  //     },
+  //   ],
 
-    // Timeline
-    duration: {
-      start: "2025-09",
-      end: "2025-09",
-    },
+  //   // Timeline
+  //   duration: {
+  //     start: "2025-09",
+  //     end: "2025-09",
+  //   },
 
-    codeSamples: [
-      {
-        title: "Core Gameplay Mechanics",
-        description: "Character interaction system",
-        files: [
-          {
-            name: "Chest",
-            path: "/codes/projects/interactionsystem/Chest.cs",
-          },
-          {
-            name: "Door",
-            path: "/codes/projects/interactionsystem/Door.cs",
-          },
-          {
-            name: "DoorComputer",
-            path: "/codes/projects/interactionsystem/DoorComputer.cs",
-          },
-          {
-            name: "IInteractable",
-            path: "/codes/projects/interactionsystem/IInteractable.cs",
-          },
-          {
-            name: "Interactor",
-            path: "/codes/projects/interactionsystem/Interactor.cs",
-          },
-        ],
-      },
-    ],
+  //   codeSamples: [
+  //     {
+  //       title: "Core Gameplay Mechanics",
+  //       description: "Character interaction system",
+  //       files: [
+  //         {
+  //           name: "Chest",
+  //           path: "/codes/projects/interactionsystem/Chest.cs",
+  //         },
+  //         {
+  //           name: "Door",
+  //           path: "/codes/projects/interactionsystem/Door.cs",
+  //         },
+  //         {
+  //           name: "DoorComputer",
+  //           path: "/codes/projects/interactionsystem/DoorComputer.cs",
+  //         },
+  //         {
+  //           name: "IInteractable",
+  //           path: "/codes/projects/interactionsystem/IInteractable.cs",
+  //         },
+  //         {
+  //           name: "Interactor",
+  //           path: "/codes/projects/interactionsystem/Interactor.cs",
+  //         },
+  //       ],
+  //     },
+  //   ],
 
-    // Links
-    links: {
-      repository: {
-        github:
-          "https://github.com/GunarajPoojary/Unity3D-ThirdPerson_Interaction",
-      },
-    },
-  },
+  //   // Links
+  //   links: {
+  //     repository: {
+  //       github:
+  //         "https://github.com/GunarajPoojary/Unity3D-ThirdPerson_Interaction",
+  //     },
+  //   },
+  // },
 
   // Twisted Attraction
   {
@@ -497,91 +497,91 @@ export const projects: Project[] = [
   },
 
   // Gravity Manipulatin Puzzle
-  {
-    slug: "gravity-shift",
-    title: "Gravity Shift",
-    subtitle: "A gameplay mechanic",
-    featured: true,
-    order: 5,
+  // {
+  //   slug: "gravity-shift",
+  //   title: "Gravity Shift",
+  //   subtitle: "A gameplay mechanic",
+  //   featured: true,
+  //   order: 5,
 
-    status: "Released",
-    projectType: "Gameplay Mechanic",
+  //   status: "Released",
+  //   projectType: "Gameplay Mechanic",
 
-    thumbnail: "/images/projects/gravityshift/gravity-manipulation-preview.png",
-    cover: "/images/projects/gravityshift/gravity-manipulation-preview.png",
-    videos: [
-      { type: "video", url: "/videos/projects/gravityshift/gameplay.mp4" },
-    ],
+  //   thumbnail: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+  //   cover: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+  //   videos: [
+  //     { type: "video", url: "/videos/projects/gravityshift/gameplay.mp4" },
+  //   ],
 
-    overview:
-      "A physics-based puzzle prototype where players manipulate gravity directions to navigate challenging environments and collect objectives within time constraints. Features innovative hologram preview system for visualizing gravity shifts before applying them, demonstrating creative physics manipulation and player control mechanics within Unity.",
-    features: [
-      "Dynamic gravity shift system with real-time preview visualization using holographic projections.",
-      "Free-fall detection system that monitors player safety and triggers appropriate game states.",
-      "Collectible cube system driving game progression with score tracking and completion detection.",
-      "Event-driven architecture using ScriptableObjects for decoupled system communication.",
-      "Physics-based navigation requiring strategic planning and spatial reasoning skills.",
-    ],
+  //   overview:
+  //     "A physics-based puzzle prototype where players manipulate gravity directions to navigate challenging environments and collect objectives within time constraints. Features innovative hologram preview system for visualizing gravity shifts before applying them, demonstrating creative physics manipulation and player control mechanics within Unity.",
+  //   features: [
+  //     "Dynamic gravity shift system with real-time preview visualization using holographic projections.",
+  //     "Free-fall detection system that monitors player safety and triggers appropriate game states.",
+  //     "Collectible cube system driving game progression with score tracking and completion detection.",
+  //     "Event-driven architecture using ScriptableObjects for decoupled system communication.",
+  //     "Physics-based navigation requiring strategic planning and spatial reasoning skills.",
+  //   ],
 
-    // Classification
-    genres: ["Puzzle"],
-    platforms: [{ name: "Windows" }],
+  //   // Classification
+  //   genres: ["Puzzle"],
+  //   platforms: [{ name: "Windows" }],
 
-    // Technology
-    engine: "Unity 2020.3 LTS",
-    languages: ["C#"],
-    technologies: [
-      { name: "Cinemachine", category: "Package" },
-      { name: "Input System", category: "Package" },
-    ],
-    architecture: {
-      principles: ["OOP"],
-      patterns: ["Observer", "Object Pooling"],
-    },
+  //   // Technology
+  //   engine: "Unity 2020.3 LTS",
+  //   languages: ["C#"],
+  //   technologies: [
+  //     { name: "Cinemachine", category: "Package" },
+  //     { name: "Input System", category: "Package" },
+  //   ],
+  //   architecture: {
+  //     principles: ["OOP"],
+  //     patterns: ["Observer", "Object Pooling"],
+  //   },
 
-    // Team
-    teamSize: 1,
-    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+  //   // Team
+  //   teamSize: 1,
+  //   contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
-    // My Role
-    roles: ["Gameplay Programmer"],
-    contributions: [
-      {
-        category: "Gameplay",
-        items: ["Prototyped gravity shift"],
-      },
-    ],
+  //   // My Role
+  //   roles: ["Gameplay Programmer"],
+  //   contributions: [
+  //     {
+  //       category: "Gameplay",
+  //       items: ["Prototyped gravity shift"],
+  //     },
+  //   ],
 
-    // Timeline
-    duration: {
-      start: "2025-05",
-      end: "2025-05",
-    },
+  //   // Timeline
+  //   duration: {
+  //     start: "2025-05",
+  //     end: "2025-05",
+  //   },
 
-    codeSamples: [
-      {
-        title: "Core Gameplay Mechanics",
-        description: "Gravity Shifting",
-        files: [
-          {
-            name: "GravityShift",
-            path: "/codes/projects/gravityshift/GravityShift.cs",
-          },
-          {
-            name: "PlayerController",
-            path: "/codes/projects/gravityshift/PlayerController.cs",
-          },
-        ],
-      },
-    ],
+  //   codeSamples: [
+  //     {
+  //       title: "Core Gameplay Mechanics",
+  //       description: "Gravity Shifting",
+  //       files: [
+  //         {
+  //           name: "GravityShift",
+  //           path: "/codes/projects/gravityshift/GravityShift.cs",
+  //         },
+  //         {
+  //           name: "PlayerController",
+  //           path: "/codes/projects/gravityshift/PlayerController.cs",
+  //         },
+  //       ],
+  //     },
+  //   ],
 
-    // Links
-    links: {
-      repository: {
-        github: "https://github.com/GunarajPoojary/Gravity_Manipulation_Puzzle",
-      },
-    },
-  },
+  //   // Links
+  //   links: {
+  //     repository: {
+  //       github: "https://github.com/GunarajPoojary/Gravity_Manipulation_Puzzle",
+  //     },
+  //   },
+  // },
 
   // Universary
   {
