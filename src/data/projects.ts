@@ -415,86 +415,235 @@ export const projects: Project[] = [
   //   },
   // },
 
-  // Twisted Attraction
-  {
-    slug: "twisted-attraction",
-    title: "Twisted Attraction",
-    subtitle: "A 2D Horror Sidescroller",
-    featured: true,
-    order: 4,
+//   {
+//     slug: "platformer-movement-controller",
+//     title: "Platformer Movement Controller",
+//     subtitle: "A pixel platformer character controller",
+//     featured: true,
+//     order: 1,
+// // webgl link: https://play.unity.com/en/games/6e37d9a5-df1f-4320-bbaf-26f9ab28ce8e/platformer-character-movement
+//     status: "Released",
+//     projectType: "Gameplay Mechanic",
+  
+//     thumbnail: "/images/projects/thisisblast/Level17.jpg",
+//     cover: "/images/projects/thisisblast/Level17.jpg",
+//     screenshots: [
+//       {
+//         image: "/images/projects/thisisblast/Level1.jpg",
+//         caption: "Level 1",
+//       },
+//       {
+//         image: "/images/projects/thisisblast/Level2.jpg",
+//         caption: "Level 2",
+//       },
+//       {
+//         image: "/images/projects/thisisblast/Level6.jpg",
+//         caption: "Level 6",
+//       },
+//       {
+//         image: "/images/projects/thisisblast/Level8.jpg",
+//         caption: "Level 8",
+//       },
+//       {
+//         image: "/images/projects/thisisblast/Level9.jpg",
+//         caption: "Level 9",
+//       },
+//       {
+//         image: "/images/projects/thisisblast/Level16.jpg",
+//         caption: "Level 16",
+//       },
+//       {
+//         image: "/images/projects/thisisblast/Level16WithGuide.jpg",
+//         caption: "Connected Shooter Type Tutorial",
+//       },
+//       {
+//         image: "/images/projects/thisisblast/Level17.jpg",
+//         caption: "Level 17",
+//       },
+//       {
+//         image: "/images/projects/thisisblast/Level19.jpg",
+//         caption: "Level 19",
+//       },
+//     ],
+//     videos: [
+//       {
+//         type: "video",
+//         url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
+//         caption: "Level 17 gameplay",
+//       },
+//       {
+//         type: "drive",
+//         url: "https://drive.google.com/file/d/1WTmm501YAIn5FYw4fGZttcogTjcHBAsW/view?usp=sharing",
+//         caption: "Level 1-20 gameplay",
+//       },
+//     ],
 
-    status: "Released",
-    projectType: "Game",
+//     codeSamples: [
+//       {
+//         title: "Core Game Objects",
+//         description: "Core Blocks Implementation",
+//         files: [
+//           {
+//             name: "ColorBlock",
+//             path: "/codes/projects/thisisblast/ColorBlock.cs",
+//           },
+//           { name: "Shooter", path: "/codes/projects/thisisblast/Shooter.cs" },
+//         ],
+//       },
+//     ],
 
-    thumbnail:
-      "/images/projects/twistedattraction/twistedattraction-preview.png",
-    cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
+//     overview:
+//       "A 3D mobile puzzle shooter built in Unity featuring the complete gameplay loop, progression systems, tutorials, and polished player experience.",
+//     features: [
+//       "Designed and developed a complete vertical slice containing the first 20 playable levels.",
+//       "Created engaging color-matching puzzle gameplay with progressively challenging levels.",
+//       "Implemented multiple block types with unique behaviors and mechanics to increase gameplay variety.",
+//       "Designed a shooter merge mechanic that rewards strategic planning and resource management.",
+//       "Built a progression system introducing new mechanics and features as players advance.",
+//       "Developed an interactive tutorial system to onboard new players through gameplay.",
+//       "Implemented win/lose conditions, rewards, and level progression.",
+//       "Created responsive UI, animations, and visual feedback to improve game feel and player satisfaction.",
+//       "Optimized gameplay systems and assets to ensure smooth performance on mobile devices.",
+//       "Built reusable tools and workflows that accelerated level creation and future content development.",
+//     ],
 
-    overview:
-      "This game was created during the Scream Jam 2025 by the team Fright Club. You play as an escape room technician trapped inside a surreal horror-themed escape room. This staged carnival play, has transformed into a haunted playground filled with living clown props, haunted marionettes and sinister puzzles that test your courage to your bones!",
-    features: [
-      "Challenge you mind by entering uniquely designed rooms, each featuring their own intricate puzzle!",
-      "Experience atmospheric and dark pixel art style paired with rich horror sound elements, pulling you deeper into this nightmare!",
-    ],
+//     // Classification
+//     genres: ["Puzzle"],
+//     platforms: [{ name: "Android" }],
 
-    // Classification
-    genres: ["Horror", "Platform"],
-    platforms: [{ name: "Windows" }, { name: "Web" }],
+//     // Technology
+//     engine: "Unity",
+//     languages: ["C#"],
+//     technologies: [
+//       { name: "ScriptableObjects", category: "Architecture" },
+//       { name: "Particle System", category: "Package" },
+//       { name: "Editor Scripting", category: "Tool" },
+//       { name: "Unity UI (UGUI)", category: "Tool" },
+//       { name: "DOTween", category: "Package" },
+//     ],
+//     architecture: {
+//       principles: ["SOLID", "OOP"],
+//       patterns: ["Observer", "Object Pooling"],
+//     },
 
-    // Technology
-    engine: "Unity",
-    languages: ["C#"],
-    technologies: [
-      { name: "ScriptableObjects", category: "Architecture" },
-      { name: "Input System", category: "Package" },
-    ],
-    architecture: {
-      principles: ["OOP"],
-      patterns: ["Singleton"],
-    },
+//     // Team
+//     teamSize: 1,
+//     contributors: [{ name: "Gunaraj Poojary", role: "Game Developer" }],
 
-    // Team
-    teamSize: 7,
-    contributors: [
-      { name: "Gunaraj Poojary", role: "Programmer" },
-      { name: "Christos Davillas", role: "Game design & Story" },
-      { name: "Zaid Alasfour", role: "Programming and Animations" },
-      { name: "Vangame", role: "Character and enemy art" },
-      { name: "Scinnahun", role: "Background, props and UI art" },
-      { name: "Mao_dev", role: "Music" },
-      { name: "Sofia Olivero", role: "Music and SFX" },
-    ],
+//     // My Role
+//     roles: ["Game Developer"],
+//     contributions: [
+//       {
+//         category: "Tools",
+//         items: [
+//           "Designed and developed custom level editor tool using UI Toolkit",
+//         ],
+//       },
+//       {
+//         category: "Gameplay",
+//         items: ["Built a vertical slice clone containing first 20 levels of This Is Blast! game"],
+//       },
+//     ],
 
-    // My Role
-    roles: ["Programmer"],
-    contributions: [
-      {
-        category: "Gameplay",
-        items: [
-          "Implemented character movement",
-          "Implemented inventory and interaction system",
-        ],
-      },
-    ],
+//     // Engineering
+//     challenges: [
+//       {
+//         challenge: "Low FPS due to usage high poly count 3D models",
+//         action: "Reduced poly counts on 3D models using Blender",
+//         result: "Boosted FPS significantly",
+//       },
+//     ],
+//     lessonsLearned: [
+//       "Learned how to make designer-friendly tools to help boost productivity",
+//     ],
 
-    // Timeline
-    duration: {
-      start: "2025-10",
-      end: "2025-10",
-    },
+//     // Timeline
+//     duration: {
+//       start: "2026-04",
+//       end: "2026-05",
+//     },
+//   },
 
-    lessonsLearned: [
-      "Learned how to collaborate effectively under tight jam deadlines.",
-      "Gained experience coordinating across art, music, and programming disciplines in a remote team.",
-    ],
+//   // Twisted Attraction
+//   {
+//     slug: "twisted-attraction",
+//     title: "Twisted Attraction",
+//     subtitle: "A 2D Horror Sidescroller",
+//     featured: true,
+//     order: 4,
 
-    // Links
-    links: {
-      playable: {
-        itch: "https://servorgul.itch.io/twisted-attraction",
-      },
-    },
-  },
+//     status: "Released",
+//     projectType: "Game",
+
+//     thumbnail:
+//       "/images/projects/twistedattraction/twistedattraction-preview.png",
+//     cover: "/images/projects/twistedattraction/twistedattraction-preview.png",
+
+//     overview:
+//       "This game was created during the Scream Jam 2025 by the team Fright Club. You play as an escape room technician trapped inside a surreal horror-themed escape room. This staged carnival play, has transformed into a haunted playground filled with living clown props, haunted marionettes and sinister puzzles that test your courage to your bones!",
+//     features: [
+//       "Challenge you mind by entering uniquely designed rooms, each featuring their own intricate puzzle!",
+//       "Experience atmospheric and dark pixel art style paired with rich horror sound elements, pulling you deeper into this nightmare!",
+//     ],
+
+//     // Classification
+//     genres: ["Horror", "Platform"],
+//     platforms: [{ name: "Windows" }, { name: "Web" }],
+
+//     // Technology
+//     engine: "Unity",
+//     languages: ["C#"],
+//     technologies: [
+//       { name: "ScriptableObjects", category: "Architecture" },
+//       { name: "Input System", category: "Package" },
+//     ],
+//     architecture: {
+//       principles: ["OOP"],
+//       patterns: ["Singleton"],
+//     },
+
+//     // Team
+//     teamSize: 7,
+//     contributors: [
+//       { name: "Gunaraj Poojary", role: "Programmer" },
+//       { name: "Christos Davillas", role: "Game design & Story" },
+//       { name: "Zaid Alasfour", role: "Programming and Animations" },
+//       { name: "Vangame", role: "Character and enemy art" },
+//       { name: "Scinnahun", role: "Background, props and UI art" },
+//       { name: "Mao_dev", role: "Music" },
+//       { name: "Sofia Olivero", role: "Music and SFX" },
+//     ],
+
+//     // My Role
+//     roles: ["Programmer"],
+//     contributions: [
+//       {
+//         category: "Gameplay",
+//         items: [
+//           "Implemented character movement",
+//           "Implemented inventory and interaction system",
+//         ],
+//       },
+//     ],
+
+//     // Timeline
+//     duration: {
+//       start: "2025-10",
+//       end: "2025-10",
+//     },
+
+//     lessonsLearned: [
+//       "Learned how to collaborate effectively under tight jam deadlines.",
+//       "Gained experience coordinating across art, music, and programming disciplines in a remote team.",
+//     ],
+
+//     // Links
+//     links: {
+//       playable: {
+//         itch: "https://servorgul.itch.io/twisted-attraction",
+//       },
+//     },
+//   },
 
   // Gravity Manipulatin Puzzle
   // {
@@ -584,260 +733,260 @@ export const projects: Project[] = [
   // },
 
   // Universary
-  {
-    slug: "universary",
-    title: "Universary",
-    subtitle: "A Puzzle Adventure Jam Game",
-    featured: false,
-    order: 6,
+  // {
+  //   slug: "universary",
+  //   title: "Universary",
+  //   subtitle: "A Puzzle Adventure Jam Game",
+  //   featured: false,
+  //   order: 6,
 
-    status: "Released",
-    projectType: "Jam Game",
+  //   status: "Released",
+  //   projectType: "Jam Game",
 
-    thumbnail: "/images/projects/universary/Universary.png",
-    cover: "/images/projects/universary/Universary.png",
-    screenshots: [
-      { image: "/images/projects/universary/image_2.png" },
-      { image: "/images/projects/universary/image_3.png" },
-      { image: "/images/projects/universary/image_4.png" },
-    ],
+  //   thumbnail: "/images/projects/universary/Universary.png",
+  //   cover: "/images/projects/universary/Universary.png",
+  //   screenshots: [
+  //     { image: "/images/projects/universary/image_2.png" },
+  //     { image: "/images/projects/universary/image_3.png" },
+  //     { image: "/images/projects/universary/image_4.png" },
+  //   ],
 
-    overview:
-      "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity's free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It's a fast journey through Unity's legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
+  //   overview:
+  //     "A Prototype created for the Unity 20th Anniversary Game Jam 2025. You play as a curious girl running through a collection of Unity's free asset scenes, exploring different eras, fixing small problems, and racing to reach the final celebration party. It's a fast journey through Unity's legacy of free assets: characters, props, terrains, dungeons, and sci-fi labs, all packed into one chaotic tribute.",
 
-    // Classification
-    genres: ["Adventure", "Puzzle"],
-    platforms: [{ name: "HTML5" }],
+  //   // Classification
+  //   genres: ["Adventure", "Puzzle"],
+  //   platforms: [{ name: "HTML5" }],
 
-    // Technology
-    engine: "Unity 6",
-    languages: ["C#"],
-    technologies: [
-      { name: "Cinemachine 3", category: "Package" },
-      { name: "Input System", category: "Package" },
-      { name: "Unity Version Control", category: "Collaboration" },
-    ],
-    architecture: {
-      principles: ["OOP"],
-      patterns: ["StateMachine", "Singleton"],
-    },
+  //   // Technology
+  //   engine: "Unity 6",
+  //   languages: ["C#"],
+  //   technologies: [
+  //     { name: "Cinemachine 3", category: "Package" },
+  //     { name: "Input System", category: "Package" },
+  //     { name: "Unity Version Control", category: "Collaboration" },
+  //   ],
+  //   architecture: {
+  //     principles: ["OOP"],
+  //     patterns: ["StateMachine", "Singleton"],
+  //   },
 
-    // Team
-    teamSize: 1,
-    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+  //   // Team
+  //   teamSize: 1,
+  //   contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
-    // My Role
-    roles: ["Gameplay Programmer"],
-    contributions: [
-      {
-        category: "Gameplay",
-        items: [
-          "Implemented Third-person player movement using Cinemachine and Unity's Input System.",
-          "Implemented Player Interaction System for picking up items.",
-          "Implemented Enemy behaviour which contains patrol and chase behaviour and uses raycast based detection to detect player.",
-        ],
-      },
-    ],
+  //   // My Role
+  //   roles: ["Gameplay Programmer"],
+  //   contributions: [
+  //     {
+  //       category: "Gameplay",
+  //       items: [
+  //         "Implemented Third-person player movement using Cinemachine and Unity's Input System.",
+  //         "Implemented Player Interaction System for picking up items.",
+  //         "Implemented Enemy behaviour which contains patrol and chase behaviour and uses raycast based detection to detect player.",
+  //       ],
+  //     },
+  //   ],
 
-    // Timeline
-    duration: {
-      start: "2025-11",
-      end: "2025-11",
-    },
+  //   // Timeline
+  //   duration: {
+  //     start: "2025-11",
+  //     end: "2025-11",
+  //   },
 
-    // Links
-    links: {
-      playable: {
-        itch: "https://mepadev.itch.io/universary",
-      },
-    },
-  },
+  //   // Links
+  //   links: {
+  //     playable: {
+  //       itch: "https://mepadev.itch.io/universary",
+  //     },
+  //   },
+  // },
 
-  // RealFit
-  {
-    slug: "realfit",
-    title: "RealFit",
-    subtitle: "A Fitness Tracking Mobile App",
-    featured: false,
-    order: 7,
+  // // RealFit
+  // {
+  //   slug: "realfit",
+  //   title: "RealFit",
+  //   subtitle: "A Fitness Tracking Mobile App",
+  //   featured: false,
+  //   order: 7,
 
-    status: "Cancelled",
-    projectType: "App",
+  //   status: "Cancelled",
+  //   projectType: "App",
 
-    thumbnail: "/images/projects/project-preview-placeholder.png",
-    cover: "/images/projects/project-preview-placeholder.png",
+  //   thumbnail: "/images/projects/project-preview-placeholder.png",
+  //   cover: "/images/projects/project-preview-placeholder.png",
 
-    screenshots: [
-      {
-        image: "/images/projects/realfit/screenshot-1.jpg",
-        caption: "Register Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-2.png",
-        caption: "Food Dairy Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-3.jpg",
-        caption: "BMR Result Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-4.jpg",
-        caption: "Home Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-5.jpg",
-        caption: "Fitness Trackers",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-6.jpg",
-        caption: "Exercise Preferences Configuration",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-7.jpg",
-        caption: "Food Selection",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-8.jpg",
-        caption: "Diet Nutrition Brief Screen",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-9.jpg",
-        caption: "AI Recommended Meals",
-      },
-      {
-        image: "/images/projects/realfit/screenshot-10.jpg",
-        caption: "Exercise Screen",
-      },
-    ],
+  //   screenshots: [
+  //     {
+  //       image: "/images/projects/realfit/screenshot-1.jpg",
+  //       caption: "Register Screen",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-2.png",
+  //       caption: "Food Dairy Screen",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-3.jpg",
+  //       caption: "BMR Result Screen",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-4.jpg",
+  //       caption: "Home Screen",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-5.jpg",
+  //       caption: "Fitness Trackers",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-6.jpg",
+  //       caption: "Exercise Preferences Configuration",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-7.jpg",
+  //       caption: "Food Selection",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-8.jpg",
+  //       caption: "Diet Nutrition Brief Screen",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-9.jpg",
+  //       caption: "AI Recommended Meals",
+  //     },
+  //     {
+  //       image: "/images/projects/realfit/screenshot-10.jpg",
+  //       caption: "Exercise Screen",
+  //     },
+  //   ],
 
-    overview:
-      "A fitness and wellness application designed to help users achieve health goals through interactive workouts, personalized diet plans, and AI-powered motion tracking. Built with Unity, the app integrates real-time pose estimation and gamification to keep users motivated.",
+  //   overview:
+  //     "A fitness and wellness application designed to help users achieve health goals through interactive workouts, personalized diet plans, and AI-powered motion tracking. Built with Unity, the app integrates real-time pose estimation and gamification to keep users motivated.",
 
-    // Classification
-    genres: ["Health & Fitness"],
-    platforms: [{ name: "Android" }, { name: "IOS" }],
+  //   // Classification
+  //   genres: ["Health & Fitness"],
+  //   platforms: [{ name: "Android" }, { name: "IOS" }],
 
-    // Technology
-    engine: "Unity 2022.3",
-    languages: ["C#"],
-    technologies: [
-      { name: "Firebase", category: "SDK" },
-      { name: "Custom Backend API", category: "Third Party API" },
-      { name: "Google REST API", category: "Third Party API" },
-      { name: "DOTween", category: "Package" },
-      { name: "Github Desktop", category: "Tool" },
-      { name: "Responsive UI Design", category: "Design" },
-    ],
-    architecture: {
-      principles: ["OOP"],
-      patterns: ["Singleton"],
-    },
+  //   // Technology
+  //   engine: "Unity 2022.3",
+  //   languages: ["C#"],
+  //   technologies: [
+  //     { name: "Firebase", category: "SDK" },
+  //     { name: "Custom Backend API", category: "Third Party API" },
+  //     { name: "Google REST API", category: "Third Party API" },
+  //     { name: "DOTween", category: "Package" },
+  //     { name: "Github Desktop", category: "Tool" },
+  //     { name: "Responsive UI Design", category: "Design" },
+  //   ],
+  //   architecture: {
+  //     principles: ["OOP"],
+  //     patterns: ["Singleton"],
+  //   },
 
-    // My Role
-    roles: ["Unity Developer Intern"],
-    contributions: [
-      {
-        category: "Unity Developer",
-        items: [
-          "Built a smart workout feature that tracks users' exercises in real time and provides personalized workout suggestions based on their movements.",
-          "Developed user profile and health features that collect information such as height, weight, fitness goals, and health conditions to create a more personalized fitness experience.",
-          "Created preference settings that allow users to customize their workout routines and dietary recommendations according to their individual needs and lifestyle.",
-          "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
-          "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
-          "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
-          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience.",
-        ],
-      },
-    ],
+  //   // My Role
+  //   roles: ["Unity Developer Intern"],
+  //   contributions: [
+  //     {
+  //       category: "Unity Developer",
+  //       items: [
+  //         "Built a smart workout feature that tracks users' exercises in real time and provides personalized workout suggestions based on their movements.",
+  //         "Developed user profile and health features that collect information such as height, weight, fitness goals, and health conditions to create a more personalized fitness experience.",
+  //         "Created preference settings that allow users to customize their workout routines and dietary recommendations according to their individual needs and lifestyle.",
+  //         "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
+  //         "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
+  //         "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
+  //         "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience.",
+  //       ],
+  //     },
+  //   ],
 
-    // Engineering
-    challenges: [
-      {
-        challenge:
-          "Build size was high due to unoptimized texture import settings and high-quality sprite assets.",
-        action:
-          "Optimized Unity texture import settings by configuring platform-specific Texture Overrides, using ASTC compression for Android and iOS, disabling unnecessary mipmaps, and selecting appropriate compression quality for sprite assets.",
-        result:
-          "Reduced build size and texture memory usage while maintaining visual quality.",
-      },
-    ],
+  //   // Engineering
+  //   challenges: [
+  //     {
+  //       challenge:
+  //         "Build size was high due to unoptimized texture import settings and high-quality sprite assets.",
+  //       action:
+  //         "Optimized Unity texture import settings by configuring platform-specific Texture Overrides, using ASTC compression for Android and iOS, disabling unnecessary mipmaps, and selecting appropriate compression quality for sprite assets.",
+  //       result:
+  //         "Reduced build size and texture memory usage while maintaining visual quality.",
+  //     },
+  //   ],
 
-    // Timeline
-    duration: {
-      start: "2024-09",
-      end: "2025-03",
-    },
-  },
+  //   // Timeline
+  //   duration: {
+  //     start: "2024-09",
+  //     end: "2025-03",
+  //   },
+  // },
 
-  // Project Galactic Adventure
-  {
-    slug: "project-galactic-adventure",
-    title: "Project Galactic Adventure",
-    subtitle: "A Space Simulation Game",
-    featured: false,
-    order: 8,
+  // // Project Galactic Adventure
+  // {
+  //   slug: "project-galactic-adventure",
+  //   title: "Project Galactic Adventure",
+  //   subtitle: "A Space Simulation Game",
+  //   featured: false,
+  //   order: 8,
 
-    status: "In Progress",
-    projectType: "Game",
+  //   status: "In Progress",
+  //   projectType: "Game",
 
-    thumbnail: "/images/projects/project-preview-placeholder.png",
-    cover: "/images/projects/project-preview-placeholder.png",
+  //   thumbnail: "/images/projects/project-preview-placeholder.png",
+  //   cover: "/images/projects/project-preview-placeholder.png",
 
-    overview:
-      "A City Builder and Colony Sim game about building and running your very own space station. Cater to civilians and outlaws alike, defend your station from hostile aliens and factions, and establish a radiant beacon in the vastness of the cosmos.",
+  //   overview:
+  //     "A City Builder and Colony Sim game about building and running your very own space station. Cater to civilians and outlaws alike, defend your station from hostile aliens and factions, and establish a radiant beacon in the vastness of the cosmos.",
 
-    // Classification
-    genres: ["Simulation"],
-    platforms: [{ name: "PC" }],
+  //   // Classification
+  //   genres: ["Simulation"],
+  //   platforms: [{ name: "PC" }],
 
-    // Technology
-    engine: "Unity 6000.0.63f1",
-    languages: ["C#"],
-    technologies: [
-      { name: "Cinemachine 3", category: "Package" },
-      { name: "ScriptableObjects", category: "Architecture" },
-      { name: "A* Pathfinding", category: "AI" },
-      { name: "Version Control System", category: "Collaboration" },
-    ],
+  //   // Technology
+  //   engine: "Unity 6000.0.63f1",
+  //   languages: ["C#"],
+  //   technologies: [
+  //     { name: "Cinemachine 3", category: "Package" },
+  //     { name: "ScriptableObjects", category: "Architecture" },
+  //     { name: "A* Pathfinding", category: "AI" },
+  //     { name: "Version Control System", category: "Collaboration" },
+  //   ],
 
-    // My Role
-    roles: ["Game Programmer Intern"],
-    teamSize: 4,
-    contributors: [
-      { name: "Gunaraj Poojary", role: "Game Programmer Intern" },
-    ],
-    contributions: [
-      {
-        category: "Game Programmer",
-        items: [
-          "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
-          "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
-          "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
-          "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
-          "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
-        ],
-      },
-    ],
+  //   // My Role
+  //   roles: ["Game Programmer Intern"],
+  //   teamSize: 4,
+  //   contributors: [
+  //     { name: "Gunaraj Poojary", role: "Game Programmer Intern" },
+  //   ],
+  //   contributions: [
+  //     {
+  //       category: "Game Programmer",
+  //       items: [
+  //         "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
+  //         "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
+  //         "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
+  //         "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
+  //         "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
+  //       ],
+  //     },
+  //   ],
 
-    // Engineering
-    challenges: [
-      {
-        challenge:
-          "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
-        action:
-          "Switched to StateMachine where each state uses different camera behaviours using composition and camera behaviour can be added or removed.",
-        result: "Adding and removing camera behaviour became easy.",
-      },
-    ],
+  //   // Engineering
+  //   challenges: [
+  //     {
+  //       challenge:
+  //         "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
+  //       action:
+  //         "Switched to StateMachine where each state uses different camera behaviours using composition and camera behaviour can be added or removed.",
+  //       result: "Adding and removing camera behaviour became easy.",
+  //     },
+  //   ],
 
-    // Timeline
-    duration: {
-      start: "2025-12",
-      end: "2026-01",
-    },
+  //   // Timeline
+  //   duration: {
+  //     start: "2025-12",
+  //     end: "2026-01",
+  //   },
 
-    lessonsLearned: [
-      "Learned how to collaborate with designers and QA Testers effectively.",
-    ],
-  },
+  //   lessonsLearned: [
+  //     "Learned how to collaborate with designers and QA Testers effectively.",
+  //   ],
+  // },
 ];

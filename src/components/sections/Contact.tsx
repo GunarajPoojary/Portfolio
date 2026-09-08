@@ -1,42 +1,27 @@
-import { author } from "@/data/author";
 import { SectionWrap } from "@/components/layout/SectionWrap";
+import { Pill } from "@/components/ui/Pill";
+import { author } from "@/data/author";
 
 export function Contact() {
   return (
-    <SectionWrap
-      id="contact"
-      label="Contact"
-      title="Let's Build Something"
-      headAlign="center"
-    >
+    <SectionWrap id="contact" label="Contact" title="Let's Build Something" headAlign="center">
       <div className="max-w-[560px] mx-auto text-center">
-        <h3 className="text-[1.3rem]">
-          Got a project, role, or idea to talk about?
-        </h3>
 
-        <p className="text-muted-ink mt-[0.6rem] mb-6 text-[0.9rem]">
-          I read every message — usually within a couple of days.
-        </p>
-
-        <a
-          href={`mailto:${author.email}`}
-          className="inline-block font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-ink text-paper transition-colors"
-        >
+        <span className="inline-block font-mono tracking-[0.03em] border-2 border-ink text-[0.82rem] px-[1.4rem] py-3 bg-ink text-paper">
           {author.email}
-        </a>
+        </span>
 
         <div className="flex gap-3 justify-center flex-wrap mt-6">
           {author.socials.map((social) => (
-            <a
+            <Pill
               key={social.label}
               href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              external
               aria-label={social.label}
-              className="px-4 py-2 border-2 border-ink font-mono text-sm transition-colors hover:bg-ink hover:text-paper"
+              className="px-4 py-2 text-sm tracking-normal"
             >
               {social.label}
-            </a>
+            </Pill>
           ))}
         </div>
       </div>

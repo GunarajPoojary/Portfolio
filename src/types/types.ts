@@ -1,9 +1,7 @@
 export interface Author {
   name: string;
   title: string;
-  /** Short punchy line used as the hero headline (h1). */
   tagline: string;
-  /** One or two sentences under the hero headline. */
   heroSubtitle: string;
   bio: string;
   avatar: string;
@@ -45,7 +43,6 @@ export type ProjectType =
   | "App";
 
 export interface Project {
-  // Identity
   slug: string;
   title: string;
   subtitle?: string;
@@ -53,11 +50,9 @@ export interface Project {
   featured: boolean;
   order: number;
 
-  // Status
   status: ProjectStatus;
   projectType: ProjectType;
 
-  // Visuals
   icon?: string;
   thumbnail: string;
   cover?: string;
@@ -65,47 +60,36 @@ export interface Project {
   screenshots?: Screenshot[];
   videos?: Video[];
 
-  // Overview
   overview: string;
   features?: string[];
 
-  // Classification
   genres?: string[];
   platforms: Platform[];
 
-  // Technology
   engine: string;
   languages: string[];
   technologies: Technology[];
   architecture?: Architecture;
 
-  // Team
   teamSize?: number;
   contributors?: Contributor[];
 
-  // My Role
   roles: string[];
   contributions: Contribution[];
 
-  // Engineering
   challenges?: Challenge[];
   lessonsLearned?: string[];
 
-  // Timeline
   duration?: Duration;
 
-  // Portfolio
   codeSamples?: CodeSample[];
 
-  // Editor Tools
   editorTools?: EditorTool[];
 
-  // Links
   links?: ProjectLinks;
 
   awards?: string[];
 
-  // Misc
   disclaimer?: string;
 }
 

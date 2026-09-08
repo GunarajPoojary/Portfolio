@@ -49,7 +49,6 @@ export default async function ProjectPage({ params }: Props) {
       <Navbar isHome={false} />
 
       <main id="top">
-        {/* Header + Team + Cover (no top divider — mirrors the design's first wrap) */}
         <div className="max-w-[1040px] mx-auto px-[var(--gap)]">
           <BackLink href="/#work">← Back to Work</BackLink>
           <ProjectHeader project={project} />
@@ -66,20 +65,14 @@ export default async function ProjectPage({ params }: Props) {
 
           <ProjectCover cover={project.cover} title={project.title} />
         </div>
-
-        {/* Overview */}
         <SectionWrap id="overview" label="Overview" title="What This Project Is">
           <ProjectOverview overview={project.overview} />
         </SectionWrap>
-
-        {/* Key Features */}
         {hasFeatures && (
           <SectionWrap id="features" label="Highlights" title="Key Features">
             <ProjectFeatureList features={project.features!} />
           </SectionWrap>
         )}
-
-        {/* Gallery */}
         {hasGallery && (
           <SectionWrap id="gallery" label="Gallery" title="Screenshots & Media">
             <ProjectGallery
@@ -88,25 +81,17 @@ export default async function ProjectPage({ params }: Props) {
             />
           </SectionWrap>
         )}
-
-        {/* Technology */}
         <SectionWrap id="technology" label="Details" title="Technology">
           <ProjectInfoGrid project={project} />
         </SectionWrap>
-
-        {/* My Contributions */}
         <SectionWrap id="role" label="My Role" title="Contributions">
           <ProjectContributions contributions={project.contributions} />
         </SectionWrap>
-
-        {/* Editor Tools */}
         {hasEditorTools && (
           <SectionWrap id="editor-tools" label="Tooling" title="Editor Tools">
             <ProjectEditorTools tools={project.editorTools!} />
           </SectionWrap>
         )}
-
-        {/* Code Samples */}
         {hasCodeSamples && (
           <SectionWrap id="code-samples" label="Portfolio" title="Code Samples">
             <div className="flex flex-col gap-6">
@@ -116,8 +101,6 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </SectionWrap>
         )}
-
-        {/* Engineering Challenges & Lessons */}
         {hasChallengesOrLessons && (
           <SectionWrap id="challenges" label="Engineering" title="Challenges & Lessons">
             <ProjectChallenges
@@ -126,15 +109,11 @@ export default async function ProjectPage({ params }: Props) {
             />
           </SectionWrap>
         )}
-
-        {/* Links */}
         {hasLinks && (
           <SectionWrap id="links" label="Resources" title="Links">
             <ProjectLinks links={project.links!} />
           </SectionWrap>
         )}
-
-        {/* Disclaimer */}
         {project.disclaimer && (
           <SectionWrap>
             <div className="border border-ink p-4 flex items-start gap-3 font-mono text-[0.8rem] text-muted-ink">

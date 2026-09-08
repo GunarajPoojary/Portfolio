@@ -1,4 +1,6 @@
 import type { Challenge } from "@/types";
+import { DividedList, DividedItem } from "@/components/ui/DividedList";
+import { DashList } from "@/components/ui/DashList";
 
 interface ProjectChallengesProps {
   challenges?: Challenge[];
@@ -16,45 +18,27 @@ function ChallengeRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function ProjectChallenges({
-  challenges,
-  lessonsLearned,
-}: ProjectChallengesProps) {
+export function ProjectChallenges({ challenges, lessonsLearned }: ProjectChallengesProps) {
   const validChallenges = challenges?.filter((c) => c.challenge.trim()) ?? [];
   const validLessons = lessonsLearned?.filter((l) => l.trim()) ?? [];
 
   if (validChallenges.length === 0 && validLessons.length === 0) return null;
 
   return (
-    <div className="flex flex-col divide-y divide-ink">
+    <DividedList>
       {validChallenges.map((challenge, i) => (
-        <div key={i} className="py-6 first:pt-0 last:pb-0">
+        <DividedItem key={i}>
           <ChallengeRow label="Challenge" value={challenge.challenge} />
-          {challenge.action && (
-            <ChallengeRow label="Action" value={challenge.action} />
-          )}
-          {challenge.result && (
-            <ChallengeRow label="Result" value={challenge.result} />
-          )}
-        </div>
+          {challenge.action && <ChallengeRow label="Action" value={challenge.action} />}
+          {challenge.result && <ChallengeRow label="Result" value={challenge.result} />}
+        </DividedItem>
       ))}
 
       {validLessons.length > 0 && (
-        <div className="py-6 first:pt-0 last:pb-0">
-          <h4 className="text-[0.95rem] mb-3">Lessons Learned</h4>
-          <ul className="flex flex-col gap-3 list-none m-0 p-0">
-            {validLessons.map((lesson, i) => (
-              <li
-                key={i}
-                className="relative pl-6 text-[0.9rem] text-muted-ink"
-              >
-                <span className="absolute left-0 text-ink">—</span>
-                {lesson}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <DividedItem title="Lessons Learned">
+          <DashList items={validLessons} />
+        </DividedItem>
       )}
-    </div>
+    </DividedList>
   );
 }

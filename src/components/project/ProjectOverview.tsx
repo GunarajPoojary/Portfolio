@@ -1,3 +1,5 @@
+import { DashList } from "@/components/ui/DashList";
+
 interface ProjectOverviewProps {
   overview: string;
 }
@@ -11,14 +13,5 @@ interface ProjectFeatureListProps {
 }
 
 export function ProjectFeatureList({ features }: ProjectFeatureListProps) {
-  return (
-    <ul className="flex flex-col gap-3 list-none m-0 p-0">
-      {features.map((feature, i) => (
-        <li key={i} className="relative pl-6 text-[0.9rem] text-muted-ink">
-          <span className="absolute left-0 text-ink">—</span>
-          {feature}
-        </li>
-      ))}
-    </ul>
-  );
+  return <DashList items={features} />;
 }

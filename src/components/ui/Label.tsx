@@ -5,10 +5,9 @@ interface LabelProps {
   className?: string;
 }
 
-/** Small uppercase monospace overline used above headings throughout the site. */
 export function Label({ children, className }: LabelProps) {
   return (
-    <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted-ink">
+    <span className={cn("font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted-ink", className)}>
       {children}
     </span>
   );

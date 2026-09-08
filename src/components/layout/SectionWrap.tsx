@@ -6,9 +6,7 @@ interface SectionWrapProps {
   label?: string;
   title?: string;
   description?: string;
-  /** The first section on a page skips the top divider (the header already has one). */
   noTopBorder?: boolean;
-  /** Let the top divider stretch full-bleed instead of stopping at the content column (e.g. Hero -> Projects). */
   fullWidthBorder?: boolean;
   headAlign?: "left" | "center";
   className?: string;
