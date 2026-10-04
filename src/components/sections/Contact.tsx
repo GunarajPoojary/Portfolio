@@ -1,29 +1,29 @@
-import { SectionWrap } from "@/components/layout/SectionWrap";
-import { Pill } from "@/components/ui/Pill";
 import { author } from "@/data/author";
+import { SectionWrap } from "@/components/layout/SectionWrap";
 
 export function Contact() {
   return (
-    <SectionWrap id="contact" label="Contact" title="Let's Build Something" headAlign="center">
-      <div className="max-w-[560px] mx-auto text-center">
+    <SectionWrap id="contact" title="Contact" icon="mail" className="contact">
+      <p className="lead">Let&rsquo;s build something.</p>
 
-        <span className="inline-block font-mono tracking-[0.03em] border-2 border-ink text-[0.82rem] px-[1.4rem] py-3 bg-ink text-paper">
+      <div className="em">
+        <a className="email mono" href={`mailto:${author.email}`}>
           {author.email}
-        </span>
+        </a>
+      </div>
 
-        <div className="flex gap-3 justify-center flex-wrap mt-6">
-          {author.socials.map((social) => (
-            <Pill
-              key={social.label}
-              href={social.href}
-              external
-              aria-label={social.label}
-              className="px-4 py-2 text-sm tracking-normal"
-            >
-              {social.label}
-            </Pill>
-          ))}
-        </div>
+      <div className="sl mono">
+        {author.socials.map((social) => (
+          <a
+            key={social.label}
+            className="sk ink"
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {social.label}
+          </a>
+        ))}
       </div>
     </SectionWrap>
   );

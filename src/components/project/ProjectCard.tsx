@@ -4,10 +4,9 @@ import { Tag } from "@/components/ui/Tag";
 
 interface ProjectCardProps {
   project: Project;
-  hidden?: boolean;
 }
 
-export function ProjectCard({ project, hidden = false }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const tags = [
     project.engine,
     project.languages[0],
@@ -15,32 +14,22 @@ export function ProjectCard({ project, hidden = false }: ProjectCardProps) {
   ].filter(Boolean);
 
   return (
-    <article className={`flex flex-col gap-3 ${hidden ? "hidden" : ""}`}>
-      <div className="w-full aspect-video border border-ink overflow-hidden bg-ink/[0.04] flex items-center justify-center">
-        <img
-          src={project.thumbnail}
-          alt={project.title}
-          className="w-full h-full object-contain"
-        />
+    <article className="card">
+      <div className="shot thumb sk">
+        <img src={project.thumbnail} alt={project.title} />
       </div>
 
-      <h3 className="text-[1.1rem]">{project.title}</h3>
+      <h3>{project.title}</h3>
+      <p className="over">{project.subtitle ?? project.overview}</p>
 
-      <p className="text-[0.85rem] text-muted-ink grow">
-        {project.subtitle ?? project.overview}
-      </p>
-
-      <div className="flex flex-wrap gap-1.5">
+      <div className="pills">
         {tags.map((tag) => (
           <Tag key={tag}>{tag}</Tag>
         ))}
       </div>
 
-      <Link
-        href={`/projects/${project.slug}`}
-        className="self-start font-mono text-[0.78rem] border-b-2 border-ink pb-px"
-      >
-        View Detail →
+      <Link href={`/projects/${project.slug}`} className="more sk ink">
+        View project
       </Link>
     </article>
   );

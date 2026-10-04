@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { author } from "@/data/author";
 import { getProjectBySlug, getProjects } from "@/lib/projects";
-import { Label } from "@/components/ui/Label";
 import { Navbar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
 import { BackLink } from "@/components/layout/BackLink";
@@ -28,6 +29,16 @@ export async function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) return {};
+  return {
+    title: `${project.title} – ${author.name}`,
+    description: project.subtitle ?? project.overview,
+  };
+}
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
@@ -46,97 +57,88 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <Navbar isHome={false} />
+      <div className="wrap">
+        <Navbar isHome={false} />
 
-      <main id="top">
-        <div className="max-w-[1040px] mx-auto px-[var(--gap)]">
-          <BackLink href="/#work">← Back to Work</BackLink>
+        <main className="pv" id="top">
+          <BackLink href="/#projects">Back to projects</BackLink>
+
           <ProjectHeader project={project} />
 
           {project.contributors && project.contributors.length > 0 && (
-            <div className="pb-10">
-              <Label>Credits</Label>
-              <h2 className="mt-1.5 mb-[0.9rem] text-[clamp(1.5rem,3.5vw,2rem)]">
-                Team
-              </h2>
+            <>
+              <h4>Team</h4>
               <ProjectTeam contributors={project.contributors} />
-            </div>
+            </>
           )}
 
           <ProjectCover cover={project.cover} title={project.title} />
-        </div>
-        <SectionWrap id="overview" label="Overview" title="What This Project Is">
-          <ProjectOverview overview={project.overview} />
-        </SectionWrap>
-        {hasFeatures && (
-          <SectionWrap id="features" label="Highlights" title="Key Features">
-            <ProjectFeatureList features={project.features!} />
-          </SectionWrap>
-        )}
-        {hasGallery && (
-          <SectionWrap id="gallery" label="Gallery" title="Screenshots & Media">
-            <ProjectGallery
-              screenshots={project.screenshots}
-              videos={project.videos}
-            />
-          </SectionWrap>
-        )}
-        <SectionWrap id="technology" label="Details" title="Technology">
-          <ProjectInfoGrid project={project} />
-        </SectionWrap>
-        <SectionWrap id="role" label="My Role" title="Contributions">
-          <ProjectContributions contributions={project.contributions} />
-        </SectionWrap>
-        {hasEditorTools && (
-          <SectionWrap id="editor-tools" label="Tooling" title="Editor Tools">
-            <ProjectEditorTools tools={project.editorTools!} />
-          </SectionWrap>
-        )}
-        {hasCodeSamples && (
-          <SectionWrap id="code-samples" label="Portfolio" title="Code Samples">
-            <div className="flex flex-col gap-6">
-              {project.codeSamples!.map((sample) => (
-                <CodeSampleBlock key={sample.title} sample={sample} />
-              ))}
-            </div>
-          </SectionWrap>
-        )}
-        {hasChallengesOrLessons && (
-          <SectionWrap id="challenges" label="Engineering" title="Challenges & Lessons">
-            <ProjectChallenges
-              challenges={project.challenges}
-              lessonsLearned={project.lessonsLearned}
-            />
-          </SectionWrap>
-        )}
-        {hasLinks && (
-          <SectionWrap id="links" label="Resources" title="Links">
-            <ProjectLinks links={project.links!} />
-          </SectionWrap>
-        )}
-        {project.disclaimer && (
-          <SectionWrap>
-            <div className="border border-ink p-4 flex items-start gap-3 font-mono text-[0.8rem] text-muted-ink">
-              <svg
-                aria-hidden
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-4 h-4 shrink-0 mt-[0.15rem]"
-              >
-                <path d="M12 9v4" />
-                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
-                <path d="M12 17h.01" />
-              </svg>
-              <span>{project.disclaimer}</span>
-            </div>
-          </SectionWrap>
-        )}
-      </main>
 
+          <SectionWrap id="overview" title="What this project is">
+            <ProjectOverview overview={project.overview} />
+          </SectionWrap>
+
+          {hasFeatures && (
+            <SectionWrap id="features" title="Key features">
+              <ProjectFeatureList features={project.features!} />
+            </SectionWrap>
+          )}
+
+          {hasGallery && (
+            <SectionWrap id="gallery" title="Screenshots and media">
+              <ProjectGallery
+                screenshots={project.screenshots}
+                videos={project.videos}
+              />
+            </SectionWrap>
+          )}
+
+          <SectionWrap id="technology" title="Technology">
+            <ProjectInfoGrid project={project} />
+          </SectionWrap>
+
+          <SectionWrap id="role" title="Contributions">
+            <ProjectContributions contributions={project.contributions} />
+          </SectionWrap>
+
+          {hasEditorTools && (
+            <SectionWrap id="editor-tools" title="Editor tools">
+              <ProjectEditorTools tools={project.editorTools!} />
+            </SectionWrap>
+          )}
+
+          {hasCodeSamples && (
+            <SectionWrap id="code-samples" title="Code samples">
+              <div className="stack">
+                {project.codeSamples!.map((sample) => (
+                  <CodeSampleBlock key={sample.title} sample={sample} />
+                ))}
+              </div>
+            </SectionWrap>
+          )}
+
+          {hasChallengesOrLessons && (
+            <SectionWrap id="challenges" title="Challenges and lessons">
+              <ProjectChallenges
+                challenges={project.challenges}
+                lessonsLearned={project.lessonsLearned}
+              />
+            </SectionWrap>
+          )}
+
+          {hasLinks && (
+            <SectionWrap id="links" title="Links">
+              <ProjectLinks links={project.links!} />
+            </SectionWrap>
+          )}
+
+          {project.disclaimer && (
+            <SectionWrap>
+              <div className="note sk hach">{project.disclaimer}</div>
+            </SectionWrap>
+          )}
+        </main>
+      </div>
       <Footer />
     </>
   );

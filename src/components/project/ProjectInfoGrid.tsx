@@ -1,50 +1,45 @@
 import type { Project } from "@/types";
 import { Tag } from "@/components/ui/Tag";
 
-interface ProjectInfoGridProps {
-  project: Project;
-}
+export function ProjectInfoGrid({ project }: { project: Project }) {
+  const arch = project.architecture;
+  const hasArch = !!arch && ((arch.principles?.length ?? 0) + (arch.patterns?.length ?? 0) > 0);
 
-interface InfoBoxProps {
-  title: string;
-  children: React.ReactNode;
-}
-
-function InfoBox({ title, children }: InfoBoxProps) {
   return (
-    <div>
-      <h4 className="text-[0.95rem] mb-[0.9rem]">{title}</h4>
-      {children}
-    </div>
-  );
-}
-
-export function ProjectInfoGrid({ project }: ProjectInfoGridProps) {
-  return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8">
-      <InfoBox title="Technology">
-        <div className="flex flex-wrap gap-[0.4rem]">
-          <Tag>{project.engine}</Tag>
-          {project.languages.map((lang) => (
-            <Tag key={lang}>{lang}</Tag>
+    <div className={hasArch ? "cols" : undefined}>
+      <div>
+        <h4>Stack</h4>
+        <div className="chips">
+          <Tag bold>{project.engine}</Tag>
+          {project.languages.map((l) => (
+            <Tag bold key={l}>
+              {l}
+            </Tag>
           ))}
-          {project.technologies.map((tech) => (
-            <Tag key={tech.name}>{tech.name}</Tag>
+          {project.technologies.map((t) => (
+            <Tag bold key={t.name}>
+              {t.name}
+            </Tag>
           ))}
         </div>
-      </InfoBox>
+      </div>
 
-      {project.architecture && (
-        <InfoBox title="Architecture">
-          <div className="flex flex-wrap gap-[0.4rem]">
-            {project.architecture.principles?.map((p) => (
-              <Tag key={p}>{p}</Tag>
+      {hasArch && arch && (
+        <div>
+          <h4>Architecture</h4>
+          <div className="chips">
+            {arch.principles?.map((p) => (
+              <Tag bold key={p}>
+                {p}
+              </Tag>
             ))}
-            {project.architecture.patterns?.map((p) => (
-              <Tag key={p}>{p}</Tag>
+            {arch.patterns?.map((p) => (
+              <Tag bold key={p}>
+                {p}
+              </Tag>
             ))}
           </div>
-        </InfoBox>
+        </div>
       )}
     </div>
   );

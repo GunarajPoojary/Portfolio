@@ -1,35 +1,24 @@
 import type { Contributor } from "@/types";
-import { Tag } from "@/components/ui/Tag";
 
-interface ProjectTeamProps {
-  contributors: Contributor[];
-}
-
-export function ProjectTeam({ contributors }: ProjectTeamProps) {
+export function ProjectTeam({ contributors }: { contributors: Contributor[] }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {contributors.map((contributor, i) => {
-        const content = (
-          <>
-            <span>{contributor.name}</span>
-            <span className="text-muted-ink"> · {contributor.role}</span>
-          </>
-        );
-
-        return contributor.website ? (
+    <div className="chips">
+      {contributors.map((c, i) => {
+        const label = `${c.name} · ${c.role}`;
+        return c.website ? (
           <a
             key={i}
-            href={contributor.website}
+            className="tag"
+            href={c.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:bg-ink hover:text-paper transition-colors"
           >
-            <Tag bold>{content}</Tag>
+            {label}
           </a>
         ) : (
-          <Tag bold key={i}>
-            {content}
-          </Tag>
+          <span key={i} className="tag">
+            {label}
+          </span>
         );
       })}
     </div>

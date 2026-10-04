@@ -5,7 +5,8 @@ let highlighterPromise: ReturnType<typeof createHighlighter> | null = null;
 function getHighlighter() {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
-      themes: ["github-dark"],
+      // Light theme to match the paper-and-ink design.
+      themes: ["github-light"],
       langs: ["csharp", "typescript", "javascript"],
     });
   }
@@ -16,6 +17,6 @@ export async function highlight(code: string, lang: string = "csharp"): Promise<
   const highlighter = await getHighlighter();
   return highlighter.codeToHtml(code, {
     lang,
-    theme: "github-dark",
+    theme: "github-light",
   });
 }

@@ -1,66 +1,43 @@
-import { Label } from "@/components/ui/Label";
 import { cn } from "@/lib/utils";
+
+/** Hand-drawn doodle shown next to a section heading (symbols live in SketchDefs). */
+const ICONS = {
+  ctrl: { viewBox: "-6 0 112 64", id: "ctrl" },
+  bag: { viewBox: "0 0 80 64", id: "bag" },
+  face: { viewBox: "0 0 80 70", id: "face" },
+  mail: { viewBox: "0 0 80 60", id: "mail" },
+} as const;
 
 interface SectionWrapProps {
   id?: string;
-  label?: string;
   title?: string;
-  description?: string;
-  noTopBorder?: boolean;
-  fullWidthBorder?: boolean;
-  headAlign?: "left" | "center";
+  icon?: keyof typeof ICONS;
   className?: string;
   children: React.ReactNode;
 }
 
 export function SectionWrap({
   id,
-  label,
   title,
-  description,
-  noTopBorder = false,
-  fullWidthBorder = false,
-  headAlign = "left",
+  icon,
   className,
   children,
 }: SectionWrapProps) {
+  const ico = icon ? ICONS[icon] : null;
+
   return (
-    <section
-      id={id}
-      className={cn(
-        "pb-14",
-        !noTopBorder && fullWidthBorder && "border-t-2 border-ink"
+    <section id={id} className={cn(className)}>
+      {title && (
+        <h2>
+          {title}
+          {ico && (
+            <svg className="ico" viewBox={ico.viewBox} aria-hidden="true">
+              <use href={`#${ico.id}`} />
+            </svg>
+          )}
+        </h2>
       )}
-    >
-      <div
-        className={cn(
-          "max-w-[1040px] mx-auto px-[var(--gap)] pt-14",
-          !noTopBorder && !fullWidthBorder && "border-t-2 border-ink",
-          className
-        )}
-      >
-        {(label || title || description) && (
-          <div
-            className={cn(
-              "mb-9",
-              headAlign === "center" && "text-center mx-auto"
-            )}
-          >
-            {label && <Label>{label}</Label>}
-            {title && (
-              <h2 className="mt-1.5 text-[clamp(1.5rem,3.5vw,2rem)]">
-                {title}
-              </h2>
-            )}
-            {description && (
-              <p className="mt-2 max-w-[480px] text-[0.92rem] text-muted-ink">
-                {description}
-              </p>
-            )}
-          </div>
-        )}
-        {children}
-      </div>
+      {children}
     </section>
   );
 }

@@ -1,0 +1,12 @@
+// ADD this to the bottom of types/types.ts
+
+export interface Experience {
+  role: string;
+  company: string;
+  /** Free text, e.g. "2024 – Present" */
+  period: string;
+  /** Marks the filled dot on the timeline (your current job). */
+  current?: boolean;
+  highlights: string[];
+  tags: string[];
+}

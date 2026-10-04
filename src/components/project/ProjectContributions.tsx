@@ -1,19 +1,22 @@
 import type { Contribution } from "@/types";
-import { DividedList, DividedItem } from "@/components/ui/DividedList";
-import { DashList } from "@/components/ui/DashList";
 
-interface ProjectContributionsProps {
+export function ProjectContributions({
+  contributions,
+}: {
   contributions: Contribution[];
-}
-
-export function ProjectContributions({ contributions }: ProjectContributionsProps) {
+}) {
   return (
-    <DividedList>
-      {contributions.map((contribution) => (
-        <DividedItem key={contribution.category} title={contribution.category}>
-          <DashList items={contribution.items} />
-        </DividedItem>
+    <div>
+      {contributions.map((c) => (
+        <div key={c.category} className="contrib">
+          <h4>{c.category}</h4>
+          <ul className="dl">
+            {c.items.map((item, i) => (
+              <li key={i}>{item}</li>
+            ))}
+          </ul>
+        </div>
       ))}
-    </DividedList>
+    </div>
   );
 }

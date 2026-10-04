@@ -1,27 +1,29 @@
 import type { ProjectLinks as ProjectLinksType } from "@/types";
-import { Pill } from "@/components/ui/Pill";
 
-interface ProjectLinksProps {
-  links: ProjectLinksType;
-}
-
-export function ProjectLinks({ links }: ProjectLinksProps) {
-  const items = [
-    { href: links.repository?.github, label: "Repository" },
-    { href: links.repository?.sourceCode, label: "Source Code" },
-    { href: links.playable?.itch, label: "Play on itch.io" },
-    { href: links.playable?.steam, label: "Play on Steam" },
-    { href: links.playable?.googlePlay, label: "Google Play" },
-    { href: links.playable?.appStore, label: "App Store" },
-    { href: links.playable?.website, label: "Play / Website" },
-  ].filter((item): item is { href: string; label: string } => !!item.href);
+export function ProjectLinks({ links }: { links: ProjectLinksType }) {
+  const items: { label: string; href?: string }[] = [
+    { label: "Repository", href: links.repository?.github },
+    { label: "Source code", href: links.repository?.sourceCode },
+    { label: "Play on itch.io", href: links.playable?.itch },
+    { label: "Play on Steam", href: links.playable?.steam },
+    { label: "Google Play", href: links.playable?.googlePlay },
+    { label: "App Store", href: links.playable?.appStore },
+    { label: "Play / Website", href: links.playable?.website },
+  ];
+  const present = items.filter((i): i is { label: string; href: string } => !!i.href);
 
   return (
-    <div className="flex flex-wrap gap-[0.9rem]">
-      {items.map((item) => (
-        <Pill key={item.label} href={item.href} external>
+    <div className="lk">
+      {present.map((item, i) => (
+        <a
+          key={item.label}
+          className={`sk${i === 0 ? " ink" : ""}`}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           {item.label}
-        </Pill>
+        </a>
       ))}
     </div>
   );
