@@ -1,6 +1,7 @@
-import Link from "next/link";
+import { NavLinks } from "@/components/layout/NavLinks";
 import { author } from "@/data/author";
 import { experience } from "@/data/experience";
+import Link from "next/link";
 
 interface NavbarProps {
   /** Pass false on pages other than the homepage so links become `/#section`. */
@@ -8,7 +9,13 @@ interface NavbarProps {
 }
 
 export function Navbar({ isHome = true }: NavbarProps) {
-  const hrefFor = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`);
+  const links = [
+    { label: "Projects", hash: "projects" },
+    ...(experience.length > 0
+      ? [{ label: "Experience", hash: "experience" }]
+      : []),
+    { label: "Bio", hash: "bio" },
+  ];
 
   return (
     <nav className="bar">
@@ -16,29 +23,17 @@ export function Navbar({ isHome = true }: NavbarProps) {
         {author.name}
       </Link>
 
-      <div className="links">
-        <Link className="sk" href={hrefFor("projects")}>
-          Projects
-        </Link>
-        {experience.length > 0 && (
-          <Link className="sk" href={hrefFor("experience")}>
-            Experience
-          </Link>
-        )}
-        <Link className="sk" href={hrefFor("bio")}>
-          Bio
-        </Link>
-        <Link className="sk ink" href={hrefFor("contact")}>
-          Contact
-        </Link>
-      </div>
+      <NavLinks links={links} isHome={isHome} />
 
       <a
-        className="resume sk"
+        className="resume sk ink"
         href={encodeURI(author.resumeUrl)}
         download
         aria-label="Download resume (PDF)"
       >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12M7 10.5l5 5 5-5M4 20h16" />
+        </svg>
         Resume
       </a>
     </nav>

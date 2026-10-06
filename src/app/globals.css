@@ -42,7 +42,6 @@ a.sk{text-decoration:none}
 
 /* rules and underlines */
 section:before,.bar:after,footer .zig{background:var(--zig);height:3px;opacity:.85}
-h1 .u:after,h2:after{content:"";position:absolute;left:0;height:14px;background:var(--ink);-webkit-mask:var(--wave) repeat-x 0 0/24px 14px;mask:var(--wave) repeat-x 0 0/24px 14px}
 .dbl:after,.card>h3:after{content:"";position:absolute;left:-4px;right:-6px;bottom:-8px;height:14px;background:var(--ink);-webkit-mask:var(--dbl) no-repeat 0 0/100% 100%;mask:var(--dbl) no-repeat 0 0/100% 100%}
 
 /* nav */
@@ -57,11 +56,9 @@ h1 .u:after,h2:after{content:"";position:absolute;left:0;height:14px;background:
 .resume{justify-self:end}
 
 /* hero */
-.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:70vh;padding:50px 0 90px}
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:calc(100vh - 100px);min-height:calc(100svh - 100px);padding:50px 0 90px}
 .hero h1{max-width:18ch}
 h1{font-size:clamp(48px,7.6vw,108px);line-height:1.02;letter-spacing:-.01em}
-h1 .u{position:relative;display:inline-block}
-h1 .u:after{right:0;bottom:-8px}
 .hero p{max-width:34ch;margin:34px auto 0;font-size:26px;color:var(--soft)}
 
 /* line art (hero doodle, card thumbnails, system diagrams); --sw = stroke width */
@@ -85,7 +82,6 @@ h1 .u:after{right:0;bottom:-8px}
 section{padding:0 0 var(--sec-gap)}
 section:before{content:"";display:block;margin:0 0 84px}
 h2{display:inline-block;position:relative;font-size:clamp(46px,7vw,86px);line-height:1;margin-bottom:56px}
-h2:after{right:-18px;bottom:-14px}
 
 /* projects */
 .filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 36px}
@@ -98,7 +94,7 @@ h2:after{right:-18px;bottom:-14px}
 .card .shot{aspect-ratio:8/5}
 .card .shot svg{height:100%}
 .card>h3{font-size:var(--h3);line-height:1.1;margin:22px 0 8px;position:relative;display:table;padding-bottom:6px}
-.card .over{font-size:var(--fs-base);line-height:1.35;margin:0 0 16px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .over{font-size:var(--fs-base);line-height:1.35;margin:0 0 16px;color:var(--soft);}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .pill,.tag{display:inline-block;padding:5px 15px;border-radius:999px;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:400 18px/1.2 var(--hd);cursor:default}
 .more{background:none;border:0}
@@ -128,7 +124,8 @@ h2:after{right:-18px;bottom:-14px}
 .me strong{font:700 var(--h3)/1.1 var(--hd)}
 .me figcaption span{font-size:var(--fs-base);color:var(--soft)}
 .abt p{margin:0 0 14px;font-size:24px;line-height:1.45;max-width:56ch}
-.sh{font-size:var(--h3);margin:22px 0 4px;padding-top:16px;border-top:3px dashed var(--ink)}
+.sh{font-size:var(--h3);margin:22px 0 4px}
+.sh:before{content:"";display:block;height:3px;margin:0 0 16px;background:var(--zig);opacity:.85}
 .sg{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;align-items:start;margin-top:10px}
 .sg h4{margin:0;padding-top:8px;font:700 var(--fs-md)/1.2 var(--hd);color:var(--soft)}
 .sg .pills{margin:0}
@@ -158,7 +155,10 @@ footer a:hover{text-decoration:underline wavy}
 /* project page */
 .pv{padding-bottom:20px}
 .back{display:inline-block;margin:44px 0 36px;font:700 22px/1 var(--hd);text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:6px}
-.back:hover{border-bottom-style:dashed}
+.back:focus-visible{
+  outline:none;
+  background:linear-gradient(transparent 55%, color-mix(in srgb,var(--ink) 22%,transparent) 55%);
+}
 .pv h1{font-size:clamp(42px,6.4vw,84px);margin:0 0 18px}
 .pv .sub{max-width:52ch;margin:0 0 26px;font-size:26px;color:var(--soft)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
@@ -232,3 +232,78 @@ a.email:hover{text-decoration:underline wavy}
 .pv .code-scroll .shiki code{font:inherit}
 .pv .cs>p{margin:0 0 18px;font-size:22px;color:var(--soft)}
 @media(max-width:520px){.pv .row{grid-template-columns:1fr;gap:2px}}
+
+/* footer contact icons */
+footer .frow{align-items:center}
+.soc{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+/* resume download button */
+.resume{display:inline-flex;align-items:center;gap:10px}
+.resume svg:not(.rg){width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.resume:hover svg:not(.rg){transform:translateY(2px)}
+
+/* footer icons */
+.soc svg:not(.rg){display:block;width:26px;height:26px}
+
+
+/* sticky navbar */
+.bar{position:sticky;top:0;z-index:50;isolation:isolate;padding:14px 0 18px}
+.bar:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--bg);z-index:-1}
+
+/* stop anchor links (Projects, Experience, Bio) from landing under the sticky bar */
+html{scroll-padding-top:150px}
+@media(max-width:700px){html{scroll-padding-top:210px}}
+/* hero fills the whole screen below the navbar, so the divider never peeks in */
+.hero{min-height:100vh;min-height:100svh;padding:50px 0 150px}
+@media(max-width:700px){
+  .hero{padding-bottom:230px}
+}
+
+/* footer icon buttons */
+footer .soc a{position:relative;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;text-decoration:none}
+
+/* the hand-drawn box fills the whole button */
+footer .soc a > svg.rg{position:absolute;left:0;top:0;width:100%!important;height:100%!important}
+
+/* only the icon is 26px */
+footer .soc a > svg:not(.rg){display:block;width:26px;height:26px;position:relative}
+
+footer .soc a:after{display:none}
+footer .soc a:hover{text-decoration:none}
+
+/* project cards: pills + button pinned to the bottom */
+.grid{align-items:stretch}
+.grid > .card{display:flex!important;flex-direction:column!important;height:100%}
+.grid > .card > h3{align-self:flex-start}
+.grid > .card > .over{flex:1 1 auto}
+.grid > .card > .pills{margin-top:auto!important}
+.grid > .card > .more{align-self:flex-start}
+
+
+/* ------------------------------------------------------------------
+   Project categories: "Proud of", Professional, Game jams, Learning
+   ------------------------------------------------------------------ */
+.sechint{display:block;margin:-30px 0 36px;font-weight:500;color:var(--soft)}
+.pill.solid{background:var(--ink);color:var(--card)}
+.pill.lost{background:transparent;border:2px dashed var(--ink)}
+.allwrap.after{margin-top:0;padding-bottom:60px}
+
+/* professional cards reuse the .job look from Experience */
+.pro{display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-bottom:8px}
+.pro .job{display:flex;flex-direction:column;gap:2px}
+.pro .job:after{display:none}
+.pro .job .jh h3{font-size:30px}
+.pro .job .pills.top{margin:0 0 10px}
+.pro .job .pills:not(.top){margin-top:auto;padding-top:6px}
+.pro .job .more{align-self:flex-start;margin-top:18px}
+
+/* compact rows for game jams and learning projects */
+.alist{padding:6px 28px}
+.arow{display:grid;grid-template-columns:1.1fr 2fr auto;gap:8px 24px;align-items:center;padding:18px 0}
+.arow+.arow{border-top:3px dashed var(--ink)}
+.arow h3{font-size:26px}
+.arow h3 .pill{margin-left:8px;vertical-align:middle;font-size:15px}
+.arow p{margin:0;font-size:20px;line-height:1.35;color:var(--soft)}
+.arow .end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end}
+.arow .end a.sk{padding:8px 16px;font-size:18px}
+h3.sh.agroup{margin:34px 0 14px}
+@media(max-width:860px){.pro{grid-template-columns:1fr}.arow{grid-template-columns:1fr}.arow .end{justify-content:flex-start}}

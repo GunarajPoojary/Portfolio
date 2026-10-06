@@ -50,6 +50,15 @@ export interface Project {
   featured: boolean;
   order: number;
 
+  /** Which group the project belongs to in the full list. */
+  category: ProjectCategory;
+  /** One sentence shown in the full list. */
+  summary?: string;
+  /** Up to three short bullets for Professional cards. */
+  highlights?: string[];
+  /** Project files are lost; only a build remains. */
+  sourceLost?: boolean;
+
   status: ProjectStatus;
   projectType: ProjectType;
 
@@ -186,5 +195,40 @@ export interface ProjectLinks {
     googlePlay?: string;
     appStore?: string;
     website?: string;
+    webgl?: string;
   };
 }
+
+export type ProjectCategory = "Professional" | "Game jam" | "Learning";
+
+/** Small project without a detail page (no screenshots, often no source). */
+export interface ArchiveProject {
+  slug: string;
+  title: string;
+  summary: string;
+  category: ProjectCategory;
+  /** "YYYY-MM-DD" or "YYYY-MM" */
+  date: string;
+  /** Repository URL, when the source still exists. */
+  github?: string;
+  /** Browser (WebGL) build. */
+  webgl?: string;
+  /** True when the project files are gone and only a build remains. */
+  sourceLost?: boolean;
+}
+
+/** One row in the "Browse all projects" lists, built from Project or ArchiveProject. */
+export interface ListItem {
+  key: string;
+  title: string;
+  summary: string;
+  category: ProjectCategory;
+  /** "YYYY-MM-DD" used for sorting and for the year headings. */
+  sortDate: string;
+  period: string;
+  featured: boolean;
+  sourceLost: boolean;
+  detailHref?: string;
+  links: { label: string; href: string }[];
+}
+

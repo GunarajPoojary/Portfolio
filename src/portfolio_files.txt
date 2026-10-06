@@ -3,235 +3,358 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Virgil (hand-drawn font, SIL OFL) lives in /public/fonts/Virgil.woff2 */
+@font-face{font-family:Virgil;src:url(/fonts/Virgil.woff2) format("woff2");font-display:swap}
 
-/* ---------- Design tokens (from Target design) ---------- */
-:root {
-  --paper: #3a3a38;
-  --ink: #f5f5f0;
-  --muted: #adada6;
-  --gap: clamp(1.25rem, 4vw, 2.5rem);
+:root{--dbl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M2 5 C40 2 80 7 120 4 S180 3 198 5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M4 15 C45 18 85 12 125 16 S175 14 196 16' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");--bg:#baa9db;--ink:#15171a;--soft:#2c3036;--card:#f5f6f8;--y:#ffffff;--on-y:#14161a;--red:#15171a;
+--hach:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--ink) 50%,transparent) 0 2px,transparent 2px 10px);
+--dots:radial-gradient(color-mix(in srgb,var(--ink) 60%,transparent) 1.8px,transparent 2.4px) 0 0/11px 11px;
+--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M0 7Q6 0 12 7T24 7' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E");
+--arr:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.6 12.8C6.8 11.3 12.1 13 20.8 11.6M14.1 5C16.6 7.5 18.7 9.7 21.2 11.9C18.7 14.2 16.6 16.5 14 19.1' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+--zig:repeating-linear-gradient(90deg,var(--ink) 0 14px,transparent 14px 24px);
+--hd:Virgil,var(--font-kalam,Kalam),"Comic Sans MS",cursive;
+--mono:var(--font-jb,"JetBrains Mono"),ui-monospace,monospace;
+color-scheme:light;--fs-md:20px;--fs-base:22px;--h3:32px;--btn-fs:20px;--btn-pad:14px 24px;--sec-gap:90px;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;font-synthesis:none}
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 22px/1.5 Virgil,var(--font-patrick,"Patrick Hand"),system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{margin:0;font-family:var(--hd);font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px dashed var(--red);outline-offset:4px}
+.mono{font-family:var(--hd);font-weight:500}
+
+/* sketchy box: rough border and fill drawn on a pseudo-element so text stays crisp (rough.js redraws it when JS runs) */
+.sk,.f{position:relative;isolation:isolate}
+.sk:before,.f:before{content:"";position:absolute;inset:0;z-index:-1;border:3px solid var(--ink);background:var(--card);filter:url(#rough)}
+.sk.hach:before{background:var(--hach),var(--card)}
+.sk.dots:before{background:var(--dots),var(--card)}
+.sk.ink{color:var(--card)}
+.sk.ink:before{background:var(--ink)}
+.rg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;z-index:-1;pointer-events:none}
+html.rj .sk:before,html.rj .f:before{display:none}
+/* clickable = pointer + hard shadow; static boxes stay flat */
+:is(a.sk,button.sk,button.f){cursor:pointer;filter:drop-shadow(3px 3px 0 var(--ink));transition:transform .1s,filter .1s}
+:is(a.sk,button.sk,button.f):hover{transform:translate(-1px,-1px);filter:drop-shadow(5px 5px 0 var(--ink))}
+:is(a.sk,button.sk,button.f):active{transform:translate(3px,3px);filter:drop-shadow(0 0 0 var(--ink))}
+a.sk{text-decoration:none}
+.links a:not(:last-child):hover:before,.resume:hover:before,.f:hover:not(.on):before{background:var(--hach)}
+
+/* rules and underlines */
+section:before,.bar:after,footer .zig{background:var(--zig);height:3px;opacity:.85}
+.dbl:after,.card>h3:after{content:"";position:absolute;left:-4px;right:-6px;bottom:-8px;height:14px;background:var(--ink);-webkit-mask:var(--dbl) no-repeat 0 0/100% 100%;mask:var(--dbl) no-repeat 0 0/100% 100%}
+
+/* nav */
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:26px 0 30px;position:relative}
+.bar .logo{justify-self:start}
+.bar .links{justify-self:center}
+.bar:after{content:"";position:absolute;bottom:0;left:50%;width:100vw;transform:translateX(-50%)}
+.logo{font:700 34px/1 var(--hd);padding:6px 0;transform:rotate(-1.5deg);cursor:default;user-select:none;position:relative;display:inline-block}
+.logo.dbl{padding-bottom:8px}
+.links{display:flex;gap:10px;align-items:center}
+.links a,.resume,.f,.more,.lk a,a[target=_blank]{font:700 var(--btn-fs)/1 var(--hd);padding:var(--btn-pad)}
+.resume{justify-self:end}
+
+/* hero */
+.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:calc(100vh - 100px);min-height:calc(100svh - 100px);padding:50px 0 90px}
+.hero h1{max-width:18ch}
+h1{font-size:clamp(48px,7.6vw,108px);line-height:1.02;letter-spacing:-.01em}
+.hero p{max-width:34ch;margin:34px auto 0;font-size:26px;color:var(--soft)}
+
+/* line art (hero doodle, card thumbnails, system diagrams); --sw = stroke width */
+.doodle{width:100%;height:auto;color:var(--ink);overflow:visible}
+.doodle path,.doodle line,.doodle circle,.shot path,.sys path{stroke:var(--ink);stroke-width:var(--sw,3.5);stroke-linecap:round;stroke-linejoin:round}
+.shot{--sw:3}
+.doodle .b,.shot .b,.sys .b{fill:var(--card)}
+.doodle .n,.shot .n,.sys .n{fill:none}
+.doodle .dash{stroke-dasharray:3 11}
+.shot .dash{stroke-dasharray:4 9}
+.doodle .hz,.shot .hz{fill:color-mix(in srgb,var(--ink) 30%,transparent);stroke:var(--ink);stroke-width:3.5}
+.doodle .hz{stroke-linejoin:round}
+.doodle .t,.sys .t{font:700 22px var(--hd);fill:var(--ink);stroke:none;text-anchor:middle}
+.sys .t{font-size:20px}
+.sys{width:100%;overflow:visible}
+.shot svg{display:block;width:100%;height:auto;overflow:visible}
+.ico{position:absolute;left:calc(100% + 36px);top:-8px;width:86px;height:64px;fill:none;transform:rotate(8deg)}
+.ico,.vid svg{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough2)}
+
+/* sections */
+section{padding:0 0 var(--sec-gap)}
+section:before{content:"";display:block;margin:0 0 84px}
+h2{display:inline-block;position:relative;font-size:clamp(46px,7vw,86px);line-height:1;margin-bottom:56px}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 36px}
+.hint{align-self:center;font:400 var(--fs-md) var(--hd);color:var(--soft);margin-right:4px}
+.f{color:var(--ink);background:none;border:0;cursor:pointer}
+.f:before{background:transparent;filter:url(#rough2)}
+.f.on{color:var(--card)}
+.f.on:before{background:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 40px}
+.card .shot{aspect-ratio:8/5}
+.card .shot svg{height:100%}
+.card>h3{font-size:var(--h3);line-height:1.1;margin:22px 0 8px;position:relative;display:table;padding-bottom:6px}
+.card .over{font-size:var(--fs-base);line-height:1.35;margin:0 0 16px;color:var(--soft);}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill,.tag{display:inline-block;padding:5px 15px;border-radius:999px;background:color-mix(in srgb,var(--ink) 14%,transparent);color:var(--ink);font:400 18px/1.2 var(--hd);cursor:default}
+.more{background:none;border:0}
+
+/* experience */
+.xp{position:relative;display:grid;gap:34px;padding-left:44px}
+.xp:before{content:"";position:absolute;left:11px;top:10px;bottom:10px;border-left:3px dashed var(--ink)}
+.job{padding:26px 30px 22px}
+.job:after{content:"";position:absolute;left:-40px;top:32px;width:16px;height:16px;border:3px solid var(--ink);border-radius:50%;background:var(--bg)}
+.job.now:after{background:var(--ink)}
+.jh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 20px}
+.jh h3{font-size:var(--h3);line-height:1.15}
+.when{font-size:var(--fs-md);color:var(--soft);white-space:nowrap}
+.co{margin:2px 0 12px;font-size:22px;color:var(--soft)}
+.job ul{list-style:disc;margin:0 0 14px;padding-left:22px;font-size:var(--fs-base);line-height:1.4}
+.job li{margin:4px 0}
+.job .pills{margin:0}
+
+/* bio */
+.about{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:start}
+.me{margin:0}
+.portrait{aspect-ratio:4/5;overflow:hidden;padding:10px}
+.portrait:before{filter:none}
+.portrait svg,.portrait img{display:block;width:100%;height:100%;object-fit:cover}
+.pf{fill:var(--card);stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round}
+.me figcaption{margin-top:16px;display:grid;gap:2px}
+.me strong{font:700 var(--h3)/1.1 var(--hd)}
+.me figcaption span{font-size:var(--fs-base);color:var(--soft)}
+.abt p{margin:0 0 14px;font-size:24px;line-height:1.45;max-width:56ch}
+.sh{font-size:var(--h3);margin:22px 0 4px}
+.sh:before{content:"";display:block;height:3px;margin:0 0 16px;background:var(--zig);opacity:.85}
+.sg{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:12px;align-items:start;margin-top:10px}
+.sg h4{margin:0;padding-top:8px;font:700 var(--fs-md)/1.2 var(--hd);color:var(--soft)}
+.sg .pills{margin:0}
+
+/* contact */
+.contact{text-align:center}
+.lead{margin:0 0 28px;font-size:26px;color:var(--soft)}
+.email{display:inline-block;cursor:text;user-select:text;font-size:clamp(20px,3vw,30px);line-height:1.2;padding:0;max-width:100%;overflow-wrap:anywhere}
+.sl{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:28px}
+/* external links (open in a new tab): solid ink sketch box plus a hand-drawn arrow, so they read differently from in-page buttons */
+a[target=_blank]{display:inline-flex;align-items:center;gap:10px}
+/* hand-drawn arrows replace font glyphs: one right-pointing mask, rotated per use with --r */
+.more:after,.back:before,footer a:after,a[target=_blank]:after{display:inline-block;flex:none;width:1.1em;height:1.1em;vertical-align:-.15em;background:currentColor;-webkit-mask:var(--arr) center/contain no-repeat;mask:var(--arr) center/contain no-repeat;transform:rotate(var(--r,0deg)) translateX(var(--nudge,0));transition:transform .15s}
+:is(.more,.back,footer a,a[target=_blank]):hover{--nudge:3px}
+.more:after,a[target=_blank]:after{content:"";margin-left:10px}
+.back:before{content:"";--r:180deg;margin-right:10px}
+footer a:after{content:"";--r:-90deg;margin-left:6px}
+a[target=_blank]:after{--r:-45deg;width:22px;height:22px;margin-left:0}
+
+/* footer */
+footer{margin-top:0;padding:0 28px 50px;max-width:1120px;margin-inline:auto;font-size:var(--fs-base);color:var(--soft)}
+footer .zig{margin-bottom:22px}
+footer div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{text-decoration:none;font:700 var(--fs-md) var(--hd)}
+footer a:hover{text-decoration:underline wavy}
+
+/* project page */
+.pv{padding-bottom:20px}
+.back{display:inline-block;margin:44px 0 36px;font:700 22px/1 var(--hd);text-decoration:none;border-bottom:3px solid var(--ink);padding-bottom:6px}
+.back:focus-visible{
+  outline:none;
+  background:linear-gradient(transparent 55%, color-mix(in srgb,var(--ink) 22%,transparent) 55%);
+}
+.pv h1{font-size:clamp(42px,6.4vw,84px);margin:0 0 18px}
+.pv .sub{max-width:52ch;margin:0 0 26px;font-size:26px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.pv .chips{margin:0 0 34px}
+.pv h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:40px}
+.pv h4{margin:0 0 14px;font:700 24px/1.2 var(--hd)}
+.pv .shot{max-width:820px}
+.dl{list-style:none;margin:0;padding:0}
+.dl li{position:relative;padding:0 0 14px 38px;font-size:24px;line-height:1.35}
+.dl li:before{content:"\2014";position:absolute;left:0;font-family:var(--hd);font-weight:700}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pv .sys{max-width:520px;margin:6px 0 0}
+.pv .over2{max-width:60ch;margin:0 0 22px;font-size:24px}
+.result{display:flex;align-items:center;gap:26px;margin-top:30px;padding:16px 30px}
+.pv .result{margin-top:10px}
+.result strong{flex:none;font:700 clamp(46px,6vw,76px)/1 var(--hd)}
+.result p{margin:0;font-size:24px}
+.cs{margin:26px 0 6px;padding:26px 26px 30px;border-top:3px dashed var(--ink);max-width:820px}
+.cs .filters{margin:0 0 22px}
+.code{margin:0;padding:18px 20px;font:500 15.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.code:before{filter:url(#rough2);background:var(--card)}
+.vid{max-width:820px;aspect-ratio:16/9;display:grid;place-items:center;padding:20px;text-align:center}
+.vid svg{width:120px;height:90px;fill:var(--card)}
+.vid span{display:block;font:700 22px var(--hd);margin-top:10px}
+.lk{display:flex;flex-wrap:wrap;gap:16px}
+
+/* responsive */
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-bottom:50px}.doodle{max-width:360px;margin:auto}.links a{padding:10px 12px}.ico{display:none}.result{flex-wrap:wrap;gap:6px}.cols{grid-template-columns:1fr;gap:28px}}
+@media(max-width:760px){h2{margin-bottom:40px}.about{grid-template-columns:1fr;gap:28px}.me{max-width:280px}.xp{padding-left:30px;gap:28px}.xp:before{left:6px}.job{padding:22px 18px 18px}.job:after{left:-31px}}
+@media(max-width:700px){.bar{grid-template-columns:1fr auto}.bar .links{grid-column:1/-1;order:3;justify-self:start;flex-wrap:wrap}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.sg{grid-template-columns:1fr;gap:6px}.sg h4{padding-top:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ------------------------------------------------------------------
+   Additions for the Next.js port
+   ------------------------------------------------------------------ */
+.logo{text-decoration:none;color:inherit}
+.thumb{padding:10px}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain}
+.allwrap{text-align:center;margin-top:48px}
+a.email{text-decoration:none;color:inherit}
+a.email:hover{text-decoration:underline wavy}
+
+/* project page extras */
+.pv .media{padding:10px;overflow:hidden;max-width:820px;margin:0 0 28px}
+.pv .media img{display:block;width:100%;height:auto}
+.pv .media iframe,.pv .media video{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--card)}
+.pv .media figcaption{font:400 18px/1.3 var(--hd);color:var(--soft);padding:10px 4px 2px}
+.pv .gal{display:grid;gap:8px;margin:0 0 32px}
+.pv .gal.shots{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+.pv .gal.shots .media{margin:0;max-width:none}
+.pv figure{margin:0}
+.chips a.tag{text-decoration:none}
+.chips a[target=_blank]{font:400 18px/1.2 var(--hd);padding:5px 15px}
+.chips a[target=_blank]:after{display:none}
+.chips a.tag:hover{background:var(--ink);color:var(--card)}
+.pv .contrib+.contrib{margin-top:28px}
+.pv .stack{display:grid;gap:34px}
+.pv .tool{margin:0 0 44px}
+.pv .tool:last-child{margin-bottom:0}
+.pv .howto{padding:18px 24px;margin:0 0 26px;max-width:820px;font-size:22px;line-height:1.4;color:var(--soft);white-space:pre-line}
+.pv .howto b{display:block;font:700 var(--fs-md)/1.2 var(--hd);color:var(--ink);margin-bottom:6px}
+.pv .chal{padding:0 0 26px}
+.pv .chal+.chal,.pv .lessons{border-top:3px dashed var(--ink);padding-top:26px}
+.pv .row{display:grid;grid-template-columns:110px 1fr;gap:12px;margin:0 0 10px;font-size:24px;line-height:1.35}
+.pv .row b{font:700 var(--fs-md)/1.4 var(--hd);color:var(--soft)}
+.pv .row span{min-width:0}
+.pv .note{padding:18px 24px;max-width:820px;font-size:20px;line-height:1.4;color:var(--soft)}
+.pv .code-scroll{max-height:560px;overflow:auto}
+.pv .code-scroll .shiki{margin:0;padding:18px 20px;background:transparent!important;font:500 14.5px/1.55 var(--mono)}
+.pv .code-scroll .shiki code{font:inherit}
+.pv .cs>p{margin:0 0 18px;font-size:22px;color:var(--soft)}
+@media(max-width:520px){.pv .row{grid-template-columns:1fr;gap:2px}}
+
+/* footer contact icons */
+footer .frow{align-items:center}
+.soc{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+/* resume download button */
+.resume{display:inline-flex;align-items:center;gap:10px}
+.resume svg:not(.rg){width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.resume:hover svg:not(.rg){transform:translateY(2px)}
+
+/* footer icons */
+.soc svg:not(.rg){display:block;width:26px;height:26px}
+
+
+/* sticky navbar */
+.bar{position:sticky;top:0;z-index:50;isolation:isolate;padding:14px 0 18px}
+.bar:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;transform:translateX(-50%);background:var(--bg);z-index:-1}
+
+/* stop anchor links (Projects, Experience, Bio) from landing under the sticky bar */
+html{scroll-padding-top:150px}
+@media(max-width:700px){html{scroll-padding-top:210px}}
+/* hero fills the whole screen below the navbar, so the divider never peeks in */
+.hero{min-height:100vh;min-height:100svh;padding:50px 0 150px}
+@media(max-width:700px){
+  .hero{padding-bottom:230px}
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+/* footer icon buttons */
+footer .soc a{position:relative;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;text-decoration:none}
 
-  /* Portfolio design system tokens, exposed as Tailwind utilities
-     (bg-paper, text-ink, border-ink, text-muted, etc.) */
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-muted-ink: var(--muted);
-}
+/* the hand-drawn box fills the whole button */
+footer .soc a > svg.rg{position:absolute;left:0;top:0;width:100%!important;height:100%!important}
 
-:root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+/* only the icon is 26px */
+footer .soc a > svg:not(.rg){display:block;width:26px;height:26px;position:relative}
 
-p {
-  line-height: 1.6;
-}
-.dark {
-  --background: oklch(26.033% 0.00003 271.152);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-}
+footer .soc a:after{display:none}
+footer .soc a:hover{text-decoration:none}
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 110px;
-  }
-  body {
-    @apply bg-paper text-ink;
-    line-height: 1.55;
-  }
-  h1 {
-    @apply font-bold;
-    letter-spacing: -0.02em;
-  }
-  h2 {
-    @apply font-semibold;
-    letter-spacing: -0.015em;
-  }
-  h3,
-  h4 {
-    @apply font-medium;
-    letter-spacing: -0.01em;
-  }
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-  ::selection {
-    background: var(--ink);
-    color: var(--paper);
-  }
-}
-
+/* project cards: pills + button pinned to the bottom */
+.grid{align-items:stretch}
+.grid > .card{display:flex!important;flex-direction:column!important;height:100%}
+.grid > .card > h3{align-self:flex-start}
+.grid > .card > .over{flex:1 1 auto}
+.grid > .card > .pills{margin-top:auto!important}
+.grid > .card > .more{align-self:flex-start}
 
 ===== app/layout.tsx =====
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Kalam, Patrick_Hand, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { author } from "@/data/author";
+import { SketchDefs } from "@/components/sketch/SketchDefs";
+import { RoughBoxes } from "@/components/sketch/RoughBoxes";
 
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-sans",
+// Virgil (the main hand-drawn font) is loaded from /public/fonts/Virgil.woff2 in globals.css.
+// These three are the fallbacks / mono font from the design.
+const kalam = Kalam({
+  variable: "--font-kalam",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "700"],
 });
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+const patrick = Patrick_Hand({
+  variable: "--font-patrick",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: "400",
+});
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jb",
+  subsets: ["latin"],
+  weight: "500",
 });
 
 export const metadata: Metadata = {
-  title: `${author.name} — ${author.title}`,
+  title: `${author.name} – ${author.title}`,
   description: author.bio,
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${kalam.variable} ${patrick.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col font-sans">{children}</body>
+      <body>
+        <SketchDefs />
+        {children}
+        <RoughBoxes />
+      </body>
     </html>
   );
 }
 
 
 ===== app/page.tsx =====
-import { Navbar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
-
-import { Hero } from "@/components/sections/Hero";
-import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
+import { Navbar } from "@/components/layout/NavBar";
 import { About } from "@/components/sections/About";
-import { Contact } from "@/components/sections/Contact";
+import { Experience } from "@/components/sections/Experience";
+import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
+import { Hero } from "@/components/sections/Hero";
 
 export default function HomePage() {
   return (
     <>
-      <Navbar />
-
-      <main>
-        <Hero />
-        <FeaturedProjects />
-        <About />
-        <Contact />
-      </main>
-
+      <div className="wrap">
+        <Navbar />
+        <main>
+          <Hero />
+          <FeaturedProjects />
+          <Experience />
+          <About />
+        </main>
+      </div>
       <Footer />
     </>
   );
@@ -239,9 +362,10 @@ export default function HomePage() {
 
 
 ===== app/projects/[slug]/page.tsx =====
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { author } from "@/data/author";
 import { getProjectBySlug, getProjects } from "@/lib/projects";
-import { Label } from "@/components/ui/Label";
 import { Navbar } from "@/components/layout/NavBar";
 import { Footer } from "@/components/layout/Footer";
 import { BackLink } from "@/components/layout/BackLink";
@@ -269,6 +393,16 @@ export async function generateStaticParams() {
   return getProjects().map((p) => ({ slug: p.slug }));
 }
 
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+  if (!project) return {};
+  return {
+    title: `${project.title} – ${author.name}`,
+    description: project.subtitle ?? project.overview,
+  };
+}
+
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
@@ -287,122 +421,93 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
-      <Navbar isHome={false} />
+      <div className="wrap">
+        <Navbar isHome={false} />
 
-      <main id="top">
-        {/* Header + Team + Cover (no top divider — mirrors the design's first wrap) */}
-        <div className="max-w-[1040px] mx-auto px-[var(--gap)]">
-          <BackLink href="/#work">← Back to Work</BackLink>
+        <main className="pv" id="top">
+          <BackLink href="/#projects">Back to projects</BackLink>
+
           <ProjectHeader project={project} />
 
           {project.contributors && project.contributors.length > 0 && (
-            <div className="pb-10">
-              <Label>Credits</Label>
-              <h2 className="mt-1.5 mb-[0.9rem] text-[clamp(1.5rem,3.5vw,2rem)]">
-                Team
-              </h2>
+            <>
+              <h4>Team</h4>
               <ProjectTeam contributors={project.contributors} />
-            </div>
+            </>
           )}
 
           <ProjectCover cover={project.cover} title={project.title} />
-        </div>
 
-        {/* Overview */}
-        <SectionWrap id="overview" label="Overview" title="What This Project Is">
-          <ProjectOverview overview={project.overview} />
-        </SectionWrap>
-
-        {/* Key Features */}
-        {hasFeatures && (
-          <SectionWrap id="features" label="Highlights" title="Key Features">
-            <ProjectFeatureList features={project.features!} />
+          <SectionWrap id="overview" title="What this project is">
+            <ProjectOverview overview={project.overview} />
           </SectionWrap>
-        )}
 
-        {/* Gallery */}
-        {hasGallery && (
-          <SectionWrap id="gallery" label="Gallery" title="Screenshots & Media">
-            <ProjectGallery
-              screenshots={project.screenshots}
-              videos={project.videos}
-            />
+          {hasFeatures && (
+            <SectionWrap id="features" title="Key features">
+              <ProjectFeatureList features={project.features!} />
+            </SectionWrap>
+          )}
+
+          {hasGallery && (
+            <SectionWrap id="gallery" title="Screenshots and media">
+              <ProjectGallery
+                screenshots={project.screenshots}
+                videos={project.videos}
+              />
+            </SectionWrap>
+          )}
+
+          <SectionWrap id="technology" title="Technology">
+            <ProjectInfoGrid project={project} />
           </SectionWrap>
-        )}
 
-        {/* Technology */}
-        <SectionWrap id="technology" label="Details" title="Technology">
-          <ProjectInfoGrid project={project} />
-        </SectionWrap>
-
-        {/* My Contributions */}
-        <SectionWrap id="role" label="My Role" title="Contributions">
-          <ProjectContributions contributions={project.contributions} />
-        </SectionWrap>
-
-        {/* Editor Tools */}
-        {hasEditorTools && (
-          <SectionWrap id="editor-tools" label="Tooling" title="Editor Tools">
-            <ProjectEditorTools tools={project.editorTools!} />
+          <SectionWrap id="role" title="Contributions">
+            <ProjectContributions contributions={project.contributions} />
           </SectionWrap>
-        )}
 
-        {/* Code Samples */}
-        {hasCodeSamples && (
-          <SectionWrap id="code-samples" label="Portfolio" title="Code Samples">
-            <div className="flex flex-col gap-6">
-              {project.codeSamples!.map((sample) => (
-                <CodeSampleBlock key={sample.title} sample={sample} />
-              ))}
-            </div>
-          </SectionWrap>
-        )}
+          {hasEditorTools && (
+            <SectionWrap id="editor-tools" title="Editor tools">
+              <ProjectEditorTools tools={project.editorTools!} />
+            </SectionWrap>
+          )}
 
-        {/* Engineering Challenges & Lessons */}
-        {hasChallengesOrLessons && (
-          <SectionWrap id="challenges" label="Engineering" title="Challenges & Lessons">
-            <ProjectChallenges
-              challenges={project.challenges}
-              lessonsLearned={project.lessonsLearned}
-            />
-          </SectionWrap>
-        )}
+          {hasCodeSamples && (
+            <SectionWrap id="code-samples" title="Code samples">
+              <div className="stack">
+                {project.codeSamples!.map((sample) => (
+                  <CodeSampleBlock key={sample.title} sample={sample} />
+                ))}
+              </div>
+            </SectionWrap>
+          )}
 
-        {/* Links */}
-        {hasLinks && (
-          <SectionWrap id="links" label="Resources" title="Links">
-            <ProjectLinks links={project.links!} />
-          </SectionWrap>
-        )}
+          {hasChallengesOrLessons && (
+            <SectionWrap id="challenges" title="Challenges and lessons">
+              <ProjectChallenges
+                challenges={project.challenges}
+                lessonsLearned={project.lessonsLearned}
+              />
+            </SectionWrap>
+          )}
 
-        {/* Disclaimer */}
-        {project.disclaimer && (
-          <SectionWrap>
-            <div className="border border-ink p-4 flex items-start gap-3 font-mono text-[0.8rem] text-muted-ink">
-              <svg
-                aria-hidden
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="w-4 h-4 shrink-0 mt-[0.15rem]"
-              >
-                <path d="M12 9v4" />
-                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
-                <path d="M12 17h.01" />
-              </svg>
-              <span>{project.disclaimer}</span>
-            </div>
-          </SectionWrap>
-        )}
-      </main>
+          {hasLinks && (
+            <SectionWrap id="links" title="Links">
+              <ProjectLinks links={project.links!} />
+            </SectionWrap>
+          )}
 
+          {project.disclaimer && (
+            <SectionWrap>
+              <div className="note sk hach">{project.disclaimer}</div>
+            </SectionWrap>
+          )}
+        </main>
+      </div>
       <Footer />
     </>
   );
 }
+
 
 ===== components/layout/BackLink.tsx =====
 import Link from "next/link";
@@ -414,10 +519,7 @@ interface BackLinkProps {
 
 export function BackLink({ href, children }: BackLinkProps) {
   return (
-    <Link
-      href={href}
-      className="inline-block mt-8 font-mono text-[0.78rem] border-b-2 border-ink pb-px"
-    >
+    <Link href={href} className="back">
       {children}
     </Link>
   );
@@ -427,202 +529,246 @@ export function BackLink({ href, children }: BackLinkProps) {
 ===== components/layout/Footer.tsx =====
 import { author } from "@/data/author";
 
+const stroke = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+};
+
+function Icon({ name }: { name: string }) {
+  switch (name.toLowerCase()) {
+    case "github":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+        </svg>
+      );
+    case "linkedin":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+        </svg>
+      );
+    case "itch.io":
+      // Hand-drawn gamepad (symbol defined in SketchDefs)
+      return (
+        <svg viewBox="-6 0 112 64" strokeWidth={7} {...stroke} aria-hidden="true">
+          <use href="#ctrl" />
+        </svg>
+      );
+    case "email":
+      // Hand-drawn envelope (symbol defined in SketchDefs)
+      return (
+        <svg viewBox="0 0 80 60" strokeWidth={6} {...stroke} aria-hidden="true">
+          <use href="#mail" />
+        </svg>
+      );
+    default:
+      // Generic "external link" icon for any other social you add later
+      return (
+        <svg viewBox="0 0 24 24" strokeWidth={2.4} {...stroke} aria-hidden="true">
+          <path d="M7 17L17 7M9 7h8v8" />
+        </svg>
+      );
+  }
+}
+
 export function Footer() {
   return (
-    <footer className="px-[var(--gap)] pb-7">
-      <div className="max-w-[1040px] mx-auto border-t-2 border-ink pt-7 flex items-center justify-between flex-wrap gap-3 font-mono text-[0.75rem] text-muted-ink">
-        <span>
-          © {new Date().getFullYear()} {author.name}
+    <footer id="contact">
+      <div className="zig" />
+      <div className="frow">
+        <span className="mono">
+          &copy; {new Date().getFullYear()} {author.name}
         </span>
-        <a
-          href="#top"
-          className="hover:text-ink hover:underline underline-offset-4"
-        >
-          Back to top ↑
-        </a>
+
+        <nav className="soc" aria-label="Contact">
+          <a
+            className="sk ink"
+            href={`mailto:${author.email}`}
+            aria-label="Email"
+            title={author.email}
+          >
+            <Icon name="email" />
+          </a>
+          {author.socials.map((social) => (
+            <a
+              key={social.label}
+              className="sk ink"
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              title={social.label}
+            >
+              <Icon name={social.label} />
+            </a>
+          ))}
+        </nav>
+
+        <a href="#top">Back to top</a>
       </div>
     </footer>
   );
 }
 
 ===== components/layout/NavBar.tsx =====
-"use client";
-
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { NavLinks } from "@/components/layout/NavLinks";
 import { author } from "@/data/author";
+import { experience } from "@/data/experience";
+import Link from "next/link";
 
 interface NavbarProps {
   /** Pass false on pages other than the homepage so links become `/#section`. */
   isHome?: boolean;
 }
 
-const NAV_LINKS = [
-  { label: "Work", hash: "work" },
-  { label: "About", hash: "about" },
-  { label: "Contact", hash: "contact" },
-];
-
 export function Navbar({ isHome = true }: NavbarProps) {
-  const [open, setOpen] = useState(false);
-  const [activeHash, setActiveHash] = useState("");
+  const links = [
+    { label: "Projects", hash: "projects" },
+    ...(experience.length > 0
+      ? [{ label: "Experience", hash: "experience" }]
+      : []),
+    { label: "Bio", hash: "bio" },
+  ];
 
-  const hrefFor = (hash: string) => (isHome ? `#${hash}` : `/#${hash}`);
+  return (
+    <nav className="bar">
+      <Link href="/" className="logo dbl">
+        {author.name}
+      </Link>
 
-  // Scrollspy: highlight the nav link for whichever section is centered in view.
+      <NavLinks links={links} isHome={isHome} />
+
+      <a
+        className="resume sk ink"
+        href={encodeURI(author.resumeUrl)}
+        download
+        aria-label="Download resume (PDF)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12M7 10.5l5 5 5-5M4 20h16" />
+        </svg>
+        Resume
+      </a>
+    </nav>
+  );
+}
+
+===== components/layout/NavLinks.tsx =====
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+
+interface NavLinksProps {
+  links: { label: string; hash: string }[];
+  /** On non-home pages links point to `/#section` and nothing is highlighted. */
+  isHome?: boolean;
+}
+
+// Distance from the top of the screen (px) at which a section counts as "current".
+// Should be a bit larger than the sticky navbar's height.
+const OFFSET = 160;
+
+export function NavLinks({ links, isHome = true }: NavLinksProps) {
+  const [active, setActive] = useState("");
+
   useEffect(() => {
     if (!isHome) return;
 
-    const sections = NAV_LINKS.map((link) => document.getElementById(link.hash)).filter(
-      (el): el is HTMLElement => el !== null
-    );
-    if (sections.length === 0) return;
+    let raf = 0;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveHash(entry.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
-    );
+    const update = () => {
+      let current = "";
+      for (const { hash } of links) {
+        const el = document.getElementById(hash);
+        if (el && el.getBoundingClientRect().top <= OFFSET) current = hash;
+      }
+      // At the very bottom of the page, the last section wins.
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.body.scrollHeight - 4;
+      if (atBottom && links.length) current = links[links.length - 1].hash;
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [isHome]);
+      setActive(current);
+    };
 
-  const linkClass = (hash: string) =>
-    `text-[0.85rem] font-medium hover:underline underline-offset-4 ${
-      isHome && activeHash === hash ? "underline decoration-2" : ""
-    }`;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [links, isHome]);
 
   return (
-    <header className="sticky top-0 z-50 bg-paper border-b-2 border-ink">
-      <div className="max-w-[1040px] mx-auto grid grid-cols-[auto_1fr_auto] items-center gap-4 px-[var(--gap)] py-3">
-        <Link href="/" className="text-[1.05rem] font-bold tracking-[-0.01em]">
-          {author.name}
-        </Link>
-
-        <div className="hidden min-[681px]:flex justify-center relative">
-          <nav>
-            <ul className="flex list-none gap-8 m-0 p-0">
-              {NAV_LINKS.map((link) => (
-                <li key={link.hash}>
-                  <a href={hrefFor(link.hash)} className={linkClass(link.hash)}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        <div className="flex items-center gap-2 justify-self-end">
-          <a
-            href={author.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[0.72rem] tracking-[0.03em] px-3 py-[0.35rem] border-2 border-ink whitespace-nowrap transition-colors hover:bg-ink hover:text-paper"
+    <div className="links">
+      {links.map((link) => {
+        const isActive = isHome && active === link.hash;
+        return (
+          <Link
+            key={link.hash}
+            className={`sk${isActive ? " ink" : ""}`}
+            href={isHome ? `#${link.hash}` : `/#${link.hash}`}
+            aria-current={isActive ? "true" : undefined}
           >
-            Resume
-          </a>
-          <button
-            className="min-[681px]:hidden border-2 border-ink bg-paper px-3 py-[0.35rem] font-mono text-[0.72rem] cursor-pointer"
-            aria-label="Toggle menu"
-            onClick={() => setOpen((prev) => !prev)}
-          >
-            Menu
-          </button>
-        </div>
-      </div>
-
-      {open && (
-        <ul className="min-[681px]:hidden flex flex-col gap-0 bg-paper border-b-2 border-ink list-none m-0 p-0">
-          {NAV_LINKS.map((link) => (
-            <li key={link.hash} className="border-t border-ink">
-              <a
-                href={hrefFor(link.hash)}
-                className={`block px-[var(--gap)] py-4 ${
-                  isHome && activeHash === link.hash ? "underline decoration-2" : ""
-                }`}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      )}
-    </header>
+            {link.label}
+          </Link>
+        );
+      })}
+    </div>
   );
 }
 
 ===== components/layout/SectionWrap.tsx =====
-import { Label } from "@/components/ui/Label";
 import { cn } from "@/lib/utils";
+
+/** Hand-drawn doodle shown next to a section heading (symbols live in SketchDefs). */
+const ICONS = {
+  ctrl: { viewBox: "-6 0 112 64", id: "ctrl" },
+  bag: { viewBox: "0 0 80 64", id: "bag" },
+  face: { viewBox: "0 0 80 70", id: "face" },
+  mail: { viewBox: "0 0 80 60", id: "mail" },
+} as const;
 
 interface SectionWrapProps {
   id?: string;
-  label?: string;
   title?: string;
-  description?: string;
-  /** The first section on a page skips the top divider (the header already has one). */
-  noTopBorder?: boolean;
-  /** Let the top divider stretch full-bleed instead of stopping at the content column (e.g. Hero -> Projects). */
-  fullWidthBorder?: boolean;
-  headAlign?: "left" | "center";
+  icon?: keyof typeof ICONS;
   className?: string;
   children: React.ReactNode;
 }
 
 export function SectionWrap({
   id,
-  label,
   title,
-  description,
-  noTopBorder = false,
-  fullWidthBorder = false,
-  headAlign = "left",
+  icon,
   className,
   children,
 }: SectionWrapProps) {
+  const ico = icon ? ICONS[icon] : null;
+
   return (
-    <section
-      id={id}
-      className={cn(
-        "pb-14",
-        !noTopBorder && fullWidthBorder && "border-t-2 border-ink"
+    <section id={id} className={cn(className)}>
+      {title && (
+        <h2>
+          {title}
+          {ico && (
+            <svg className="ico" viewBox={ico.viewBox} aria-hidden="true">
+              <use href={`#${ico.id}`} />
+            </svg>
+          )}
+        </h2>
       )}
-    >
-      <div
-        className={cn(
-          "max-w-[1040px] mx-auto px-[var(--gap)] pt-14",
-          !noTopBorder && !fullWidthBorder && "border-t-2 border-ink",
-          className
-        )}
-      >
-        {(label || title || description) && (
-          <div
-            className={cn(
-              "mb-9",
-              headAlign === "center" && "text-center mx-auto"
-            )}
-          >
-            {label && <Label>{label}</Label>}
-            {title && (
-              <h2 className="mt-1.5 text-[clamp(1.5rem,3.5vw,2rem)]">
-                {title}
-              </h2>
-            )}
-            {description && (
-              <p className="mt-2 max-w-[480px] text-[0.92rem] text-muted-ink">
-                {description}
-              </p>
-            )}
-          </div>
-        )}
-        {children}
-      </div>
+      {children}
     </section>
   );
 }
@@ -635,10 +781,6 @@ import { highlight } from "@/lib/shiki";
 import type { CodeSample } from "@/types";
 import { CodeSampleBlockClient } from "@/components/project/CodeSampleBlockClient";
 
-interface Props {
-  sample: CodeSample;
-}
-
 async function readAndHighlight(filePath: string, name: string): Promise<string> {
   try {
     const fullPath = path.join(process.cwd(), "public", filePath);
@@ -646,36 +788,25 @@ async function readAndHighlight(filePath: string, name: string): Promise<string>
     return await highlight(code, "csharp");
   } catch (err) {
     console.error("[CodeSampleBlock] Error loading", filePath, err);
-    return `<pre style="padding:1.5rem"><code>// Could not load ${name}</code></pre>`;
+    return `<pre class="shiki"><code>// Could not load ${name}</code></pre>`;
   }
 }
 
-export async function CodeSampleBlock({ sample }: Props) {
-  try {
-    const highlightedFiles = await Promise.all(
-      sample.files.map(async (file) => ({
-        name: file.name,
-        html: await readAndHighlight(file.path, file.name),
-      }))
-    );
+export async function CodeSampleBlock({ sample }: { sample: CodeSample }) {
+  const files = await Promise.all(
+    sample.files.map(async (file) => ({
+      name: file.name,
+      html: await readAndHighlight(file.path, file.name),
+    }))
+  );
 
-    return (
-      <CodeSampleBlockClient
-        title={sample.title}
-        description={sample.description}
-        files={highlightedFiles}
-      />
-    );
-  } catch (err) {
-    console.error("[CodeSampleBlock] Fatal error:", err);
-    return (
-      <div className="border-2 border-ink p-6">
-        <p className="text-[0.9rem] text-muted-ink">
-          Failed to load code sample: {sample.title}
-        </p>
-      </div>
-    );
-  }
+  return (
+    <CodeSampleBlockClient
+      title={sample.title}
+      description={sample.description}
+      files={files}
+    />
+  );
 }
 
 
@@ -704,36 +835,34 @@ export function CodeSampleBlockClient({
   const activeFile = files[activeIndex];
 
   return (
-    <div className="border-2 border-ink">
-      <div className="p-6 pb-0">
-        <h3 className="text-[1.1rem]">{title}</h3>
-        {description && (
-          <p className="text-[0.9rem] text-muted-ink mt-1">{description}</p>
-        )}
-      </div>
+    <div className="cs sk">
+      <h4>{title}</h4>
+      {description && <p>{description}</p>}
 
-      <div className="flex flex-wrap gap-2 px-6 pt-4">
-        {files.map((file, i) => (
-          <button
-            key={file.name}
-            type="button"
-            onClick={() => setActiveIndex(i)}
-            className={`font-mono text-[0.72rem] tracking-[0.04em] border-2 border-ink px-3 py-1.5 transition-colors cursor-pointer ${
-              i === activeIndex
-                ? "bg-ink text-paper"
-                : "hover:bg-ink hover:text-paper"
-            }`}
-          >
-            {file.name}
-          </button>
-        ))}
-      </div>
+      {files.length > 1 && (
+        <div className="filters" role="tablist" aria-label={`${title} files`}>
+          {files.map((file, i) => (
+            <button
+              key={file.name}
+              type="button"
+              role="tab"
+              aria-selected={i === activeIndex}
+              className={`f${i === activeIndex ? " on" : ""}`}
+              onClick={() => setActiveIndex(i)}
+            >
+              {file.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       {activeFile && (
-        <div
-          className="mt-4 overflow-x-auto text-[0.8rem] [&_pre]:p-6 [&_pre]:m-0"
-          dangerouslySetInnerHTML={{ __html: activeFile.html }}
-        />
+        <div className="code sk">
+          <div
+            className="code-scroll"
+            dangerouslySetInnerHTML={{ __html: activeFile.html }}
+          />
+        </div>
       )}
     </div>
   );
@@ -741,16 +870,15 @@ export function CodeSampleBlockClient({
 
 
 ===== components/project/ProjectCard.tsx =====
-import Link from "next/link";
-import type { Project } from "@/types";
 import { Tag } from "@/components/ui/Tag";
+import type { Project } from "@/types";
+import Link from "next/link";
 
 interface ProjectCardProps {
   project: Project;
-  hidden?: boolean;
 }
 
-export function ProjectCard({ project, hidden = false }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const tags = [
     project.engine,
     project.languages[0],
@@ -758,36 +886,27 @@ export function ProjectCard({ project, hidden = false }: ProjectCardProps) {
   ].filter(Boolean);
 
   return (
-    <article className={`flex flex-col gap-3 ${hidden ? "hidden" : ""}`}>
-      <div className="w-full aspect-video border border-ink overflow-hidden bg-ink/[0.04] flex items-center justify-center">
-        <img
-          src={project.thumbnail}
-          alt={project.title}
-          className="w-full h-full object-contain"
-        />
+    <article className="card">
+      <div className="shot thumb sk">
+        <img src={project.thumbnail} alt={project.title} />
       </div>
 
-      <h3 className="text-[1.1rem]">{project.title}</h3>
+      <h3>{project.title}</h3>
+      <p className="over">{project.overview}</p>
 
-      <p className="text-[0.85rem] text-muted-ink grow">
-        {project.subtitle ?? project.overview}
-      </p>
-
-      <div className="flex flex-wrap gap-1.5">
+      <div className="pills">
         {tags.map((tag) => (
           <Tag key={tag}>{tag}</Tag>
         ))}
       </div>
 
-      <Link
-        href={`/projects/${project.slug}`}
-        className="self-start font-mono text-[0.78rem] border-b-2 border-ink pb-px"
-      >
-        View Detail →
+      <Link href={`/projects/${project.slug}`} className="more sk ink">
+        View project
       </Link>
     </article>
   );
 }
+
 
 ===== components/project/ProjectChallenges.tsx =====
 import type { Challenge } from "@/types";
@@ -797,13 +916,11 @@ interface ProjectChallengesProps {
   lessonsLearned?: string[];
 }
 
-function ChallengeRow({ label, value }: { label: string; value: string }) {
+function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="grid grid-cols-[100px_1fr] max-[560px]:grid-cols-1 gap-3 mb-[0.6rem] text-[0.85rem]">
-      <span className="font-mono text-[0.7rem] uppercase tracking-[0.05em] text-muted-ink">
-        {label}
-      </span>
-      <span className="text-muted-ink">{value}</span>
+    <div className="row">
+      <b>{label}</b>
+      <span>{value}</span>
     </div>
   );
 }
@@ -818,31 +935,21 @@ export function ProjectChallenges({
   if (validChallenges.length === 0 && validLessons.length === 0) return null;
 
   return (
-    <div className="flex flex-col divide-y divide-ink">
-      {validChallenges.map((challenge, i) => (
-        <div key={i} className="py-6 first:pt-0 last:pb-0">
-          <ChallengeRow label="Challenge" value={challenge.challenge} />
-          {challenge.action && (
-            <ChallengeRow label="Action" value={challenge.action} />
-          )}
-          {challenge.result && (
-            <ChallengeRow label="Result" value={challenge.result} />
-          )}
+    <div>
+      {validChallenges.map((c, i) => (
+        <div key={i} className="chal">
+          <Row label="Challenge" value={c.challenge} />
+          {c.action && <Row label="Action" value={c.action} />}
+          {c.result && <Row label="Result" value={c.result} />}
         </div>
       ))}
 
       {validLessons.length > 0 && (
-        <div className="py-6 first:pt-0 last:pb-0">
-          <h4 className="text-[0.95rem] mb-3">Lessons Learned</h4>
-          <ul className="flex flex-col gap-3 list-none m-0 p-0">
+        <div className="lessons">
+          <h4>Lessons learned</h4>
+          <ul className="dl">
             {validLessons.map((lesson, i) => (
-              <li
-                key={i}
-                className="relative pl-6 text-[0.9rem] text-muted-ink"
-              >
-                <span className="absolute left-0 text-ink">—</span>
-                {lesson}
-              </li>
+              <li key={i}>{lesson}</li>
             ))}
           </ul>
         </div>
@@ -855,27 +962,19 @@ export function ProjectChallenges({
 ===== components/project/ProjectContributions.tsx =====
 import type { Contribution } from "@/types";
 
-interface ProjectContributionsProps {
-  contributions: Contribution[];
-}
-
 export function ProjectContributions({
   contributions,
-}: ProjectContributionsProps) {
+}: {
+  contributions: Contribution[];
+}) {
   return (
-    <div className="flex flex-col divide-y divide-ink">
-      {contributions.map((contribution) => (
-        <div key={contribution.category} className="py-6 first:pt-0 last:pb-0">
-          <h4 className="text-[0.95rem] mb-3">{contribution.category}</h4>
-          <ul className="flex flex-col gap-3 list-none m-0 p-0">
-            {contribution.items.map((item, i) => (
-              <li
-                key={i}
-                className="relative pl-6 text-[0.9rem] text-muted-ink"
-              >
-                <span className="absolute left-0 text-ink">—</span>
-                {item}
-              </li>
+    <div>
+      {contributions.map((c) => (
+        <div key={c.category} className="contrib">
+          <h4>{c.category}</h4>
+          <ul className="dl">
+            {c.items.map((item, i) => (
+              <li key={i}>{item}</li>
             ))}
           </ul>
         </div>
@@ -895,50 +994,39 @@ export function ProjectCover({ cover, title }: ProjectCoverProps) {
   if (!cover) return null;
 
   return (
-    <div className="w-full aspect-[16/8] border-2 border-ink overflow-hidden mb-14 bg-ink/[0.04] flex items-center justify-center">
-      <img src={cover} alt={`${title} cover`} className="w-full h-full object-contain" />
-    </div>
+    <figure className="media sk" style={{ marginBottom: 20 }}>
+      <img src={cover} alt={`${title} cover`} />
+    </figure>
   );
 }
+
 
 ===== components/project/ProjectEditorTools.tsx =====
 import type { EditorTool } from "@/types";
 import { ProjectGallery } from "@/components/project/ProjectGallery";
 
-interface ProjectEditorToolsProps {
-  tools: EditorTool[];
-}
-
-export function ProjectEditorTools({ tools }: ProjectEditorToolsProps) {
+export function ProjectEditorTools({ tools }: { tools: EditorTool[] }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div>
       {tools.map((tool) => (
-        <div key={tool.title} className="flex flex-col gap-4">
-          <h3 className="text-[1.1rem]">{tool.title}</h3>
-
-          {tool.description && (
-            <p className="text-[0.9rem] text-muted-ink">{tool.description}</p>
-          )}
+        <div key={tool.title} className="tool">
+          <h4>{tool.title}</h4>
+          {tool.description && <p className="over2">{tool.description}</p>}
 
           {tool.howToUse && (
-            <div className="border border-ink p-4">
-              <p className="font-mono text-[0.7rem] uppercase tracking-[0.05em] text-muted-ink mb-2">
-                How to Use
-              </p>
-              <p className="text-[0.9rem] whitespace-pre-line text-muted-ink">
-                {tool.howToUse.trim()}
-              </p>
+            <div className="howto sk hach">
+              <b>How to use</b>
+              {tool.howToUse.trim()}
             </div>
           )}
 
-          {(tool.screenshots?.length || tool.videos?.length) && (
-            <ProjectGallery screenshots={tool.screenshots} videos={tool.videos} />
-          )}
+          <ProjectGallery screenshots={tool.screenshots} videos={tool.videos} />
         </div>
       ))}
     </div>
   );
 }
+
 
 ===== components/project/ProjectFilterBar.tsx =====
 interface ProjectFilterBarProps {
@@ -953,35 +1041,54 @@ export function ProjectFilterBar({
   onSelect,
 }: ProjectFilterBarProps) {
   return (
-    <div className="flex flex-wrap gap-[0.6rem] mb-6">
-      {categories.map((category) => {
-        const isActive = category === active;
-        return (
-          <button
-            key={category}
-            type="button"
-            onClick={() => onSelect(category)}
-            className={`font-mono text-[0.72rem] tracking-[0.03em] border-2 border-ink px-[0.85rem] py-[0.4rem] transition-colors cursor-pointer ${
-              isActive
-                ? "bg-ink text-paper"
-                : "bg-transparent text-ink hover:bg-ink hover:text-paper"
-            }`}
-          >
-            {category}
-          </button>
-        );
-      })}
+    <div className="filters" role="group" aria-label="Filter projects">
+      <span className="hint">Filter by type:</span>
+      {categories.map((category) => (
+        <button
+          key={category}
+          type="button"
+          className={`f${category === active ? " on" : ""}`}
+          aria-pressed={category === active}
+          onClick={() => onSelect(category)}
+        >
+          {category}
+        </button>
+      ))}
     </div>
   );
 }
 
+
 ===== components/project/ProjectGallery.tsx =====
 import type { Screenshot, Video } from "@/types";
-import { Label } from "@/components/ui/Label";
 
 interface ProjectGalleryProps {
   screenshots?: Screenshot[];
   videos?: Video[];
+}
+
+function VideoFrame({ video, index }: { video: Video; index: number }) {
+  const title = video.title ?? `Video ${index + 1}`;
+
+  if (video.type === "youtube") {
+    return (
+      <iframe
+        src={`https://www.youtube.com/embed/${video.url}`}
+        title={title}
+        allowFullScreen
+      />
+    );
+  }
+  if (video.type === "drive") {
+    return (
+      <iframe
+        src={video.url.replace("/view?usp=sharing", "/preview").replace("/view", "/preview")}
+        title={title}
+        allowFullScreen
+      />
+    );
+  }
+  return <video src={video.url} controls />;
 }
 
 export function ProjectGallery({
@@ -991,125 +1098,70 @@ export function ProjectGallery({
   if (screenshots.length === 0 && videos.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-10">
+    <>
       {videos.length > 0 && (
-        <div>
-          <Label>Videos</Label>
-          <div className="mt-3 flex flex-col gap-6">
-            {videos.map((video, i) => (
-              <figure
-                key={`video-${i}`}
-                className="border-2 border-ink bg-ink/[0.04] overflow-hidden m-0"
-              >
-                {video.type === "youtube" ? (
-                  <iframe
-                    src={`https://www.youtube.com/embed/${video.url}`}
-                    title={video.title ?? `Video ${i + 1}`}
-                    className="w-full aspect-video"
-                    allowFullScreen
-                  />
-                ) : video.type === "drive" ? (
-                  <iframe
-                    src={video.url
-                      .replace("/view?usp=sharing", "/preview")
-                      .replace("/view", "/preview")}
-                    title={video.title ?? `Video ${i + 1}`}
-                    className="w-full aspect-video"
-                    allowFullScreen
-                  />
-                ) : (
-                  <video
-                    src={video.url}
-                    controls
-                    className="w-full aspect-video object-contain"
-                  />
-                )}
-                {(video.title || video.caption) && (
-                  <figcaption className="font-mono text-[0.7rem] text-muted-ink px-[0.85rem] py-[0.6rem] border-t border-ink">
-                    {video.title ?? video.caption}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
+        <div className="gal">
+          {videos.map((video, i) => (
+            <figure key={`video-${i}`} className="media sk">
+              <VideoFrame video={video} index={i} />
+              {(video.title || video.caption) && (
+                <figcaption>{video.title ?? video.caption}</figcaption>
+              )}
+            </figure>
+          ))}
         </div>
       )}
 
       {screenshots.length > 0 && (
-        <div>
-          <Label>Screenshots</Label>
-          <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-6">
-            {screenshots.map((shot, i) => (
-              <figure
-                key={`shot-${i}`}
-                className="border-2 border-ink bg-ink/[0.04] overflow-hidden m-0"
-              >
-                <div className="w-full aspect-video flex items-center justify-center">
-                  <img
-                    src={shot.image}
-                    alt={shot.caption ?? `Screenshot ${i + 1}`}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                {shot.caption && (
-                  <figcaption className="font-mono text-[0.7rem] text-muted-ink px-[0.85rem] py-[0.6rem] border-t border-ink">
-                    {shot.caption}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
+        <div className="gal shots">
+          {screenshots.map((shot, i) => (
+            <figure key={`shot-${i}`} className="media sk">
+              <img src={shot.image} alt={shot.caption ?? `Screenshot ${i + 1}`} />
+              {shot.caption && <figcaption>{shot.caption}</figcaption>}
+            </figure>
+          ))}
         </div>
       )}
-    </div>
+    </>
   );
 }
 
 
 ===== components/project/ProjectHeader.tsx =====
 import type { Project } from "@/types";
-import { Label } from "@/components/ui/Label";
 import { Tag } from "@/components/ui/Tag";
-
-interface ProjectHeaderProps {
-  project: Project;
-}
 
 function formatDuration(project: Project) {
   if (!project.duration) return null;
-  return `${project.duration.start} — ${project.duration.end ?? "Present"}`;
+  return `${project.duration.start} – ${project.duration.end ?? "Present"}`;
 }
 
-export function ProjectHeader({ project }: ProjectHeaderProps) {
+export function ProjectHeader({ project }: { project: Project }) {
   const duration = formatDuration(project);
 
   return (
-    <div className="pt-6 pb-10">
-      <Label>
-        {project.projectType} · {project.status}
-      </Label>
-      <h1 className="mt-2 text-[clamp(1.9rem,4.5vw,2.8rem)]">{project.title}</h1>
-      {project.subtitle && (
-        <p className="mt-[0.6rem] max-w-[640px] text-muted-ink text-base">
-          {project.subtitle}
-        </p>
-      )}
+    <>
+      <h1>{project.title}</h1>
+      {project.subtitle && <p className="sub">{project.subtitle}</p>}
 
-      <div className="flex flex-wrap gap-2 mt-5">
+      <div className="chips">
+        <Tag bold>
+          {project.projectType} · {project.status}
+        </Tag>
         <Tag bold>{project.engine}</Tag>
-        {project.platforms.map((platform) => (
-          <Tag bold key={platform.name}>
-            {platform.name}
+        {project.platforms.map((p) => (
+          <Tag bold key={p.name}>
+            {p.name}
           </Tag>
         ))}
-        {project.genres?.map((genre) => (
-          <Tag bold key={genre}>
-            {genre}
+        {project.genres?.map((g) => (
+          <Tag bold key={g}>
+            {g}
           </Tag>
         ))}
         {duration && <Tag bold>{duration}</Tag>}
       </div>
-    </div>
+    </>
   );
 }
 
@@ -1118,50 +1170,45 @@ export function ProjectHeader({ project }: ProjectHeaderProps) {
 import type { Project } from "@/types";
 import { Tag } from "@/components/ui/Tag";
 
-interface ProjectInfoGridProps {
-  project: Project;
-}
+export function ProjectInfoGrid({ project }: { project: Project }) {
+  const arch = project.architecture;
+  const hasArch = !!arch && ((arch.principles?.length ?? 0) + (arch.patterns?.length ?? 0) > 0);
 
-interface InfoBoxProps {
-  title: string;
-  children: React.ReactNode;
-}
-
-function InfoBox({ title, children }: InfoBoxProps) {
   return (
-    <div>
-      <h4 className="text-[0.95rem] mb-[0.9rem]">{title}</h4>
-      {children}
-    </div>
-  );
-}
-
-export function ProjectInfoGrid({ project }: ProjectInfoGridProps) {
-  return (
-    <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-8">
-      <InfoBox title="Technology">
-        <div className="flex flex-wrap gap-[0.4rem]">
-          <Tag>{project.engine}</Tag>
-          {project.languages.map((lang) => (
-            <Tag key={lang}>{lang}</Tag>
+    <div className={hasArch ? "cols" : undefined}>
+      <div>
+        <h4>Stack</h4>
+        <div className="chips">
+          <Tag bold>{project.engine}</Tag>
+          {project.languages.map((l) => (
+            <Tag bold key={l}>
+              {l}
+            </Tag>
           ))}
-          {project.technologies.map((tech) => (
-            <Tag key={tech.name}>{tech.name}</Tag>
+          {project.technologies.map((t) => (
+            <Tag bold key={t.name}>
+              {t.name}
+            </Tag>
           ))}
         </div>
-      </InfoBox>
+      </div>
 
-      {project.architecture && (
-        <InfoBox title="Architecture">
-          <div className="flex flex-wrap gap-[0.4rem]">
-            {project.architecture.principles?.map((p) => (
-              <Tag key={p}>{p}</Tag>
+      {hasArch && arch && (
+        <div>
+          <h4>Architecture</h4>
+          <div className="chips">
+            {arch.principles?.map((p) => (
+              <Tag bold key={p}>
+                {p}
+              </Tag>
             ))}
-            {project.architecture.patterns?.map((p) => (
-              <Tag key={p}>{p}</Tag>
+            {arch.patterns?.map((p) => (
+              <Tag bold key={p}>
+                {p}
+              </Tag>
             ))}
           </div>
-        </InfoBox>
+        </div>
       )}
     </div>
   );
@@ -1171,65 +1218,46 @@ export function ProjectInfoGrid({ project }: ProjectInfoGridProps) {
 ===== components/project/ProjectLinks.tsx =====
 import type { ProjectLinks as ProjectLinksType } from "@/types";
 
-interface ProjectLinksProps {
-  links: ProjectLinksType;
-}
+export function ProjectLinks({ links }: { links: ProjectLinksType }) {
+  const items: { label: string; href?: string }[] = [
+    { label: "Repository", href: links.repository?.github },
+    { label: "Source code", href: links.repository?.sourceCode },
+    { label: "Play on itch.io", href: links.playable?.itch },
+    { label: "Play on Steam", href: links.playable?.steam },
+    { label: "Google Play", href: links.playable?.googlePlay },
+    { label: "App Store", href: links.playable?.appStore },
+    { label: "Play / Website", href: links.playable?.website },
+  ];
+  const present = items.filter((i): i is { label: string; href: string } => !!i.href);
 
-function LinkButton({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
-    >
-      {children}
-    </a>
-  );
-}
-
-export function ProjectLinks({ links }: ProjectLinksProps) {
-  return (
-    <div className="flex flex-wrap gap-[0.9rem]">
-      {links.repository?.github && (
-        <LinkButton href={links.repository.github}>Repository</LinkButton>
-      )}
-      {links.repository?.sourceCode && (
-        <LinkButton href={links.repository.sourceCode}>Source Code</LinkButton>
-      )}
-      {links.playable?.itch && <LinkButton href={links.playable.itch}>Play on itch.io</LinkButton>}
-      {links.playable?.steam && <LinkButton href={links.playable.steam}>Play on Steam</LinkButton>}
-      {links.playable?.googlePlay && (
-        <LinkButton href={links.playable.googlePlay}>Google Play</LinkButton>
-      )}
-      {links.playable?.appStore && <LinkButton href={links.playable.appStore}>App Store</LinkButton>}
-      {links.playable?.website && <LinkButton href={links.playable.website}>Play / Website</LinkButton>}
+    <div className="lk">
+      {present.map((item, i) => (
+        <a
+          key={item.label}
+          className={`sk${i === 0 ? " ink" : ""}`}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {item.label}
+        </a>
+      ))}
     </div>
   );
 }
 
 
 ===== components/project/ProjectOverview.tsx =====
-interface ProjectOverviewProps {
-  overview: string;
+export function ProjectOverview({ overview }: { overview: string }) {
+  return <p className="over2">{overview}</p>;
 }
 
-export function ProjectOverview({ overview }: ProjectOverviewProps) {
-  return <p className="max-w-[720px] text-muted-ink text-[0.95rem]">{overview}</p>;
-}
-
-interface ProjectFeatureListProps {
-  features: string[];
-}
-
-export function ProjectFeatureList({ features }: ProjectFeatureListProps) {
+export function ProjectFeatureList({ features }: { features: string[] }) {
   return (
-    <ul className="flex flex-col gap-3 list-none m-0 p-0">
+    <ul className="dl">
       {features.map((feature, i) => (
-        <li key={i} className="relative pl-6 text-[0.9rem] text-muted-ink">
-          <span className="absolute left-0 text-ink">—</span>
-          {feature}
-        </li>
+        <li key={i}>{feature}</li>
       ))}
     </ul>
   );
@@ -1238,37 +1266,26 @@ export function ProjectFeatureList({ features }: ProjectFeatureListProps) {
 
 ===== components/project/ProjectTeam.tsx =====
 import type { Contributor } from "@/types";
-import { Tag } from "@/components/ui/Tag";
 
-interface ProjectTeamProps {
-  contributors: Contributor[];
-}
-
-export function ProjectTeam({ contributors }: ProjectTeamProps) {
+export function ProjectTeam({ contributors }: { contributors: Contributor[] }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {contributors.map((contributor, i) => {
-        const content = (
-          <>
-            <span>{contributor.name}</span>
-            <span className="text-muted-ink"> · {contributor.role}</span>
-          </>
-        );
-
-        return contributor.website ? (
+    <div className="chips">
+      {contributors.map((c, i) => {
+        const label = `${c.name} · ${c.role}`;
+        return c.website ? (
           <a
             key={i}
-            href={contributor.website}
+            className="tag"
+            href={c.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:bg-ink hover:text-paper transition-colors"
           >
-            <Tag bold>{content}</Tag>
+            {label}
           </a>
         ) : (
-          <Tag bold key={i}>
-            {content}
-          </Tag>
+          <span key={i} className="tag">
+            {label}
+          </span>
         );
       })}
     </div>
@@ -1346,37 +1363,44 @@ export function ProjectTOC({ items }: ProjectTOCProps) {
 ===== components/sections/About.tsx =====
 import Image from "next/image";
 import { author } from "@/data/author";
-import { getProjects } from "@/lib/projects";
-import { getSkillStamps } from "@/lib/skills";
+import { skills } from "@/data/skills";
 import { SectionWrap } from "@/components/layout/SectionWrap";
 import { Tag } from "@/components/ui/Tag";
 
 export function About() {
-  const stamps = getSkillStamps(6);
-  const shippedCount = getProjects().filter((p) => p.status === "Released").length;
-
   return (
-    <SectionWrap id="about" label="About" title="Who's Building This">
-      <div className="grid grid-cols-[200px_1fr] max-[640px]:grid-cols-1 gap-10 items-start">
-        <div className="w-full aspect-square border-2 border-ink overflow-hidden">
-          <Image
-            src={author.avatar}
-            alt={author.name}
-            width={200}
-            height={200}
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        <div>
-          <p className="mb-4">{author.bio}</p>
-          <p className="mb-4">{author.heroSubtitle}</p>
-
-          <div className="flex flex-wrap gap-2 mt-5">
-            {stamps.map((stamp) => (
-              <Tag key={stamp}>{stamp}</Tag>
-            ))}
+    <SectionWrap id="bio" title="Bio" icon="face">
+      <div className="about">
+        <figure className="me">
+          <div className="portrait sk">
+            <Image
+              src={author.avatar}
+              alt={author.name}
+              width={340}
+              height={425}
+              priority={false}
+            />
           </div>
+          <figcaption>
+            <strong>{author.name}</strong>
+            <span>{author.title}</span>
+          </figcaption>
+        </figure>
+
+        <div className="abt">
+          <p>{author.bio}</p>
+
+          <h3 className="sh">Skills</h3>
+          {skills.map((group) => (
+            <div className="sg" key={group.category}>
+              <h4>{group.category}</h4>
+              <div className="pills">
+                {group.skills.map((s) => (
+                  <Tag key={s.name}>{s.name}</Tag>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </SectionWrap>
@@ -1390,69 +1414,86 @@ import { SectionWrap } from "@/components/layout/SectionWrap";
 
 export function Contact() {
   return (
-    <SectionWrap
-      id="contact"
-      label="Contact"
-      title="Let's Build Something"
-      headAlign="center"
-    >
-      <div className="max-w-[560px] mx-auto text-center">
-        <h3 className="text-[1.3rem]">
-          Got a project, role, or idea to talk about?
-        </h3>
+    <SectionWrap id="contact" title="Contact" icon="mail" className="contact">
+      <p className="lead">Let&rsquo;s build something.</p>
 
-        <p className="text-muted-ink mt-[0.6rem] mb-6 text-[0.9rem]">
-          I read every message — usually within a couple of days.
-        </p>
-
-        <a
-          href={`mailto:${author.email}`}
-          className="inline-block font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-ink text-paper transition-colors"
-        >
+      <div className="em">
+        <a className="email mono" href={`mailto:${author.email}`}>
           {author.email}
         </a>
+      </div>
 
-        <div className="flex gap-3 justify-center flex-wrap mt-6">
-          {author.socials.map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.label}
-              className="px-4 py-2 border-2 border-ink font-mono text-sm transition-colors hover:bg-ink hover:text-paper"
-            >
-              {social.label}
-            </a>
-          ))}
-        </div>
+      <div className="sl mono">
+        {author.socials.map((social) => (
+          <a
+            key={social.label}
+            className="sk ink"
+            href={social.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {social.label}
+          </a>
+        ))}
       </div>
     </SectionWrap>
   );
 }
 
+
+===== components/sections/Experience.tsx =====
+import { experience } from "@/data/experience";
+import { SectionWrap } from "@/components/layout/SectionWrap";
+import { Tag } from "@/components/ui/Tag";
+
+export function Experience() {
+  if (experience.length === 0) return null;
+
+  return (
+    <SectionWrap id="experience" title="Experience" icon="bag">
+      <div className="xp">
+        {experience.map((job, i) => (
+          <article
+            key={`${job.company}-${job.role}-${i}`}
+            className={`job sk${job.current ? " now" : ""}`}
+          >
+            <div className="jh">
+              <h3>{job.role}</h3>
+              <span className="when mono">{job.period}</span>
+            </div>
+            <p className="co">{job.company}</p>
+            <ul>
+              {job.highlights.map((h, j) => (
+                <li key={j}>{h}</li>
+              ))}
+            </ul>
+            <div className="pills">
+              {job.tags.map((t) => (
+                <Tag key={t}>{t}</Tag>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </SectionWrap>
+  );
+}
+
+
 ===== components/sections/FeaturedProjects.tsx =====
 "use client";
 
-import { useMemo, useState } from "react";
-import { getProjects } from "@/lib/projects";
+import { SectionWrap } from "@/components/layout/SectionWrap";
 import { ProjectCard } from "@/components/project/ProjectCard";
 import { ProjectFilterBar } from "@/components/project/ProjectFilterBar";
-import { SectionWrap } from "@/components/layout/SectionWrap";
+import { getProjects } from "@/lib/projects";
+import { useMemo, useState } from "react";
 
 const INITIAL_COUNT = 3;
-
-function primaryCategory(project: ReturnType<typeof getProjects>[number]) {
-  return project.genres?.[0] ?? project.projectType;
-}
+const CATEGORIES = ["All", "Prototypes", "Polished", "Real World", "Game jam"];
 
 export function FeaturedProjects() {
   const projects = useMemo(() => getProjects(), []);
-
-  const categories = useMemo(() => {
-    const unique = Array.from(new Set(projects.map(primaryCategory)));
-    return ["All", ...unique];
-  }, [projects]);
 
   const [activeCategory, setActiveCategory] = useState("All");
   const [expanded, setExpanded] = useState(false);
@@ -1460,11 +1501,11 @@ export function FeaturedProjects() {
   const visibleProjects = useMemo(() => {
     return projects.filter((project, index) => {
       const matchesCategory =
-        activeCategory === "All" || primaryCategory(project) === activeCategory;
+        activeCategory === "All" || project.category === activeCategory;
       const isExtra = index >= INITIAL_COUNT;
-      const visible =
-        matchesCategory && (expanded || !isExtra || activeCategory !== "All");
-      return visible;
+      return (
+        matchesCategory && (expanded || !isExtra || activeCategory !== "All")
+      );
     });
   }, [projects, activeCategory, expanded]);
 
@@ -1472,35 +1513,33 @@ export function FeaturedProjects() {
     activeCategory === "All" && projects.length > INITIAL_COUNT;
 
   return (
-    <SectionWrap
-      id="work"
-      label="Projects "
-      title="Selected Work"
-      description={`Collection of small worlds`}
-      fullWidthBorder
-    >
+    <SectionWrap id="projects" title="Projects" icon="ctrl">
       <ProjectFilterBar
-        categories={categories}
+        categories={CATEGORIES}
         active={activeCategory}
-        onSelect={(category) => {
-          setActiveCategory(category);
-        }}
+        onSelect={setActiveCategory}
       />
 
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-6">
+      <div className="grid">
         {visibleProjects.map((project) => (
           <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
 
+      {visibleProjects.length === 0 && (
+        <p style={{ fontSize: 24, color: "var(--soft)" }}>
+          No projects in this category yet.
+        </p>
+      )}
+
       {showViewAll && (
-        <div className="text-center mt-8">
+        <div className="allwrap">
           <button
             type="button"
+            className="more sk ink"
             onClick={() => setExpanded((prev) => !prev)}
-            className="font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
           >
-            {expanded ? "Show Fewer Projects" : "View All Projects"}
+            {expanded ? "Show fewer projects" : "View all projects"}
           </button>
         </div>
       )}
@@ -1508,111 +1547,285 @@ export function FeaturedProjects() {
   );
 }
 
-
 ===== components/sections/Hero.tsx =====
 import { author } from "@/data/author";
-import { Label } from "@/components/ui/Label";
 
 export function Hero() {
   return (
-    <section
-      id="top"
-      className="min-h-screen flex flex-col justify-center items-center text-center max-w-[760px] mx-auto px-[var(--gap)] py-[clamp(3.5rem,9vw,6.5rem)]"
-    >
-      <Label className="mb-[1.1rem]">{author.title}</Label>
-      <h1 className="text-[clamp(2.2rem,5.5vw,3.6rem)] leading-[1.15]">
-        {author.tagline}
-      </h1>
-      <p className="max-w-[480px] mx-auto mt-5 text-muted-ink text-base">
-        {author.heroSubtitle}
-      </p>
-      <div className="flex gap-[0.9rem] justify-center flex-wrap mt-8">
-        <a
-          href="#work"
-          className="font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-ink text-paper transition-colors hover:bg-paper hover:text-ink"
-        >
-          View Work
-        </a>
-        <a
-          href="#contact"
-          className="font-mono text-[0.82rem] tracking-[0.03em] px-[1.4rem] py-3 border-2 border-ink bg-paper text-ink transition-colors hover:bg-ink hover:text-paper"
-        >
-          Say Hello
-        </a>
-      </div>
-    </section>
+    <header className="hero" id="top">
+      <h1>{author.tagline}</h1>
+      <p>{author.heroSubtitle}</p>
+    </header>
+  );
+}
+
+===== components/sketch/HeroDoodle.tsx =====
+/** Hand-drawn hero illustration: a player at a gap, deciding how to jump. */
+export function HeroDoodle() {
+  return (
+    <svg className="doodle" viewBox="0 0 470 420" role="img" aria-label="Sketch of a player at a gap, deciding how to jump">
+      <defs>
+        <pattern id="h1" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <line x1="0" y1="0" x2="0" y2="10" style={{ strokeWidth: "2", strokeOpacity: ".55" }} />
+        </pattern>
+        <pattern id="h3" width="12" height="12" patternUnits="userSpaceOnUse">
+          <circle cx="6" cy="6" r="1.8" style={{ fill: "var(--ink)", stroke: "none" }} />
+        </pattern>
+      </defs>
+      <g filter="url(#rough2)">
+        <path d="M14.6 257.1C68.4 255.2 102.6 255.1 155 255.5Q159.6 255.4 160.6 259.6C160.7 274.8 160.2 284.9 159.9 297.7Q160.3 302.7 155.6 301.6C115.8 300.5 67.9 301.1 14.3 301.9Q10.2 301.3 10.6 299.3C10 286.7 10.1 275.7 10 260.8Q10.3 256.6 14.7 257.1L19.1 257.9" className="b" />
+        <path d="M14.6 257.1C68.4 255.2 102.6 255.1 155 255.5Q159.6 255.4 160.6 259.6C160.7 274.8 160.2 284.9 159.9 297.7Q160.3 302.7 155.6 301.6C115.8 300.5 67.9 301.1 14.3 301.9Q10.2 301.3 10.6 299.3C10 286.7 10.1 275.7 10 260.8Q10.3 256.6 14.7 257.1L19.1 257.9" fill="url(#h1)" />
+        <path d="M309.2 204.4C362.6 205.2 410 205.2 455.5 205.1Q459.7 203.7 459 209.2C458.3 221.8 458.5 231.9 458.6 245.6Q460.3 249.4 455.3 250.3C409 249 361.3 248.9 309.2 249.4Q303.6 249.6 304 246C303.7 234.2 303.8 218.3 304.2 206.8Q304.3 204.4 309 204.4L313.9 203.8" className="b" />
+        <path d="M309.2 204.4C362.6 205.2 410 205.2 455.5 205.1Q459.7 203.7 459 209.2C458.3 221.8 458.5 231.9 458.6 245.6Q460.3 249.4 455.3 250.3C409 249 361.3 248.9 309.2 249.4Q303.6 249.6 304 246C303.7 234.2 303.8 218.3 304.2 206.8Q304.3 204.4 309 204.4L313.9 203.8" fill="url(#h1)" />
+        <path d="M160 350l14-32 14 32 14-32 14 32 14-32 14 32 14-32 14 32 14-32 14 32 14-32 14 32" fill="url(#h3)" />
+        <path d="M135.5 216.2C133.6 216.2 127.6 217.4 124.5 216.1C121.3 214.8 118 211.5 116.7 208.4C115.5 205.3 115.5 200.6 116.9 197.6C118.2 194.6 121.6 191.5 124.7 190.2C127.9 188.9 132.5 188.4 135.6 189.6C138.6 190.8 141.6 194.5 142.8 197.6C144 200.7 143.8 205.2 142.5 208.2C141.3 211.1 137.6 214.2 135.1 215.5C132.7 216.9 129.1 216.2 127.9 216.3" className="b" />
+        <path className="n" d="M130 217V243M130 225L112 237M130 225L150 215M130 243L118 256M130 243L142 256" />
+        <path d="M50.5 128C50.9 124.1 48.7 110.8 53.3 104.5C58 98.1 68.7 92.2 78.4 89.8C88.2 87.5 102.9 87.2 111.9 90.4C120.8 93.6 129 102 132.1 108.9C135.3 115.7 135 125 130.7 131.3C126.4 137.6 116.1 144.2 106.4 146.5C96.7 148.7 81.2 148 72.3 144.8C63.4 141.6 56.8 132.9 53 127.3C49.2 121.7 50.1 113.9 49.5 111.3" className="b" />
+        <path d="M121.9 166.3C121.4 167.1 120.3 170.4 118.7 171.2C117.2 172 114.2 172.1 112.8 171.2C111.3 170.3 109.9 167.5 110 165.7C110 164 111.8 161.5 113.3 160.7C114.8 159.9 117.7 160.1 119.1 161.1C120.5 162 121.5 164.9 121.8 166.3C122.1 167.7 121.1 168.9 121 169.4" className="b" />
+        <path d="M123.2 178.7C123.7 178.8 125.9 178.8 126.6 179.5C127.2 180.2 127.6 181.9 127.3 182.9C127 183.9 125.8 185.1 124.9 185.3C123.9 185.6 122.2 185.2 121.5 184.4C120.8 183.7 120.3 182 120.6 181C120.8 180.1 122.5 179.2 123.2 178.8C124 178.5 124.7 178.9 125 178.9" className="b" />
+        <path className="n dash" d="M152 196Q228 60 302 198" />
+        <path className="n" d="M288 180L302 198 281 199" />
+        <path className="n dash" style={{ strokeOpacity: ".45" }} d="M152 196Q200 130 236 318" />
+        <path className="n" d="M226 312l20 20M246 312l-20 20" />
+        <path d="M363.5 171.7C364.3 169.6 365.3 162.2 368.1 159.4C371 156.6 376.5 154.5 380.5 154.7C384.5 154.9 389.4 157.7 392.1 160.7C394.9 163.6 397.2 168.4 397.1 172.4C397 176.3 394.4 181.4 391.5 184.1C388.6 186.8 383.6 188.7 379.7 188.6C375.7 188.5 370.5 186.4 367.9 183.5C365.3 180.7 364.1 174.9 363.9 171.5C363.7 168.1 366.2 164.6 366.7 163.3" className="b" />
+        <path className="n" d="M380 162v20M373 172h14" />
+        <path className="n" d="M430 204V140" />
+        <path d="M430.5 139.7C440.7 143.9 453.4 149.6 461.7 152.7C453.1 156.8 442.5 160.7 430.1 165.4C430.8 154.5 430.6 146 430.5 137.5" className="b" />
+        <path className="n" d="M232 64C246 84 218 98 228 118M217 108L228 120 238 106" />
+      </g>
+      <text className="t" x="92" y="130" style={{ fontSize: "38px" }}>
+        ?
+      </text>
+      <text className="t" x="160" y="46" style={{ fontSize: "26px" }} transform="rotate(-6 160 46)">
+        this moment!
+      </text>
+      <use href="#heart" x="14" y="14" width="30" height="30" className="hz" />
+      <use href="#heart" x="50" y="14" width="30" height="30" className="hz" />
+      <use href="#heart" x="86" y="14" width="30" height="30" style={{ fill: "none" }} />
+    </svg>
   );
 }
 
 
-===== components/ui/Button.tsx =====
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { Slot } from "radix-ui"
+===== components/sketch/RoughBoxes.tsx =====
+"use client";
 
-import { cn } from "@/lib/utils"
+import { useEffect } from "react";
+import rough from "roughjs";
 
-const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
-        outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-        destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
-        link: "text-primary underline-offset-4 hover:underline",
-      },
-      size: {
-        default:
-          "h-8 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),10px)] px-2 text-xs in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-8",
-        "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-lg [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
-        "icon-lg": "size-9",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-)
+/**
+ * Upgrades every `.sk` / `.f` element with a hand-drawn rough.js border + fill.
+ * Until this runs (SSR, first paint, or JS disabled) the CSS `::before` fallback
+ * in globals.css is shown, so nothing looks broken.
+ */
+export function RoughBoxes() {
+  useEffect(() => {
+    const G = rough.generator();
+    const root = document.documentElement;
+    const SEL = ".sk,.f";
+    const seeds = new WeakMap<Element, number>();
+    const tracked = new WeakSet<Element>();
+    let counter = 0;
 
-function Button({
-  className,
-  variant = "default",
-  size = "default",
-  asChild = false,
-  ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }) {
-  const Comp = asChild ? Slot.Root : "button"
+    const roundedRect = (w: number, h: number, r: number) =>
+      `M${r} 0H${w - r}Q${w} 0 ${w} ${r}V${h - r}Q${w} ${h} ${w - r} ${h}H${r}Q0 ${h} 0 ${h - r}V${r}Q0 0 ${r} 0Z`;
 
-  return (
-    <Comp
-      data-slot="button"
-      data-variant={variant}
-      data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
-      {...props}
-    />
-  )
+    function draw(el: HTMLElement) {
+      const w = el.offsetWidth;
+      const h = el.offsetHeight;
+      if (w < 4 || h < 4) return;
+
+      el.querySelector(":scope > svg.rg")?.remove();
+
+      const cs = getComputedStyle(root);
+      const ink = cs.getPropertyValue("--ink").trim();
+      const card = cs.getPropertyValue("--card").trim();
+      const c = el.classList;
+      const solid = c.contains("ink") || c.contains("on");
+
+      let seed = seeds.get(el);
+      if (!seed) {
+        seed = ++counter * 7 + 3;
+        seeds.set(el, seed);
+      }
+
+      const path = roundedRect(w - 6, h - 6, Math.min(9, h / 3));
+      const base = {
+        seed,
+        roughness: h < 50 ? 0.8 : 1.5,
+        bowing: h < 50 ? 1 : 1.8,
+      };
+      const parts: string[] = [];
+      const add = (o: Record<string, unknown>) => {
+        const opts = { ...base, ...o } as Parameters<typeof G.path>[1];
+        G.toPaths(G.path(path, opts)).forEach((p) => {
+          parts.push(
+            `<path d="${p.d}" fill="${p.fill || "none"}" stroke="${p.stroke || "none"}" stroke-width="${p.strokeWidth}" stroke-linecap="round" stroke-linejoin="round"/>`
+          );
+        });
+      };
+
+      add({ fill: solid ? ink : card, fillStyle: "solid", stroke: "none" });
+      if (!solid) {
+        if (c.contains("hach")) {
+          add({
+            fill: ink,
+            fillStyle: "hachure",
+            hachureGap: h < 70 ? 16 : 9,
+            fillWeight: 1.1,
+            hachureAngle: -45,
+            stroke: "none",
+          });
+        } else if (c.contains("dots")) {
+          add({ fill: ink, fillStyle: "dots", hachureGap: 11, fillWeight: 2, stroke: "none" });
+        }
+      }
+      add({ stroke: ink, strokeWidth: h < 50 ? 1.8 : 2.4, fill: "none" });
+
+      el.insertAdjacentHTML(
+        "afterbegin",
+        `<svg class="rg" viewBox="-3 -3 ${w} ${h}" aria-hidden="true">${parts.join("")}</svg>`
+      );
+    }
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      entries.forEach((e) => draw(e.target as HTMLElement));
+    });
+    const classObserver = new MutationObserver((mutations) => {
+      mutations.forEach((m) => draw(m.target as HTMLElement));
+    });
+
+    function scan() {
+      document.querySelectorAll<HTMLElement>(SEL).forEach((el) => {
+        if (tracked.has(el)) return;
+        tracked.add(el);
+        resizeObserver.observe(el);
+        classObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+        draw(el);
+      });
+    }
+
+    // Pick up elements added later (route changes, filters, expanded lists).
+    let raf = 0;
+    const domObserver = new MutationObserver(() => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(scan);
+    });
+
+    root.classList.add("rj");
+    scan();
+    domObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      cancelAnimationFrame(raf);
+      domObserver.disconnect();
+      resizeObserver.disconnect();
+      classObserver.disconnect();
+      root.classList.remove("rj");
+      document.querySelectorAll("svg.rg").forEach((n) => n.remove());
+    };
+  }, []);
+
+  return null;
 }
 
-export { Button, buttonVariants }
+
+===== components/sketch/SketchDefs.tsx =====
+/**
+ * Hidden SVG library used across the site: the "rough" displacement filters,
+ * hatch/dot patterns and the hand-drawn icons (#ctrl, #bag, #face, #mail, #heart, #arr).
+ * Rendered once in app/layout.tsx.
+ */
+export function SketchDefs() {
+  return (
+    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+      <defs>
+        <pattern id="sh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+          <line x1="0" y1="0" x2="0" y2="9" style={{ stroke: "var(--ink)", strokeWidth: "2", strokeOpacity: ".55" }} />
+        </pattern>
+        <pattern id="sd" width="11" height="11" patternUnits="userSpaceOnUse">
+          <circle cx="5" cy="5" r="1.7" style={{ fill: "var(--ink)", stroke: "none" }} />
+        </pattern>
+      </defs>
+      <filter id="rough" x="-3%" y="-3%" width="106%" height="106%">
+        <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="rough2" x="-5%" y="-20%" width="110%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="9" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <symbol id="ctrl" viewBox="-6 0 112 64">
+        <path d="M22 10h56c10 0 16 8 18 24l2 16c1 8-8 12-14 6L76 44H24L12 56C6 62-3 58-2 50l2-16C2 18 12 10 22 10z" />
+        <path d="M26 20v14M19 27h14" />
+        <path d="M68.3 23.6C68.4 22.9 68.1 20.6 68.8 19.6C69.5 18.7 71.4 17.7 72.5 17.9C73.6 18 75.1 19.4 75.6 20.4C76 21.5 76 23.5 75.3 24.4C74.6 25.3 72.7 26.1 71.6 26C70.4 25.8 69 24.3 68.4 23.6C67.8 22.8 68.2 21.8 68.2 21.5" />
+        <path d="M81.9 36C81.3 35.7 78.9 35 78.3 34C77.8 33 78 30.9 78.6 29.9C79.3 29 81 28.1 82.1 28.1C83.3 28.2 85 29.1 85.6 30.1C86.1 31.1 86 33.1 85.4 34.1C84.8 35 82.8 35.6 81.9 35.8C80.9 36 80.3 35.3 79.9 35.2" />
+      </symbol>
+      <symbol id="bag" viewBox="0 0 80 64">
+        <path d="M8.6 22.3C26 20.4 52 21.6 72 20.5Q75.5 21 75.8 25C76.6 33 76.2 44 75.4 54Q74.6 58 70.5 57.8C52 58.6 28 58.2 10 58Q5.5 57.6 5 53.5C4.2 44 4.6 32 5 25.5Q5.4 22 8.6 22.3" />
+        <path d="M28 21C28 14 29 10.5 33 10C41 9.4 49 10 52 10.4C54.5 11 54.5 14.5 54.3 21" />
+        <path d="M5.5 36C26 39 54 38 75.5 35.5" />
+        <path d="M37 33C37 37.5 37.4 41 37.2 44L43.6 44.2C43.4 41 43.6 37.5 43.4 34" />
+      </symbol>
+      <symbol id="face" viewBox="0 0 80 70">
+        <path d="M68.2 42.7C66.1 45.6 61.3 56.4 55.8 60.2C50.2 63.9 41.5 66 35.1 65C28.8 64 21.2 59.4 17.5 54.2C13.9 48.9 11.9 39.8 13 33.4C14.2 27 19.1 19.4 24.4 15.6C29.7 11.7 38.4 9.1 44.8 10.2C51.3 11.2 59.4 16.6 63 21.9C66.6 27.3 66.6 36.8 66.1 42.3C65.6 47.9 61 53.2 60 55.3" />
+        <path d="M36.4 34.5C35.7 35.3 34.2 38.5 32.5 39.3C30.9 40.2 28.3 40.1 26.4 39.5C24.6 38.9 22.5 37.2 21.6 35.5C20.8 33.8 20.9 31.2 21.5 29.3C22.1 27.5 23.8 25.4 25.5 24.5C27.2 23.6 30 23.5 31.8 24.2C33.6 24.9 35.7 26.8 36.4 28.5C37.1 30.3 36.5 32.9 36.1 34.5C35.6 36.1 34.2 37.4 33.8 37.9" />
+        <path d="M52.5 24C53.4 24.6 56.5 26 57.6 27.6C58.6 29.2 59.2 31.7 58.8 33.6C58.4 35.4 56.9 37.5 55.4 38.5C53.8 39.5 51.3 39.9 49.5 39.5C47.7 39.2 45.4 37.9 44.4 36.4C43.3 34.9 42.7 32.3 43 30.4C43.4 28.6 45 26.3 46.6 25.4C48.2 24.4 50.8 24.5 52.5 24.7C54.1 24.8 55.7 26 56.3 26.3" />
+        <path d="M37 32h6M25 52q15 12 30 0" />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 80 60">
+        <path d="M8.9 7.5C30.8 7.6 50.8 7.7 72.1 7.2Q76.1 7.9 76.9 11.5C76.4 24.8 75.9 35.3 75.1 49.3Q76 54.2 71.8 54.3C53.6 54.3 30.3 54.4 7.9 53.8Q4.1 54.1 3.4 50C3.9 39.5 3.6 25.4 3 11Q3.8 8.4 8.7 7.5L11 7.4" />
+        <path d="M4 12l36 26 36-26" />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 60 60">
+        <path d="M30 54C6 36 4 16 20 12c8-2 10 4 10 8 0-4 2-10 10-8 16 4 14 24-10 42z" />
+      </symbol>
+      <symbol id="arr" viewBox="0 0 70 40">
+        <path d="M3 24C18 6 34 34 62 19" />
+        <path d="M50 8L63 19 49 30" />
+      </symbol>
+    </svg>
+  );
+}
+
+
+===== components/ui/DashList.tsx =====
+interface DashListProps {
+  items: React.ReactNode[];
+}
+
+export function DashList({ items }: DashListProps) {
+  return (
+    <ul className="flex flex-col gap-3 list-none m-0 p-0">
+      {items.map((item, i) => (
+        <li key={i} className="relative pl-6 text-[0.9rem] text-muted-ink">
+          <span className="absolute left-0 text-ink">—</span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+
+===== components/ui/DividedList.tsx =====
+export function DividedList({ children }: { children: React.ReactNode }) {
+  return <div className="flex flex-col divide-y divide-ink">{children}</div>;
+}
+
+interface DividedItemProps {
+  title?: string;
+  children: React.ReactNode;
+}
+
+export function DividedItem({ title, children }: DividedItemProps) {
+  return (
+    <div className="py-6 first:pt-0 last:pb-0">
+      {title && <h4 className="text-[0.95rem] mb-3">{title}</h4>}
+      {children}
+    </div>
+  );
+}
 
 
 ===== components/ui/Label.tsx =====
@@ -1623,12 +1836,76 @@ interface LabelProps {
   className?: string;
 }
 
-/** Small uppercase monospace overline used above headings throughout the site. */
 export function Label({ children, className }: LabelProps) {
   return (
-    <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted-ink">
+    <span className={cn("font-mono text-[0.7rem] uppercase tracking-[0.12em] text-muted-ink", className)}>
       {children}
     </span>
+  );
+}
+
+
+===== components/ui/Pill.tsx =====
+import { cn } from "@/lib/utils";
+
+const SIZES = {
+  md: "text-[0.82rem] px-[1.4rem] py-3",
+  sm: "text-[0.72rem] px-3 py-[0.35rem]",
+};
+
+const VARIANTS = {
+  filled: "bg-ink text-paper hover:bg-paper hover:text-ink",
+  outline: "bg-paper text-ink hover:bg-ink hover:text-paper",
+};
+
+interface PillStyleProps {
+  variant?: keyof typeof VARIANTS;
+  size?: keyof typeof SIZES;
+  className?: string;
+}
+
+function pillClass({ variant = "outline", size = "md", className }: PillStyleProps) {
+  return cn(
+    "inline-block font-mono tracking-[0.03em] border-2 border-ink transition-colors",
+    VARIANTS[variant],
+    SIZES[size],
+    className
+  );
+}
+
+interface PillProps extends PillStyleProps {
+  href: string;
+  external?: boolean;
+  onClick?: () => void;
+  "aria-label"?: string;
+  children: React.ReactNode;
+}
+
+export function Pill({ href, external = false, onClick, children, "aria-label": ariaLabel, ...style }: PillProps) {
+  return (
+    <a
+      href={href}
+      onClick={onClick}
+      aria-label={ariaLabel}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      className={pillClass(style)}
+    >
+      {children}
+    </a>
+  );
+}
+
+interface PillButtonProps extends PillStyleProps {
+  onClick?: () => void;
+  children: React.ReactNode;
+}
+
+export function PillButton({ onClick, children, ...style }: PillButtonProps) {
+  return (
+    <button type="button" onClick={onClick} className={pillClass(style)}>
+      {children}
+    </button>
   );
 }
 
@@ -1639,26 +1916,40 @@ import { cn } from "@/lib/utils";
 interface TagProps {
   children: React.ReactNode;
   className?: string;
-  /** Slightly larger/heavier chip, used for meta chips in the project header. */
+  /** Use the `.tag` look (project-page chips) instead of the card `.pill`. */
   bold?: boolean;
 }
 
-/** Small filled pill. Purely informational — never interactive/clickable. */
+/** Small filled pill. Purely informational — never interactive. */
 export function Tag({ children, className, bold = false }: TagProps) {
+  return <span className={cn(bold ? "tag" : "pill", className)}>{children}</span>;
+}
+
+
+===== components/ui/ToggleChip.tsx =====
+import { cn } from "@/lib/utils";
+
+interface ToggleChipProps {
+  active: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}
+
+export function ToggleChip({ active, onClick, children }: ToggleChipProps) {
   return (
-    <span
+    <button
+      type="button"
+      onClick={onClick}
       className={cn(
-        "inline-block font-mono rounded-full bg-ink/[0.08] text-ink/90",
-        bold
-          ? "text-[0.7rem] tracking-[0.02em] px-3 py-1"
-          : "text-[0.66rem] tracking-[0.02em] px-2.5 py-0.5",
-        className
+        "font-mono text-[0.72rem] tracking-[0.03em] border-2 border-ink px-3 py-1.5 transition-colors cursor-pointer",
+        active ? "bg-ink text-paper" : "hover:bg-ink hover:text-paper"
       )}
     >
       {children}
-    </span>
+    </button>
   );
 }
+
 
 ===== data/author.ts =====
 import type { Author } from "@/types/types";
@@ -1668,8 +1959,7 @@ export const author: Author = {
   title: "Unity Developer",
 tagline: "Gameplay Programmer & Unity Developer",
 
-  heroSubtitle:
-    "I build gameplay systems, editor tools, and polished experiences using Unity and C#.",
+  heroSubtitle: "I build gameplay systems, editor tools, and polished experiences using Unity and C#.",
   bio: "Unity Developer with hands-on experience building 2D/3D gameplay systems, mechanics, and editor tools in Unity using C#. Comfortable working with animations, prefabs, particle systems, physics, and UI/event-driven workflows, with practical experience optimizing performance for mobile devices and collaborating closely with designers and artists in agile, cross-functional teams.",
   avatar: "/profile.jpg",
   resumeUrl: "/Gunaraj Poojary Resume.pdf",
@@ -1691,11 +1981,35 @@ tagline: "Gameplay Programmer & Unity Developer",
 };
 
 
+===== data/experience.ts =====
+import type { Experience } from "@/types/types";
+
+export const experience: Experience[] = [
+  {
+    role: "Your Current Role",
+    company: "Company / Studio Name",
+    period: "20XX – Present",
+    current: true,
+    highlights: [
+      "Describe a system, feature or tool you built and the result it had.",
+      "Add a second highlight — keep each one to a sentence or two.",
+    ],
+    tags: ["Unity", "C#"],
+  },
+  {
+    role: "Previous Role",
+    company: "Company / Studio Name",
+    period: "20XX – 20XX",
+    highlights: ["Describe what you worked on and what you learned."],
+    tags: ["Unity", "C#"],
+  },
+];
+
+
 ===== data/projects.ts =====
 import type { Project } from "@/types";
 
 export const projects: Project[] = [
-/*
   {
     slug: "this-is-blast-clone",
     title: "This Is Blast! Clone",
@@ -1706,11 +2020,11 @@ export const projects: Project[] = [
     status: "Released",
     projectType: "Game",
 
-    playableEmbed: {
-    url: "/games/my-unity-game/index.html",
-    aspectRatio: "16/9",
-    buildSize: "62 MB",
-  },
+    // playableEmbed: {
+    // url: "/games/my-unity-game/index.html",
+    // aspectRatio: "16/9",
+    // buildSize: "62 MB",
+  // },
   
     thumbnail: "/images/projects/thisisblast/Level17.jpg",
     cover: "/images/projects/thisisblast/Level17.jpg",
@@ -1889,372 +2203,223 @@ export const projects: Project[] = [
       },
     ],
   },
-  */
+
 
   // Dynamic Inventory System
-  // {
-  //   slug: "dynamic-inventory-system",
-  //   title: "Dynamic Inventory System",
-  //   subtitle: "A Gameplay System",
-  //   featured: true,
-  //   order: 2,
-
-  //   status: "Released",
-  //   projectType: "Gameplay System",
-
-  //   thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
-  //   cover: "/images/projects/inventorysystem/inventory-system-preview.png",
-  //   videos: [
-  //     { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
-  //   ],
-
-  //   overview:
-  //     "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
-  //   features: [
-  //     "Three item categories: Weapons (non-stackable), Armor (non-stackable), Resources (stackable)",
-  //     "Stack handling for resources with ItemStack helper",
-  //     "Automatic compaction of inventory after removals (shifts items left)",
-  //     "Tab-based UI with capacity counters (e.g. 12/40)",
-  //     "Auto-selection of first occupied slot when opening/switching tabs",
-  //     "Shop generated from ScriptableObject database (SOItemDatabase)",
-  //     "DOTween-based UI polish: button press/hover, slot select scale, popup animations",
-  //     "ScriptableObject-driven animation configuration (SOTweenButtonConfig)",
-  //     "Event-driven communication via GameEvents (decoupled systems)",
-  //     "MVP (Model–View–Presenter) structure for clean separation and testability",
-  //   ],
-
-  //   // Classification
-  //   genres: ["RPG"],
-  //   platforms: [{ name: "Windows" }],
-
-  //   // Technology
-  //   engine: "Unity 6",
-  //   languages: ["C#"],
-  //   technologies: [
-  //     { name: "ScriptableObjects", category: "Architecture" },
-  //     { name: "Unity UI (UGUI)", category: "Tool" },
-  //     { name: "DOTween", category: "Package" },
-  //   ],
-  //   architecture: {
-  //     principles: ["SOLID", "OOP"],
-  //     patterns: ["Observer", "Object Pooling", "MVP"],
-  //   },
-
-  //   // Team
-  //   teamSize: 1,
-  //   contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
-
-  //   // My Role
-  //   roles: ["Gameplay Programmer", "UI Programmer"],
-  //   contributions: [
-  //     {
-  //       category: "Gameplay",
-  //       items: ["Implemented core mechanics"],
-  //     },
-  //   ],
-
-  //   // Timeline
-  //   duration: {
-  //     start: "2025-04",
-  //     end: "2025-05",
-  //   },
-
-  //   codeSamples: [
-  //     {
-  //       title: "Gameplay System",
-  //       description: "Inventory System",
-  //       files: [
-  //         {
-  //           name: "Inventory Model",
-  //           path: "/codes/projects/inventorysystem/Inventory.cs",
-  //         },
-  //         {
-  //           name: "Inventory Presenter",
-  //           path: "/codes/projects/inventorysystem/InventoryPresenter.cs",
-  //         },
-  //         {
-  //           name: "Inventory Manager",
-  //           path: "/codes/projects/inventorysystem/InventoryManager.cs",
-  //         },
-  //         {
-  //           name: "Item Stack",
-  //           path: "/codes/projects/inventorysystem/ItemStack.cs",
-  //         },
-  //         {
-  //           name: "Item Configuration",
-  //           path: "/codes/projects/inventorysystem/SOItemConfig.cs",
-  //         },
-  //         {
-  //           name: "Inventory UI",
-  //           path: "/codes/projects/inventorysystem/UIInventory.cs",
-  //         },
-  //         {
-  //           name: "Inventory Item Slot",
-  //           path: "/codes/projects/inventorysystem/UIInventoryItemSlot.cs",
-  //         },
-  //       ],
-  //     },
-  //   ],
-
-  //   // Links
-  //   links: {
-  //     repository: {
-  //       github:
-  //         "https://github.com/GunarajPoojary/Unity3D-Dynamic-Inventory-System",
-  //     },
-  //   },
-  // },
-
-  // // Interaction System
-  // {
-  //   slug: "interaction-system",
-  //   title: "Interaction System",
-  //   subtitle: "A gameplay mechanic",
-  //   featured: false,
-  //   order: 3,
-
-  //   status: "Released",
-  //   projectType: "Gameplay Mechanic",
-
-  //   thumbnail:
-  //     "/images/projects/interactionsystem/interaction-system-preview.png",
-  //   cover: "/images/projects/interactionsystem/interaction-system-preview.png",
-  //   videos: [
-  //     { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
-  //   ],
-
-  //   overview:
-  //     "A robust and extensible interaction system for third-person Unity games, designed to manage interactions with objects like chests, doors, NPCs, and in-world UI prompts. Built with modular architecture using ScriptableObjects for event-driven communication and clean separation between gameplay logic, input, and UI systems.",
-  //   features: [
-  //     "Third-person camera system with smooth player-controlled rotation using Cinemachine.",
-  //     "Modular interaction framework using IInteractable interface and ScriptableObject event channels.",
-  //     "Visual feedback system with outline highlights and floating UI prompts.",
-  //     "Event-driven architecture ensuring decoupled communication between systems.",
-  //     "Example interactable objects including chests, doors, computers, and NPCs.",
-  //     "Input handling powered by Unity's New Input System with flexible device bindings.",
-  //     "Billboard UI system that maintains camera-facing orientation.",
-  //     "Animation integration with DOTween for smooth object interactions.",
-  //   ],
-
-  //   // Classification
-  //   platforms: [{ name: "Windows" }],
-
-  //   // Technology
-  //   engine: "Unity 6",
-  //   languages: ["C#"],
-  //   technologies: [
-  //     { name: "ScriptableObjects", category: "Architecture" },
-  //     { name: "State Machines", category: "Pattern" },
-  //     { name: "DOTween", category: "Package" },
-  //   ],
-  //   architecture: {
-  //     principles: ["SOLID"],
-  //     patterns: ["Observer", "Object Pooling"],
-  //   },
-
-  //   // Team
-  //   teamSize: 1,
-  //   contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
-
-  //   // My Role
-  //   roles: ["Gameplay Programmer"],
-  //   contributions: [
-  //     {
-  //       category: "Gameplay",
-  //       items: ["Implemented core mechanics of the game"],
-  //     },
-  //   ],
-
-  //   // Timeline
-  //   duration: {
-  //     start: "2025-09",
-  //     end: "2025-09",
-  //   },
-
-  //   codeSamples: [
-  //     {
-  //       title: "Core Gameplay Mechanics",
-  //       description: "Character interaction system",
-  //       files: [
-  //         {
-  //           name: "Chest",
-  //           path: "/codes/projects/interactionsystem/Chest.cs",
-  //         },
-  //         {
-  //           name: "Door",
-  //           path: "/codes/projects/interactionsystem/Door.cs",
-  //         },
-  //         {
-  //           name: "DoorComputer",
-  //           path: "/codes/projects/interactionsystem/DoorComputer.cs",
-  //         },
-  //         {
-  //           name: "IInteractable",
-  //           path: "/codes/projects/interactionsystem/IInteractable.cs",
-  //         },
-  //         {
-  //           name: "Interactor",
-  //           path: "/codes/projects/interactionsystem/Interactor.cs",
-  //         },
-  //       ],
-  //     },
-  //   ],
-
-  //   // Links
-  //   links: {
-  //     repository: {
-  //       github:
-  //         "https://github.com/GunarajPoojary/Unity3D-ThirdPerson_Interaction",
-  //     },
-  //   },
-  // },
-
   {
-    slug: "platformer-movement-controller",
-    title: "Platformer Movement Controller",
-    subtitle: "A pixel platformer character controller",
+    slug: "dynamic-inventory-system",
+    title: "Dynamic Inventory System",
+    subtitle: "A Gameplay System",
     featured: true,
-    order: 1,
-// webgl link: https://play.unity.com/en/games/6e37d9a5-df1f-4320-bbaf-26f9ab28ce8e/platformer-character-movement
-    status: "Released",
-    projectType: "Gameplay Mechanic",
-  
-    thumbnail: "/images/projects/thisisblast/Level17.jpg",
-    cover: "/images/projects/thisisblast/Level17.jpg",
-    screenshots: [
-      {
-        image: "/images/projects/thisisblast/Level1.jpg",
-        caption: "Level 1",
-      },
-      {
-        image: "/images/projects/thisisblast/Level2.jpg",
-        caption: "Level 2",
-      },
-      {
-        image: "/images/projects/thisisblast/Level6.jpg",
-        caption: "Level 6",
-      },
-      {
-        image: "/images/projects/thisisblast/Level8.jpg",
-        caption: "Level 8",
-      },
-      {
-        image: "/images/projects/thisisblast/Level9.jpg",
-        caption: "Level 9",
-      },
-      {
-        image: "/images/projects/thisisblast/Level16.jpg",
-        caption: "Level 16",
-      },
-      {
-        image: "/images/projects/thisisblast/Level16WithGuide.jpg",
-        caption: "Connected Shooter Type Tutorial",
-      },
-      {
-        image: "/images/projects/thisisblast/Level17.jpg",
-        caption: "Level 17",
-      },
-      {
-        image: "/images/projects/thisisblast/Level19.jpg",
-        caption: "Level 19",
-      },
-    ],
-    videos: [
-      {
-        type: "video",
-        url: "/videos/projects/thisisblast/gameplaylevel17.mp4",
-        caption: "Level 17 gameplay",
-      },
-      {
-        type: "drive",
-        url: "https://drive.google.com/file/d/1WTmm501YAIn5FYw4fGZttcogTjcHBAsW/view?usp=sharing",
-        caption: "Level 1-20 gameplay",
-      },
-    ],
+    order: 2,
 
-    codeSamples: [
-      {
-        title: "Core Game Objects",
-        description: "Core Blocks Implementation",
-        files: [
-          {
-            name: "ColorBlock",
-            path: "/codes/projects/thisisblast/ColorBlock.cs",
-          },
-          { name: "Shooter", path: "/codes/projects/thisisblast/Shooter.cs" },
-        ],
-      },
+    status: "Released",
+    projectType: "Gameplay System",
+
+    thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
+    cover: "/images/projects/inventorysystem/inventory-system-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/inventorysystem/gameplay.mp4" },
     ],
 
     overview:
-      "A 3D mobile puzzle shooter built in Unity featuring the complete gameplay loop, progression systems, tutorials, and polished player experience.",
+      "A modular inventory model, a presenter that mediates between model & view, a fully featured UI (tabs, grid, overview, quantity selector), a shop generated from ScriptableObjects, and DOTween-powered UI polish.",
     features: [
-      "Designed and developed a complete vertical slice containing the first 20 playable levels.",
-      "Created engaging color-matching puzzle gameplay with progressively challenging levels.",
-      "Implemented multiple block types with unique behaviors and mechanics to increase gameplay variety.",
-      "Designed a shooter merge mechanic that rewards strategic planning and resource management.",
-      "Built a progression system introducing new mechanics and features as players advance.",
-      "Developed an interactive tutorial system to onboard new players through gameplay.",
-      "Implemented win/lose conditions, rewards, and level progression.",
-      "Created responsive UI, animations, and visual feedback to improve game feel and player satisfaction.",
-      "Optimized gameplay systems and assets to ensure smooth performance on mobile devices.",
-      "Built reusable tools and workflows that accelerated level creation and future content development.",
+      "Three item categories: Weapons (non-stackable), Armor (non-stackable), Resources (stackable)",
+      "Stack handling for resources with ItemStack helper",
+      "Automatic compaction of inventory after removals (shifts items left)",
+      "Tab-based UI with capacity counters (e.g. 12/40)",
+      "Auto-selection of first occupied slot when opening/switching tabs",
+      "Shop generated from ScriptableObject database (SOItemDatabase)",
+      "DOTween-based UI polish: button press/hover, slot select scale, popup animations",
+      "ScriptableObject-driven animation configuration (SOTweenButtonConfig)",
+      "Event-driven communication via GameEvents (decoupled systems)",
+      "MVP (Model–View–Presenter) structure for clean separation and testability",
     ],
 
     // Classification
-    genres: ["Puzzle"],
-    platforms: [{ name: "Android" }],
+    genres: ["RPG"],
+    platforms: [{ name: "Windows" }],
 
     // Technology
-    engine: "Unity",
+    engine: "Unity 6",
     languages: ["C#"],
     technologies: [
       { name: "ScriptableObjects", category: "Architecture" },
-      { name: "Particle System", category: "Package" },
-      { name: "Editor Scripting", category: "Tool" },
       { name: "Unity UI (UGUI)", category: "Tool" },
       { name: "DOTween", category: "Package" },
     ],
     architecture: {
       principles: ["SOLID", "OOP"],
+      patterns: ["Observer", "Object Pooling", "MVP"],
+    },
+
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+
+    // My Role
+    roles: ["Gameplay Programmer", "UI Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Implemented core mechanics"],
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-04",
+      end: "2025-05",
+    },
+
+    codeSamples: [
+      {
+        title: "Gameplay System",
+        description: "Inventory System",
+        files: [
+          {
+            name: "Inventory Model",
+            path: "/codes/projects/inventorysystem/Inventory.cs",
+          },
+          {
+            name: "Inventory Presenter",
+            path: "/codes/projects/inventorysystem/InventoryPresenter.cs",
+          },
+          {
+            name: "Inventory Manager",
+            path: "/codes/projects/inventorysystem/InventoryManager.cs",
+          },
+          {
+            name: "Item Stack",
+            path: "/codes/projects/inventorysystem/ItemStack.cs",
+          },
+          {
+            name: "Item Configuration",
+            path: "/codes/projects/inventorysystem/SOItemConfig.cs",
+          },
+          {
+            name: "Inventory UI",
+            path: "/codes/projects/inventorysystem/UIInventory.cs",
+          },
+          {
+            name: "Inventory Item Slot",
+            path: "/codes/projects/inventorysystem/UIInventoryItemSlot.cs",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github:
+          "https://github.com/GunarajPoojary/Unity3D-Dynamic-Inventory-System",
+      },
+    },
+  },
+
+  // Interaction System
+  {
+    slug: "interaction-system",
+    title: "Interaction System",
+    subtitle: "A gameplay mechanic",
+    featured: false,
+    order: 3,
+
+    status: "Released",
+    projectType: "Gameplay Mechanic",
+
+    thumbnail:
+      "/images/projects/interactionsystem/interaction-system-preview.png",
+    cover: "/images/projects/interactionsystem/interaction-system-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/interactionsystem/gameplay.mp4" },
+    ],
+
+    overview:
+      "A robust and extensible interaction system for third-person Unity games, designed to manage interactions with objects like chests, doors, NPCs, and in-world UI prompts. Built with modular architecture using ScriptableObjects for event-driven communication and clean separation between gameplay logic, input, and UI systems.",
+    features: [
+      "Third-person camera system with smooth player-controlled rotation using Cinemachine.",
+      "Modular interaction framework using IInteractable interface and ScriptableObject event channels.",
+      "Visual feedback system with outline highlights and floating UI prompts.",
+      "Event-driven architecture ensuring decoupled communication between systems.",
+      "Example interactable objects including chests, doors, computers, and NPCs.",
+      "Input handling powered by Unity's New Input System with flexible device bindings.",
+      "Billboard UI system that maintains camera-facing orientation.",
+      "Animation integration with DOTween for smooth object interactions.",
+    ],
+
+    // Classification
+    platforms: [{ name: "Windows" }],
+
+    // Technology
+    engine: "Unity 6",
+    languages: ["C#"],
+    technologies: [
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "State Machines", category: "Pattern" },
+      { name: "DOTween", category: "Package" },
+    ],
+    architecture: {
+      principles: ["SOLID"],
       patterns: ["Observer", "Object Pooling"],
     },
 
     // Team
     teamSize: 1,
-    contributors: [{ name: "Gunaraj Poojary", role: "Game Developer" }],
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
     // My Role
-    roles: ["Game Developer"],
+    roles: ["Gameplay Programmer"],
     contributions: [
       {
-        category: "Tools",
-        items: [
-          "Designed and developed custom level editor tool using UI Toolkit",
-        ],
-      },
-      {
         category: "Gameplay",
-        items: ["Built a vertical slice clone containing first 20 levels of This Is Blast! game"],
+        items: ["Implemented core mechanics of the game"],
       },
-    ],
-
-    // Engineering
-    challenges: [
-      {
-        challenge: "Low FPS due to usage high poly count 3D models",
-        action: "Reduced poly counts on 3D models using Blender",
-        result: "Boosted FPS significantly",
-      },
-    ],
-    lessonsLearned: [
-      "Learned how to make designer-friendly tools to help boost productivity",
     ],
 
     // Timeline
     duration: {
-      start: "2026-04",
-      end: "2026-05",
+      start: "2025-09",
+      end: "2025-09",
+    },
+
+    codeSamples: [
+      {
+        title: "Core Gameplay Mechanics",
+        description: "Character interaction system",
+        files: [
+          {
+            name: "Chest",
+            path: "/codes/projects/interactionsystem/Chest.cs",
+          },
+          {
+            name: "Door",
+            path: "/codes/projects/interactionsystem/Door.cs",
+          },
+          {
+            name: "DoorComputer",
+            path: "/codes/projects/interactionsystem/DoorComputer.cs",
+          },
+          {
+            name: "IInteractable",
+            path: "/codes/projects/interactionsystem/IInteractable.cs",
+          },
+          {
+            name: "Interactor",
+            path: "/codes/projects/interactionsystem/Interactor.cs",
+          },
+        ],
+      },
+    ],
+
+    // Links
+    links: {
+      repository: {
+        github:
+          "https://github.com/GunarajPoojary/Unity3D-ThirdPerson_Interaction",
+      },
     },
   },
 
@@ -2340,93 +2505,93 @@ export const projects: Project[] = [
   },
 
   // Gravity Manipulatin Puzzle
-  // {
-  //   slug: "gravity-shift",
-  //   title: "Gravity Shift",
-  //   subtitle: "A gameplay mechanic",
-  //   featured: true,
-  //   order: 5,
+  {
+    slug: "gravity-shift",
+    title: "Gravity Shift",
+    subtitle: "A gameplay mechanic",
+    featured: true,
+    order: 5,
 
-  //   status: "Released",
-  //   projectType: "Gameplay Mechanic",
+    status: "Released",
+    projectType: "Gameplay Mechanic",
 
-  //   thumbnail: "/images/projects/gravityshift/gravity-manipulation-preview.png",
-  //   cover: "/images/projects/gravityshift/gravity-manipulation-preview.png",
-  //   videos: [
-  //     { type: "video", url: "/videos/projects/gravityshift/gameplay.mp4" },
-  //   ],
+    thumbnail: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+    cover: "/images/projects/gravityshift/gravity-manipulation-preview.png",
+    videos: [
+      { type: "video", url: "/videos/projects/gravityshift/gameplay.mp4" },
+    ],
 
-  //   overview:
-  //     "A physics-based puzzle prototype where players manipulate gravity directions to navigate challenging environments and collect objectives within time constraints. Features innovative hologram preview system for visualizing gravity shifts before applying them, demonstrating creative physics manipulation and player control mechanics within Unity.",
-  //   features: [
-  //     "Dynamic gravity shift system with real-time preview visualization using holographic projections.",
-  //     "Free-fall detection system that monitors player safety and triggers appropriate game states.",
-  //     "Collectible cube system driving game progression with score tracking and completion detection.",
-  //     "Event-driven architecture using ScriptableObjects for decoupled system communication.",
-  //     "Physics-based navigation requiring strategic planning and spatial reasoning skills.",
-  //   ],
+    overview:
+      "A physics-based puzzle prototype where players manipulate gravity directions to navigate challenging environments and collect objectives within time constraints. Features innovative hologram preview system for visualizing gravity shifts before applying them, demonstrating creative physics manipulation and player control mechanics within Unity.",
+    features: [
+      "Dynamic gravity shift system with real-time preview visualization using holographic projections.",
+      "Free-fall detection system that monitors player safety and triggers appropriate game states.",
+      "Collectible cube system driving game progression with score tracking and completion detection.",
+      "Event-driven architecture using ScriptableObjects for decoupled system communication.",
+      "Physics-based navigation requiring strategic planning and spatial reasoning skills.",
+    ],
 
-  //   // Classification
-  //   genres: ["Puzzle"],
-  //   platforms: [{ name: "Windows" }],
+    // Classification
+    genres: ["Puzzle"],
+    platforms: [{ name: "Windows" }],
 
-  //   // Technology
-  //   engine: "Unity 2020.3 LTS",
-  //   languages: ["C#"],
-  //   technologies: [
-  //     { name: "Cinemachine", category: "Package" },
-  //     { name: "Input System", category: "Package" },
-  //   ],
-  //   architecture: {
-  //     principles: ["OOP"],
-  //     patterns: ["Observer", "Object Pooling"],
-  //   },
+    // Technology
+    engine: "Unity 2020.3 LTS",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine", category: "Package" },
+      { name: "Input System", category: "Package" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Observer", "Object Pooling"],
+    },
 
-  //   // Team
-  //   teamSize: 1,
-  //   contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
+    // Team
+    teamSize: 1,
+    contributors: [{ name: "Gunaraj Poojary", role: "Gameplay Programmer" }],
 
-  //   // My Role
-  //   roles: ["Gameplay Programmer"],
-  //   contributions: [
-  //     {
-  //       category: "Gameplay",
-  //       items: ["Prototyped gravity shift"],
-  //     },
-  //   ],
+    // My Role
+    roles: ["Gameplay Programmer"],
+    contributions: [
+      {
+        category: "Gameplay",
+        items: ["Prototyped gravity shift"],
+      },
+    ],
 
-  //   // Timeline
-  //   duration: {
-  //     start: "2025-05",
-  //     end: "2025-05",
-  //   },
+    // Timeline
+    duration: {
+      start: "2025-05",
+      end: "2025-05",
+    },
 
-  //   codeSamples: [
-  //     {
-  //       title: "Core Gameplay Mechanics",
-  //       description: "Gravity Shifting",
-  //       files: [
-  //         {
-  //           name: "GravityShift",
-  //           path: "/codes/projects/gravityshift/GravityShift.cs",
-  //         },
-  //         {
-  //           name: "PlayerController",
-  //           path: "/codes/projects/gravityshift/PlayerController.cs",
-  //         },
-  //       ],
-  //     },
-  //   ],
+    codeSamples: [
+      {
+        title: "Core Gameplay Mechanics",
+        description: "Gravity Shifting",
+        files: [
+          {
+            name: "GravityShift",
+            path: "/codes/projects/gravityshift/GravityShift.cs",
+          },
+          {
+            name: "PlayerController",
+            path: "/codes/projects/gravityshift/PlayerController.cs",
+          },
+        ],
+      },
+    ],
 
-  //   // Links
-  //   links: {
-  //     repository: {
-  //       github: "https://github.com/GunarajPoojary/Gravity_Manipulation_Puzzle",
-  //     },
-  //   },
-  // },
+    // Links
+    links: {
+      repository: {
+        github: "https://github.com/GunarajPoojary/Gravity_Manipulation_Puzzle",
+      },
+    },
+  },
 
-  // Universary
+ // Universary
   {
     slug: "universary",
     title: "Universary",
@@ -2494,6 +2659,194 @@ export const projects: Project[] = [
         itch: "https://mepadev.itch.io/universary",
       },
     },
+  },
+
+  // // RealFit
+  {
+    slug: "realfit",
+    title: "RealFit",
+    subtitle: "A Fitness Tracking Mobile App",
+    featured: false,
+    order: 7,
+
+    status: "Cancelled",
+    projectType: "App",
+
+    thumbnail: "/images/projects/project-preview-placeholder.png",
+    cover: "/images/projects/project-preview-placeholder.png",
+
+    screenshots: [
+      {
+        image: "/images/projects/realfit/screenshot-1.jpg",
+        caption: "Register Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-2.png",
+        caption: "Food Dairy Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-3.jpg",
+        caption: "BMR Result Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-4.jpg",
+        caption: "Home Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-5.jpg",
+        caption: "Fitness Trackers",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-6.jpg",
+        caption: "Exercise Preferences Configuration",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-7.jpg",
+        caption: "Food Selection",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-8.jpg",
+        caption: "Diet Nutrition Brief Screen",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-9.jpg",
+        caption: "AI Recommended Meals",
+      },
+      {
+        image: "/images/projects/realfit/screenshot-10.jpg",
+        caption: "Exercise Screen",
+      },
+    ],
+
+    overview:
+      "A fitness and wellness application designed to help users achieve health goals through interactive workouts, personalized diet plans, and AI-powered motion tracking. Built with Unity, the app integrates real-time pose estimation and gamification to keep users motivated.",
+
+    // Classification
+    genres: ["Health & Fitness"],
+    platforms: [{ name: "Android" }, { name: "IOS" }],
+
+    // Technology
+    engine: "Unity 2022.3",
+    languages: ["C#"],
+    technologies: [
+      { name: "Firebase", category: "SDK" },
+      { name: "Custom Backend API", category: "Third Party API" },
+      { name: "Google REST API", category: "Third Party API" },
+      { name: "DOTween", category: "Package" },
+      { name: "Github Desktop", category: "Tool" },
+      { name: "Responsive UI Design", category: "Design" },
+    ],
+    architecture: {
+      principles: ["OOP"],
+      patterns: ["Singleton"],
+    },
+
+    // My Role
+    roles: ["Unity Developer Intern"],
+    contributions: [
+      {
+        category: "Unity Developer",
+        items: [
+          "Built a smart workout feature that tracks users' exercises in real time and provides personalized workout suggestions based on their movements.",
+          "Developed user profile and health features that collect information such as height, weight, fitness goals, and health conditions to create a more personalized fitness experience.",
+          "Created preference settings that allow users to customize their workout routines and dietary recommendations according to their individual needs and lifestyle.",
+          "Connected the app with Google Fit so users can automatically sync their fitness activities and health data in one place.",
+          "Designed and implemented an engaging, user-friendly interface with smooth screen transitions and interactive animations to improve the overall user experience.",
+          "Developed a Food Diary that helps users record their daily meals, monitor calorie intake, and understand their nutrition through detailed meal tracking.",
+          "Improved the app's speed, responsiveness, and reliability while ensuring different features worked together smoothly to provide a seamless user experience.",
+        ],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge:
+          "Build size was high due to unoptimized texture import settings and high-quality sprite assets.",
+        action:
+          "Optimized Unity texture import settings by configuring platform-specific Texture Overrides, using ASTC compression for Android and iOS, disabling unnecessary mipmaps, and selecting appropriate compression quality for sprite assets.",
+        result:
+          "Reduced build size and texture memory usage while maintaining visual quality.",
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2024-09",
+      end: "2025-03",
+    },
+  },
+
+  // // Project Galactic Adventure
+  {
+    slug: "project-galactic-adventure",
+    title: "Project Galactic Adventure",
+    subtitle: "A Space Simulation Game",
+    featured: false,
+    order: 8,
+
+    status: "In Progress",
+    projectType: "Game",
+
+    thumbnail: "/images/projects/project-preview-placeholder.png",
+    cover: "/images/projects/project-preview-placeholder.png",
+
+    overview:
+      "A City Builder and Colony Sim game about building and running your very own space station. Cater to civilians and outlaws alike, defend your station from hostile aliens and factions, and establish a radiant beacon in the vastness of the cosmos.",
+
+    // Classification
+    genres: ["Simulation"],
+    platforms: [{ name: "PC" }],
+
+    // Technology
+    engine: "Unity 6000.0.63f1",
+    languages: ["C#"],
+    technologies: [
+      { name: "Cinemachine 3", category: "Package" },
+      { name: "ScriptableObjects", category: "Architecture" },
+      { name: "A* Pathfinding", category: "AI" },
+      { name: "Version Control System", category: "Collaboration" },
+    ],
+
+    // My Role
+    roles: ["Game Programmer Intern"],
+    teamSize: 4,
+    contributors: [
+      { name: "Gunaraj Poojary", role: "Game Programmer Intern" },
+    ],
+    contributions: [
+      {
+        category: "Game Programmer",
+        items: [
+          "Designed and implemented a multi-layered Star Navigation System including Galaxy Map, Star System Map, Star Location Map, and Harbor docking interface.",
+          "Developed a state-driven camera architecture using Cinemachine 3, where each navigation layer operates with independent camera behaviors and skyboxes.",
+          "Built a custom StarNavigationGenerator (MonoBehaviour) editor tool allowing designers to procedurally configure star systems in Edit Mode without entering Play Mode.",
+          "Implemented A* pathfinding for spaceship navigation across the Star Map layer.",
+          "Designed a modular Mission System within Star Locations, supporting multiple mission types such as Mining, Dungeon Combat, and Invasion scenarios.",
+        ],
+      },
+    ],
+
+    // Engineering
+    challenges: [
+      {
+        challenge:
+          "The team wanted to test different camera behaviours for different map and i modifying camera controller each time they asked.",
+        action:
+          "Switched to StateMachine where each state uses different camera behaviours using composition and camera behaviour can be added or removed.",
+        result: "Adding and removing camera behaviour became easy.",
+      },
+    ],
+
+    // Timeline
+    duration: {
+      start: "2025-12",
+      end: "2026-01",
+    },
+
+    lessonsLearned: [
+      "Learned how to collaborate with designers and QA Testers effectively.",
+    ],
   },
 ];
 
@@ -2577,7 +2930,8 @@ let highlighterPromise: ReturnType<typeof createHighlighter> | null = null;
 function getHighlighter() {
   if (!highlighterPromise) {
     highlighterPromise = createHighlighter({
-      themes: ["github-dark"],
+      // Light theme to match the paper-and-ink design.
+      themes: ["github-light"],
       langs: ["csharp", "typescript", "javascript"],
     });
   }
@@ -2588,7 +2942,7 @@ export async function highlight(code: string, lang: string = "csharp"): Promise<
   const highlighter = await getHighlighter();
   return highlighter.codeToHtml(code, {
     lang,
-    theme: "github-dark",
+    theme: "github-light",
   });
 }
 
@@ -2596,11 +2950,9 @@ export async function highlight(code: string, lang: string = "csharp"): Promise<
 ===== lib/skills.ts =====
 import { skills } from "@/data/skills";
 
-/** Flattens all skill categories and returns the first `count` skill names. */
 export function getSkillStamps(count = 6): string[] {
   return skills.flatMap((category) => category.skills.map((s) => s.name)).slice(0, count);
 }
-
 
 ===== lib/utils.ts =====
 import { clsx, type ClassValue } from "clsx"
@@ -2619,9 +2971,7 @@ export * from "./types";
 export interface Author {
   name: string;
   title: string;
-  /** Short punchy line used as the hero headline (h1). */
   tagline: string;
-  /** One or two sentences under the hero headline. */
   heroSubtitle: string;
   bio: string;
   avatar: string;
@@ -2663,7 +3013,6 @@ export type ProjectType =
   | "App";
 
 export interface Project {
-  // Identity
   slug: string;
   title: string;
   subtitle?: string;
@@ -2671,11 +3020,9 @@ export interface Project {
   featured: boolean;
   order: number;
 
-  // Status
   status: ProjectStatus;
   projectType: ProjectType;
 
-  // Visuals
   icon?: string;
   thumbnail: string;
   cover?: string;
@@ -2683,47 +3030,36 @@ export interface Project {
   screenshots?: Screenshot[];
   videos?: Video[];
 
-  // Overview
   overview: string;
   features?: string[];
 
-  // Classification
   genres?: string[];
   platforms: Platform[];
 
-  // Technology
   engine: string;
   languages: string[];
   technologies: Technology[];
   architecture?: Architecture;
 
-  // Team
   teamSize?: number;
   contributors?: Contributor[];
 
-  // My Role
   roles: string[];
   contributions: Contribution[];
 
-  // Engineering
   challenges?: Challenge[];
   lessonsLearned?: string[];
 
-  // Timeline
   duration?: Duration;
 
-  // Portfolio
   codeSamples?: CodeSample[];
 
-  // Editor Tools
   editorTools?: EditorTool[];
 
-  // Links
   links?: ProjectLinks;
 
   awards?: string[];
 
-  // Misc
   disclaimer?: string;
 }
 
@@ -2823,4 +3159,5 @@ export interface ProjectLinks {
   };
 }
 
+export type ProjectCategory = "Prototypes" | "Polished" | "Real World" | "Game jam";
 
