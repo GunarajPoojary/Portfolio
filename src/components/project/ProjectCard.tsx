@@ -1,6 +1,6 @@
-import Link from "next/link";
-import type { Project } from "@/types";
 import { Tag } from "@/components/ui/Tag";
+import type { Project } from "@/types";
+import Link from "next/link";
 
 interface ProjectCardProps {
   project: Project;
@@ -20,7 +20,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       <h3>{project.title}</h3>
-      <p className="over">{project.subtitle ?? project.overview}</p>
+      <p className="over">{project.overview}</p>
 
       <div className="pills">
         {tags.map((tag) => (

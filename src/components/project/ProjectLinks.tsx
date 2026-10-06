@@ -4,6 +4,7 @@ export function ProjectLinks({ links }: { links: ProjectLinksType }) {
   const items: { label: string; href?: string }[] = [
     { label: "Repository", href: links.repository?.github },
     { label: "Source code", href: links.repository?.sourceCode },
+    { label: "Play in browser", href: links.playable?.webgl },
     { label: "Play on itch.io", href: links.playable?.itch },
     { label: "Play on Steam", href: links.playable?.steam },
     { label: "Google Play", href: links.playable?.googlePlay },
@@ -28,3 +29,5 @@ export function ProjectLinks({ links }: { links: ProjectLinksType }) {
     </div>
   );
 }
+
+
