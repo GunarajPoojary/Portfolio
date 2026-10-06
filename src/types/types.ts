@@ -10,6 +10,15 @@ export interface Author {
   socials: Social[];
 }
 
+export interface Experience {
+  role: string;
+  company: string;
+  period: string;
+  current?: boolean;
+  highlights: string[];
+  tags: string[];
+}
+
 export interface Social {
   label: string;
   href: string;
