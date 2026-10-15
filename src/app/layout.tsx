@@ -1,30 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Kalam, Patrick_Hand, JetBrains_Mono } from "next/font/google";
+import { Gochi_Hand, Patrick_Hand, Permanent_Marker } from "next/font/google";
 import "./globals.css";
 import { author } from "@/data/author";
-import { SketchDefs } from "@/components/sketch/SketchDefs";
-import { RoughBoxes } from "@/components/sketch/RoughBoxes";
+import { CheatCode } from "@/components/ui/CheatCode";
+import { SketchDefs } from "@/components/ui/SketchDefs";
 
-// Virgil (the main hand-drawn font) is loaded from /public/fonts/Virgil.woff2 in globals.css.
-// These three are the fallbacks / mono font from the design.
-const kalam = Kalam({
-  variable: "--font-kalam",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-const patrick = Patrick_Hand({
-  variable: "--font-patrick",
-  subsets: ["latin"],
-  weight: "400",
-});
-const jetbrains = JetBrains_Mono({
-  variable: "--font-jb",
-  subsets: ["latin"],
-  weight: "500",
-});
+const marker = Permanent_Marker({ variable: "--font-marker", subsets: ["latin"], weight: "400" });
+const gochi = Gochi_Hand({ variable: "--font-gochi", subsets: ["latin"], weight: "400" });
+const patrick = Patrick_Hand({ variable: "--font-patrick", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
-  title: `${author.name} – ${author.title}`,
+  title: `${author.name} | ${author.title} Portfolio`,
   description: author.bio,
 };
 
@@ -34,19 +20,13 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${kalam.variable} ${patrick.variable} ${jetbrains.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${marker.variable} ${gochi.variable} ${patrick.variable}`}>
       <body>
         <SketchDefs />
         {children}
-        <RoughBoxes />
+        <CheatCode />
       </body>
     </html>
   );

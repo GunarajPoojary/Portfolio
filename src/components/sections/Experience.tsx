@@ -1,36 +1,40 @@
 import { experience } from "@/data/experience";
-import { SectionWrap } from "@/components/layout/SectionWrap";
-import { Tag } from "@/components/ui/Tag";
 
 export function Experience() {
   if (experience.length === 0) return null;
 
   return (
-    <SectionWrap id="experience" title="Experience" icon="bag">
-      <div className="xp">
+    <section id="experience">
+      <h2>Experience</h2>
+      <p className="sub">The quests I&apos;ve completed so far.</p>
+
+      <div className="path">
         {experience.map((job, i) => (
-          <article
-            key={`${job.company}-${job.role}-${i}`}
-            className={`job sk${job.current ? " now" : ""}`}
-          >
-            <div className="jh">
+          <div className="stop" key={`${job.company}-${job.role}-${i}`}>
+            {/* newest job gets the highest number */}
+            <div className="dot" aria-hidden="true">
+              {experience.length - i}
+            </div>
+            <article className="card">
+              <span className="when">{job.period}</span>
               <h3>{job.role}</h3>
-              <span className="when mono">{job.period}</span>
-            </div>
-            <p className="co">{job.company}</p>
-            <ul>
-              {job.highlights.map((h, j) => (
-                <li key={j}>{h}</li>
-              ))}
-            </ul>
-            <div className="pills">
-              {job.tags.map((t) => (
-                <Tag key={t}>{t}</Tag>
-              ))}
-            </div>
-          </article>
+              <p className="org">{job.company}</p>
+              <ul>
+                {job.highlights.map((h, j) => (
+                  <li key={j}>{h}</li>
+                ))}
+              </ul>
+              {job.tags.length > 0 && (
+                <ul className="chips" aria-label="Tech used">
+                  {job.tags.map((t) => (
+                    <li key={t}>{t}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          </div>
         ))}
       </div>
-    </SectionWrap>
+    </section>
   );
 }

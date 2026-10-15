@@ -7,7 +7,14 @@ export interface Author {
   avatar: string;
   resumeUrl: string;
   email: string;
+  /** Optional small facts shown on the Bio card, e.g. { label: "Based in", value: "Bengaluru, India" }. */
+  facts?: Fact[];
   socials: Social[];
+}
+
+export interface Fact {
+  label: string;
+  value: string;
 }
 
 export interface Experience {
@@ -226,18 +233,19 @@ export interface ArchiveProject {
   sourceLost?: boolean;
 }
 
-/** One row in the "Browse all projects" lists, built from Project or ArchiveProject. */
+/** One card in the Projects deck, built from Project or ArchiveProject. */
 export interface ListItem {
   key: string;
   title: string;
   summary: string;
+  /** Small line under the title, e.g. "Puzzle · Learning". */
+  label: string;
   category: ProjectCategory;
-  /** "YYYY-MM-DD" used for sorting and for the year headings. */
+  /** "YYYY-MM-DD" used for sorting. */
   sortDate: string;
-  period: string;
   featured: boolean;
   sourceLost: boolean;
-  detailHref?: string;
-  links: { label: string; href: string }[];
+  /** Image for the card; a drawn placeholder is used when missing. */
+  thumbnail?: string;
+  links: { label: string; href: string; kind: "demo" | "src" }[];
 }
-

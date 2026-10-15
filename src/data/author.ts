@@ -10,6 +10,8 @@ tagline: "Gameplay Programmer & Unity Developer",
   avatar: "/profile.jpg",
   resumeUrl: "/Gunaraj Poojary Resume.pdf",
   email: "gunarajpoojary579@gmail.com",
+  // Optional: small facts on the Bio card. Add e.g. { label: "Based in", value: "City, Country" }.
+  facts: [{ label: "Main engine", value: "Unity" }],
   socials: [
     {
       label: "GitHub",

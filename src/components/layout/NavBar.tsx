@@ -1,41 +1,105 @@
-import { NavLinks } from "@/components/layout/NavLinks";
-import { author } from "@/data/author";
-import { experience } from "@/data/experience";
-import Link from "next/link";
+"use client";
 
-interface NavbarProps {
-  /** Pass false on pages other than the homepage so links become `/#section`. */
-  isHome?: boolean;
+import { useEffect, useState } from "react";
+import {
+  DownloadIcon,
+  GamepadIcon,
+  HomeIcon,
+  MountainIcon,
+  PersonIcon,
+} from "@/components/ui/Icons";
+
+export interface NavItem {
+  id: string;
+  label: string;
 }
 
-export function Navbar({ isHome = true }: NavbarProps) {
-  const links = [
-    { label: "Projects", hash: "projects" },
-    ...(experience.length > 0
-      ? [{ label: "Experience", hash: "experience" }]
-      : []),
-    { label: "Bio", hash: "bio" },
-  ];
+const ICONS: Record<string, () => React.ReactNode> = {
+  home: () => <HomeIcon />,
+  projects: () => <GamepadIcon />,
+  experience: () => <MountainIcon />,
+  bio: () => <PersonIcon />,
+};
+
+interface NavBarProps {
+  links: NavItem[];
+  resumeUrl: string;
+}
+
+export function NavBar({ links, resumeUrl }: NavBarProps) {
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+  const ids = links.map((l) => l.id).join(",");
+
+  // Highlight the link of the section that is in the middle of the screen.
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) if (en.isIntersecting) setActive(en.target.id);
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    ids.split(",").forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [ids]);
+
+  const href = encodeURI(resumeUrl);
 
   return (
-    <nav className="bar">
-      <Link href="/" className="logo dbl">
-        {author.name}
-      </Link>
+    <header className={`nav${open ? " open" : ""}`} id="nav">
+      <div className="bar">
+        <a className="logo" href="#home" aria-label="Back to top">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M30 30 23 8l18 9zM70 30l7-22-18 9z" style={{ fill: "var(--lime)" }} stroke="#000" strokeWidth="5" strokeLinejoin="round" />
+            <path d="M14 90C9 48 28 22 50 22s41 26 36 68z" style={{ fill: "var(--pink)" }} stroke="#000" strokeWidth="6" strokeLinejoin="round" />
+            <circle cx="50" cy="55" r="17" fill="#fff" stroke="#000" strokeWidth="5" />
+            <circle cx="54" cy="57" r="8" fill="#1a110d" />
+            <circle cx="57" cy="54" r="2.6" fill="#fff" />
+            <path d="M37 79q13 10 26 0" fill="none" stroke="#000" strokeWidth="5" strokeLinecap="round" />
+          </svg>
+        </a>
 
-      <NavLinks links={links} isHome={isHome} />
+        <button
+          type="button"
+          className="burger"
+          id="burger"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
 
-      <a
-        className="resume sk ink"
-        href={encodeURI(author.resumeUrl)}
-        download
-        aria-label="Download resume (PDF)"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 3v12M7 10.5l5 5 5-5M4 20h16" />
-        </svg>
-        Resume
-      </a>
-    </nav>
+        <ul className="menu" id="menu">
+          {links.map((l) => (
+            <li key={l.id}>
+              <a
+                href={`#${l.id}`}
+                aria-current={active === l.id ? "true" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {ICONS[l.id]?.()}
+                {l.label}
+              </a>
+            </li>
+          ))}
+          <li className="m-resume">
+            <a className="resume" href={href} download>
+              <DownloadIcon />
+              Download Resume
+            </a>
+          </li>
+        </ul>
+
+        <a className="resume" href={href} download title="Download resume">
+          <DownloadIcon />
+          Resume
+        </a>
+      </div>
+    </header>
   );
 }
