@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
   DownloadIcon,
   GamepadIcon,
@@ -8,6 +7,7 @@ import {
   MountainIcon,
   PersonIcon,
 } from "@/components/ui/Icons";
+import { useEffect, useState } from "react";
 
 export interface NavItem {
   id: string;
@@ -27,7 +27,6 @@ interface NavBarProps {
 }
 
 export function NavBar({ links, resumeUrl }: NavBarProps) {
-  const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const ids = links.map((l) => l.id).join(",");
 
@@ -50,7 +49,7 @@ export function NavBar({ links, resumeUrl }: NavBarProps) {
   const href = encodeURI(resumeUrl);
 
   return (
-    <header className={`nav${open ? " open" : ""}`} id="nav">
+    <header className="nav">
       <div className="bar">
         <a className="logo" href="#home" aria-label="Back to top">
           <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -63,41 +62,25 @@ export function NavBar({ links, resumeUrl }: NavBarProps) {
           </svg>
         </a>
 
-        <button
-          type="button"
-          className="burger"
-          id="burger"
-          aria-expanded={open}
-          aria-controls="menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          {open ? "Close" : "Menu"}
-        </button>
-
-        <ul className="menu" id="menu">
+        <ul className="menu">
           {links.map((l) => (
             <li key={l.id}>
               <a
                 href={`#${l.id}`}
                 aria-current={active === l.id ? "true" : undefined}
-                onClick={() => setOpen(false)}
+                aria-label={l.label}
+                title={l.label}
               >
                 {ICONS[l.id]?.()}
-                {l.label}
+                <span className="lbl">{l.label}</span>
               </a>
             </li>
           ))}
-          <li className="m-resume">
-            <a className="resume" href={href} download>
-              <DownloadIcon />
-              Download Resume
-            </a>
-          </li>
         </ul>
 
-        <a className="resume" href={href} download title="Download resume">
+        <a className="resume" href={href} download aria-label="Download resume" title="Download resume">
           <DownloadIcon />
-          Resume
+          <span className="lbl">Resume</span>
         </a>
       </div>
     </header>

@@ -1,4 +1,3 @@
-import { author } from "@/data/author";
 import {
   ArrowUpIcon,
   ExternalIcon,
@@ -7,6 +6,7 @@ import {
   LinkedinIcon,
   MailIcon,
 } from "@/components/ui/Icons";
+import { author } from "@/data/author";
 
 function SocialIcon({ label }: { label: string }) {
   switch (label.toLowerCase()) {
@@ -24,7 +24,7 @@ function SocialIcon({ label }: { label: string }) {
 
 export function Footer() {
   return (
-    <footer className="footer" id="contact">
+    <footer className="footer">
       <div className="footer-in">
         <hr className="rule" />
         <div className="base">

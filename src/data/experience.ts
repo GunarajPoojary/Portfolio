@@ -5,7 +5,6 @@ export const experience: Experience[] = [
     role: "Your Current Role",
     company: "Company / Studio Name",
     period: "20XX – Present",
-    current: true,
     highlights: [
       "Describe a system, feature or tool you built and the result it had.",
       "Add a second highlight — keep each one to a sentence or two.",
