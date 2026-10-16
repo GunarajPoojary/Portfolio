@@ -1,8 +1,8 @@
+import { author } from "@/data/author";
 import type { Metadata, Viewport } from "next";
 import { Gochi_Hand, Patrick_Hand, Permanent_Marker } from "next/font/google";
 import "./globals.css";
-import { author } from "@/data/author";
-import { CheatCode } from "@/components/ui/CheatCode";
+// import { PalettePanel } from "@/components/ui/PalettePanel";
 import { SketchDefs } from "@/components/ui/SketchDefs";
 
 const marker = Permanent_Marker({ variable: "--font-marker", subsets: ["latin"], weight: "400" });
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <SketchDefs />
         {children}
-        <CheatCode />
+        {/* <PalettePanel /> */}
       </body>
     </html>
   );

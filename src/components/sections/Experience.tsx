@@ -1,8 +1,6 @@
 import { experience } from "@/data/experience";
 
 export function Experience() {
-  if (experience.length === 0) return null;
-
   return (
     <section id="experience">
       <h2>Experience</h2>
@@ -11,7 +9,6 @@ export function Experience() {
       <div className="path">
         {experience.map((job, i) => (
           <div className="stop" key={`${job.company}-${job.role}-${i}`}>
-            {/* newest job gets the highest number */}
             <div className="dot" aria-hidden="true">
               {experience.length - i}
             </div>

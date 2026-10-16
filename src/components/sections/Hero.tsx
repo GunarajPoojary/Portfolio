@@ -1,7 +1,6 @@
 import { author } from "@/data/author";
 
 export function Hero() {
-  // The last word of the name gets the highlight colour.
   const words = author.name.split(" ");
   const last = words.pop();
 

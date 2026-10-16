@@ -7,7 +7,6 @@ export interface Author {
   avatar: string;
   resumeUrl: string;
   email: string;
-  /** Optional small facts shown on the Bio card, e.g. { label: "Based in", value: "Bengaluru, India" }. */
   facts?: Fact[];
   socials: Social[];
 }

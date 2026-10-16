@@ -1,7 +1,3 @@
-/**
- * Hidden SVG with the hand-drawn "wobble" filter (#rough) used by every box,
- * and the little monster (#mon) used as a placeholder card picture.
- */
 export function SketchDefs() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">

@@ -6,8 +6,6 @@ import { useState } from "react";
 
 type Filter = "selected" | "all" | ProjectCategory;
 
-const BADGE_STYLE: "sticker" | "tape" | "tab" = "tab";
-
 const STATUS_LABELS: Record<ProjectStatus, string> = {
   shipped: "Shipped",
   ongoing: "On going",
@@ -30,8 +28,8 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "personal", label: "Personal Projects" },
 ];
 
-const PIC_BG = ["var(--teal)", "var(--deep)", "var(--ember)", "var(--pink)"];
-const MON_COLOR = ["var(--pink)", "var(--lime)", "var(--teal)", "var(--bone)"];
+const PIC_BG = ["var(--bio)", "var(--org)", "var(--experience)", "var(--home)"];
+const MON_COLOR = ["var(--home)", "var(--projects)", "var(--bio)", "var(--paper)"];
 
 export function Projects({ selected, others }: { selected: ListItem[]; others: ListItem[] }) {
   const [filter, setFilter] = useState<Filter>("selected");
@@ -74,10 +72,10 @@ export function Projects({ selected, others }: { selected: ListItem[]; others: L
         ))}
       </div>
 
-      <div className="hand" id="project-list">
+      <div className="hand">
         {shown.map((item, i) => (
           <article key={item.key} className={`card${filter === "selected" ? "" : " draw"}`}>
-            {item.status && <span className={`badge ${BADGE_STYLE} ${item.status}`}>{STATUS_LABELS[item.status]}</span>}
+            {item.status && <span className={`badge ${item.status}`}>{STATUS_LABELS[item.status]}</span>}
             <div className="pic" style={{ background: PIC_BG[i % PIC_BG.length] }}>
               {item.thumbnail ? (
                 <img src={item.thumbnail} alt={`Screenshot of ${item.title}`} loading="lazy" />
@@ -97,7 +95,7 @@ export function Projects({ selected, others }: { selected: ListItem[]; others: L
                   return (
                     <a
                       key={`${l.icon}-${l.href}`}
-                      className={`mini ${l.kind === "demo" ? "demo" : "src"}`}
+                      className={`mini ${l.kind}`}
                       href={l.href}
                       target="_blank"
                       rel="noopener noreferrer"

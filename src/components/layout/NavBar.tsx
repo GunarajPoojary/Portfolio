@@ -30,7 +30,6 @@ export function NavBar({ links, resumeUrl }: NavBarProps) {
   const [active, setActive] = useState("");
   const ids = links.map((l) => l.id).join(",");
 
-  // Highlight the link of the section that is in the middle of the screen.
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(
@@ -53,8 +52,8 @@ export function NavBar({ links, resumeUrl }: NavBarProps) {
       <div className="bar">
         <a className="logo" href="#home" aria-label="Back to top">
           <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M30 30 23 8l18 9zM70 30l7-22-18 9z" style={{ fill: "var(--lime)" }} stroke="#000" strokeWidth="5" strokeLinejoin="round" />
-            <path d="M14 90C9 48 28 22 50 22s41 26 36 68z" style={{ fill: "var(--pink)" }} stroke="#000" strokeWidth="6" strokeLinejoin="round" />
+            <path d="M30 30 23 8l18 9zM70 30l7-22-18 9z" style={{ fill: "var(--projects)" }} stroke="#000" strokeWidth="5" strokeLinejoin="round" />
+            <path d="M14 90C9 48 28 22 50 22s41 26 36 68z" style={{ fill: "var(--home)" }} stroke="#000" strokeWidth="6" strokeLinejoin="round" />
             <circle cx="50" cy="55" r="17" fill="#fff" stroke="#000" strokeWidth="5" />
             <circle cx="54" cy="57" r="8" fill="#1a110d" />
             <circle cx="57" cy="54" r="2.6" fill="#fff" />

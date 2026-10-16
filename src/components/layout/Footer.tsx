@@ -17,7 +17,6 @@ function SocialIcon({ label }: { label: string }) {
     case "itch.io":
       return <GamepadIcon strokeWidth={2.4} />;
     default:
-      // Generic "external link" icon for any other social you add later.
       return <ExternalIcon />;
   }
 }
