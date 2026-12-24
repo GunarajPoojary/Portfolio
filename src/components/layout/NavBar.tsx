@@ -1,5 +1,7 @@
 "use client";
 
+import { asset } from "@/lib/asset";
+
 import {
   DownloadIcon,
   GamepadIcon,
@@ -45,7 +47,7 @@ export function NavBar({ links, resumeUrl }: NavBarProps) {
     return () => io.disconnect();
   }, [ids]);
 
-  const href = encodeURI(resumeUrl);
+  const href = asset(encodeURI(resumeUrl));
 
   return (
     <header className="nav">

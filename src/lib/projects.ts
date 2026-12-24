@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { otherProjects } from "@/data/projects/otherProjects";
 import { selectedProjects } from "@/data/projects/selectedProjects";
 import type { ListItem, Project } from "@/types";
@@ -15,7 +16,7 @@ function fromProject(p: Project): ListItem {
     key: p.slug,
     title: p.title,
     summary: p.summary,
-    thumbnail: isMissing(p.thumbnail) ? undefined : p.thumbnail,
+    thumbnail: isMissing(p.thumbnail) ? undefined : asset(p.thumbnail),
     categories: p.categories,
     status: p.status,
     links,

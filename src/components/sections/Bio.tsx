@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { author } from "@/data/author";
 import { skills } from "@/data/skills";
@@ -16,7 +17,7 @@ export function Bio() {
             <i className="tape l" />
             <i className="tape r" />
             <div className="pic">
-              <Image src={author.avatar} alt={`Portrait of ${author.name}`} width={340} height={340} />
+              <Image src={asset(author.avatar)} alt={`Portrait of ${author.name}`} width={340} height={340} />
             </div>
             <figcaption>{author.name}</figcaption>
           </div>
