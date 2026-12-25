@@ -1,0 +1,13 @@
+.hand .card .body{display:flex;flex-direction:column;flex:1}
+.hand.featured{grid-template-columns:minmax(0,968px)}
+.hand.featured + .hand{padding-top:8px}
+.hand.featured .card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;padding:8px}
+.hand.featured .pic{height:auto;aspect-ratio:16/9;filter:none}
+.hand.featured .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hand.featured .pic img,.hand.featured .pic video{image-rendering:pixelated}
+.hand.featured h3{font-size:1.9rem}
+.hand.featured .acts{margin-top:8px}
+@media(max-width:760px){
+.hand.featured{grid-template-columns:minmax(0,600px)}
+.hand.featured .card{grid-template-columns:minmax(0,1fr);padding:0 0 16px}
+}

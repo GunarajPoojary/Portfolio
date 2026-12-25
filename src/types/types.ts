@@ -43,6 +43,9 @@ export type ProjectCategory = "internship" | "gamejam" | "personal";
 export type ProjectStatus = "shipped" | "ongoing" | "canceled" | "onhold";
 
 export interface Project {
+  featured?: boolean;
+  clip?: string;
+  built?: string;
   slug: string;
   title: string;
   summary: string;
@@ -57,6 +60,9 @@ export interface Project {
 }
 
 export interface ListItem {
+  featured?: boolean;
+  clip?: string;
+  built?: string;
   key: string;
   title: string;
   summary: string;
