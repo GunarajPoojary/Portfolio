@@ -12,6 +12,7 @@ const patrick = Patrick_Hand({ variable: "--font-patrick", subsets: ["latin"], w
 export const metadata: Metadata = {
   title: `${author.name} | ${author.title} Portfolio`,
   description: author.bio,
+  other: { "darkreader-lock": "true" },
 };
 
 export const viewport: Viewport = {
