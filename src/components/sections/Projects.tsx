@@ -22,7 +22,7 @@ const LINK_ICONS = {
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "selected", label: "Selected Works" },
+  { id: "selected", label: "Featured" },
   { id: "gamejam", label: "Game Jams" },
   { id: "internship", label: "Internships" },
   { id: "personal", label: "Personal Projects" },
@@ -44,7 +44,7 @@ export function Projects({ selected, others }: { selected: ListItem[]; others: L
 
   const status =
     filter === "selected"
-      ? "Showing selected works."
+      ? "Showing featured projects."
       : filter === "all"
         ? `Showing all ${all.length} projects.`
         : shown.length > 0
