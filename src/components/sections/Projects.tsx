@@ -2,7 +2,7 @@
 
 import { GithubIcon, GooglePlayIcon, ItchIcon, UnityIcon } from "@/components/ui/Icons";
 import type { ListItem, ProjectCategory, ProjectStatus } from "@/types";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type Filter = "selected" | "all" | ProjectCategory;
 
@@ -30,6 +30,52 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 const PIC_BG = ["var(--bio)", "var(--org)", "var(--experience)", "var(--home)"];
 const MON_COLOR = ["var(--home)", "var(--projects)", "var(--bio)", "var(--paper)"];
+
+function Preview({ item, index }: { item: ListItem; index: number }) {
+  const [playing, setPlaying] = useState(false);
+  const pointer = useRef("");
+
+  return (
+    <div
+      className="pic"
+      style={{ background: PIC_BG[index % PIC_BG.length] }}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse" || !item.clip) return;
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setPlaying(false);
+      }}
+    >
+      {item.thumbnail ? (
+        <img src={item.thumbnail} alt={`Screenshot of ${item.title}`} loading="lazy" />
+      ) : (
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#mon" style={{ color: MON_COLOR[index % MON_COLOR.length] }} />
+        </svg>
+      )}
+      {item.clip && playing && (
+        <video src={item.clip} autoPlay muted loop playsInline aria-hidden="true" />
+      )}
+      {item.clip && (
+        <button
+          type="button"
+          className="clip-btn"
+          aria-label={`${playing ? "Stop" : "Play"} clip: ${item.title}`}
+          onPointerDown={(e) => {
+            pointer.current = e.pointerType;
+          }}
+          onClick={(e) => {
+            const mouseClick = e.detail > 0 && pointer.current === "mouse";
+            setPlaying((value) => (mouseClick ? true : !value));
+          }}
+        >
+          {playing ? "❚❚" : "▶"}
+        </button>
+      )}
+    </div>
+  );
+}
 
 export function Projects({ selected, others }: { selected: ListItem[]; others: ListItem[] }) {
   const [filter, setFilter] = useState<Filter>("selected");
@@ -76,15 +122,7 @@ export function Projects({ selected, others }: { selected: ListItem[]; others: L
         {shown.map((item, i) => (
           <article key={item.key} className={`card${filter === "selected" ? "" : " draw"}`}>
             {item.status && <span className={`badge ${item.status}`}>{STATUS_LABELS[item.status]}</span>}
-            <div className="pic" style={{ background: PIC_BG[i % PIC_BG.length] }}>
-              {item.thumbnail ? (
-                <img src={item.thumbnail} alt={`Screenshot of ${item.title}`} loading="lazy" />
-              ) : (
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <use href="#mon" style={{ color: MON_COLOR[i % MON_COLOR.length] }} />
-                </svg>
-              )}
-            </div>
+            <Preview item={item} index={i} />
             <h3>{item.title}</h3>
             <p>{item.summary}</p>
 

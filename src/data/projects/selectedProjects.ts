@@ -11,5 +11,6 @@ export const selectedProjects: Project[] = [
     github: "https://github.com/GunarajPoojary/Unity2D-Pixel-Platformer",
     itch: "placeholder",
     unityplay: "placeholder",
+    clip: "/videos/pixelstomp.mp4",
   }
 ];

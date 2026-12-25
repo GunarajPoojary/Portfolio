@@ -47,6 +47,7 @@ export interface Project {
   title: string;
   summary: string;
   thumbnail: string;
+  clip?: string;
   categories: ProjectCategory[];
   status?: ProjectStatus;
   github?: string;
@@ -60,6 +61,7 @@ export interface ListItem {
   title: string;
   summary: string;
   thumbnail?: string;
+  clip?: string;
   categories: ProjectCategory[];
   status?: ProjectStatus;
   links: { label: string; href: string; icon: "github" | "itch" | "unity" | "googleplay"; kind: "demo" | "src" }[];

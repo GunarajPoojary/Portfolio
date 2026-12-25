@@ -17,6 +17,7 @@ function fromProject(p: Project): ListItem {
     title: p.title,
     summary: p.summary,
     thumbnail: isMissing(p.thumbnail) ? undefined : asset(p.thumbnail),
+    clip: isMissing(p.clip) ? undefined : asset(p.clip!),
     categories: p.categories,
     status: p.status,
     links,
