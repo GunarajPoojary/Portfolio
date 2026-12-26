@@ -26,6 +26,7 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "selected", label: "Featured" },
   { id: "gamejam", label: "Game Jams" },
   { id: "internship", label: "Internships" },
+  { id: "freelance", label: "Freelance" },
   { id: "personal", label: "Personal Projects" },
 ];
 

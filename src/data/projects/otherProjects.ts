@@ -2,6 +2,29 @@ import type { Project } from "@/types";
 
 export const otherProjects: Project[] = [
   {
+    slug: "santa-seeker",
+    title: "Santa Seeker",
+    summary:
+      "Help Santa retrieve the lost treasures by manipulating and altering the maze, using Santa's control over ice and snow. You are able to insert blocks into the maze in specific rows that let Santa pass through. Once a block is inserted, you can click to the desired destination that you're able to move into, or click in place to stay in place",
+    thumbnail:
+      "/images/projects/santaseeker/santaseeker-preview.jpg",
+    categories: ["gamejam"],
+    status: "shipped",
+    github: "https://github.com/GunarajPoojary/Unity3D-Santa-Seeker",
+    itch: "https://masterzeromus.itch.io/santaseeker",
+  },
+  {
+    slug: "hungry-ants-sort-puzzle",
+    title: "Hungry Ants: Sort Puzzle",
+    summary:
+      "A colorful, relaxing puzzle game where a colony of hungry ants needs your help to carry home their favorite candy.",
+    thumbnail: "/images/projects/hungryants/hungryantsbanner.png",
+    categories: ["freelance"],
+    status: "shipped",
+    github: "https://github.com/GunarajPoojary/Unity3D-Ant-Project",
+    googleplay: "https://play.google.com/store/apps/details?id=com.gamesquiverstudios.hungry.ants&hl=en_IN",
+  }, 
+  {
     slug: "this-is-blast-clone",
     title: "This Is Blast! Clone",
     summary:
