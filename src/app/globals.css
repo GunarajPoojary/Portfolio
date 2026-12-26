@@ -47,7 +47,7 @@ h1 em{font-style:normal;color:var(--home)}
 .mini:hover{background:var(--projects);color:var(--ink)}
 .mini:hover svg{color:var(--ink)}
 .mini:focus-visible{outline-color:var(--ink)}
-.hand{display:grid;grid-template-columns:repeat(3,minmax(0,300px));justify-content:center;gap:34px;padding:26px 0 40px}
+.hand{display:grid;grid-template-columns:repeat(2,minmax(0,467px));justify-content:center;gap:34px;padding:26px 0 40px}
 .hand .card{position:relative;isolation:isolate;color:var(--ink);padding:0 0 16px;display:flex;flex-direction:column}
 .hand .card.draw{animation:draw .4s cubic-bezier(.2,1.4,.4,1)}
 @keyframes draw{from{opacity:0;translate:0 50px}}
@@ -147,8 +147,8 @@ h1 em{font-style:normal;color:var(--home)}
 .links,.fcopy,.totop{justify-self:center}
 .links{order:1}.fcopy{order:2}.totop{order:3}
 }
-@media(max-width:980px){.hand{grid-template-columns:repeat(2,minmax(0,300px))}}
-@media(max-width:660px){.hand{grid-template-columns:minmax(0,300px)}}
+.hand .pic{height:auto;aspect-ratio:16/9}
+@media(max-width:660px){.hand{grid-template-columns:minmax(0,467px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 .role{font-family:var(--f-role);font-size:1.7rem;color:var(--tagline);margin:0 0 14px}
 .stop .chips{margin-top:14px}
@@ -207,11 +207,12 @@ h1 em{font-style:normal;color:var(--home)}
   box-shadow: 8px 9px 0 #000;
 }
 
-.hand .card:nth-child(odd) {
-  transform: rotate(-0.8deg);
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201600%201000%27%20preserveAspectRatio%3D%27xMinYMin%20slice%27%3E%3Cfilter%20id%3D%27w%27%20filterUnits%3D%27userSpaceOnUse%27%20x%3D%27-400%27%20y%3D%27-400%27%20width%3D%272400%27%20height%3D%271800%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.012%27%20numOctaves%3D%272%27%20seed%3D%273%27/%3E%3CfeDisplacementMap%20in%3D%27SourceGraphic%27%20scale%3D%2714%27/%3E%3C/filter%3E%3Crect%20width%3D%271600%27%20height%3D%271000%27%20fill%3D%27%231f1f1f%27/%3E%3Cg%20filter%3D%27url%28%23w%29%27%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%271780%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%271780%27%20fill%3D%27%231f1f1f%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%271650%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%271650%27%20fill%3D%27%23272727%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%271520%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%271520%27%20fill%3D%27%231f1f1f%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%271390%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%271390%27%20fill%3D%27%23272727%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%271260%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%271260%27%20fill%3D%27%231f1f1f%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%271130%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%271130%27%20fill%3D%27%23272727%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%271000%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%271000%27%20fill%3D%27%231f1f1f%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%27870%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%27870%27%20fill%3D%27%23272727%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%27740%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%27740%27%20fill%3D%27%231f1f1f%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%27610%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%27610%27%20fill%3D%27%23272727%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%27480%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%27480%27%20fill%3D%27%231f1f1f%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%27350%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%27350%27%20fill%3D%27%23272727%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%27220%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%27220%27%20fill%3D%27%231f1f1f%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3Ccircle%20cx%3D%275%27%20cy%3D%277%27%20r%3D%2790%27%20fill%3D%27%23000%27/%3E%3Ccircle%20cx%3D%270%27%20cy%3D%270%27%20r%3D%2790%27%20fill%3D%27%23272727%27%20stroke%3D%27%23000%27%20stroke-width%3D%271%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/g%3E%3C/svg%3E") left top/cover no-repeat;
 }
-
-.hand .card:nth-child(even) {
-  transform: rotate(0.8deg);
-}
-

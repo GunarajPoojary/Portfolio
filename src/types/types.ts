@@ -38,7 +38,7 @@ export interface Skill {
   name: string;
 }
 
-export type ProjectCategory = "internship" | "gamejam" | "personal";
+export type ProjectCategory = "internship" | "gamejam" | "personal" | "freelance";
 
 export type ProjectStatus = "shipped" | "ongoing" | "canceled" | "onhold";
 

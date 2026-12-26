@@ -2,13 +2,33 @@ import type { Project } from "@/types";
 
 export const otherProjects: Project[] = [
   {
+    slug: "santa-seeker",
+    title: "Santa Seeker",
+    summary:
+      "Help Santa retrieve the lost treasures by manipulating and altering the maze, using Santa's control over ice and snow. You are able to insert blocks into the maze in specific rows that let Santa pass through. Once a block is inserted, you can click to the desired destination that you're able to move into, or click in place to stay in place",
+    thumbnail:
+      "/images/projects/santaseeker/santaseeker-preview.jpg",
+    categories: ["gamejam"],
+    github: "https://github.com/GunarajPoojary/Unity3D-Santa-Seeker",
+    itch: "https://masterzeromus.itch.io/santaseeker",
+  },
+  {
+    slug: "hungry-ants-sort-puzzle",
+    title: "Hungry Ants: Sort Puzzle",
+    summary:
+      "A colorful, relaxing puzzle game where a colony of hungry ants needs your help to carry home their favorite candy.",
+    thumbnail: "/images/projects/hungryants/hungryantsbanner.png",
+    categories: ["freelance"],
+    github: "https://github.com/GunarajPoojary/Unity3D-Ant-Project",
+    googleplay: "https://play.google.com/store/apps/details?id=com.gamesquiverstudios.hungry.ants&hl=en_IN",
+  },
+  {
     slug: "this-is-blast-clone",
     title: "This Is Blast! Clone",
     summary:
       "Mobile puzzle shooter with 20 levels, a level editor, tutorials, and progression.",
     thumbnail: "/images/projects/thisisblast/Level17.jpg",
     categories: ["personal"],
-    status: "shipped",
     github: "https://github.com/GunarajPoojary/Unity3D-This-Is-A-Blast",
   },
   {
@@ -18,7 +38,6 @@ export const otherProjects: Project[] = [
       "Model–presenter inventory with stackable items, a ScriptableObject shop, and DOTween UI.",
     thumbnail: "/images/projects/inventorysystem/inventory-system-preview.png",
     categories: ["personal"],
-    status: "shipped",
     github:
       "https://github.com/GunarajPoojary/Unity3D-Dynamic-Inventory-System",
   },
@@ -30,7 +49,6 @@ export const otherProjects: Project[] = [
     thumbnail:
       "/images/projects/twistedattraction/twistedattraction-preview.png",
     categories: ["gamejam"],
-    status: "shipped",
     itch: "https://servorgul.itch.io/twisted-attraction",
   },
   {
@@ -41,7 +59,6 @@ export const otherProjects: Project[] = [
     thumbnail:
       "/images/projects/interactionsystem/interaction-system-preview.png",
     categories: ["personal"],
-    status: "shipped",
     github: "https://github.com/GunarajPoojary/Unity3D-ThirdPerson_Interaction",
   },
   {
@@ -51,7 +68,6 @@ export const otherProjects: Project[] = [
       "Physics puzzle where you preview a gravity flip with a hologram before committing.",
     thumbnail: "/images/projects/gravityshift/gravity-manipulation-preview.png",
     categories: ["personal"],
-    status: "shipped",
     github: "https://github.com/GunarajPoojary/Gravity_Manipulation_Puzzle",
   },
   {
@@ -61,7 +77,6 @@ export const otherProjects: Project[] = [
       "Solo puzzle adventure that runs through Unity's free asset scenes toward a party.",
     thumbnail: "/images/projects/universary/Universary.png",
     categories: ["gamejam"],
-    status: "shipped",
     itch: "https://mepadev.itch.io/universary",
   },
   {
@@ -71,7 +86,7 @@ export const otherProjects: Project[] = [
       "Fitness mobile app with AI motion tracking and personalized plans.",
     thumbnail: "/images/projects/project-preview-placeholder.png",
     categories: ["internship"],
-    status: "canceled",
+    status: "canceled"
   },
   {
     slug: "project-galactic-adventure",
