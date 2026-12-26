@@ -29,8 +29,8 @@ const FILTERS: { id: Filter; label: string }[] = [
   { id: "personal", label: "Personal Projects" },
 ];
 
-const PIC_BG = ["var(--bio)", "var(--org)", "var(--experience)", "var(--home)"];
-const MON_COLOR = ["var(--home)", "var(--projects)", "var(--bio)", "var(--paper)"];
+const PIC_BG = ["#8c8c8c"];
+const MON_COLOR = ["#c4c4c4"];
 
 function Preview({ item, index }: { item: ListItem; index: number }) {
   const [playing, setPlaying] = useState(false);
