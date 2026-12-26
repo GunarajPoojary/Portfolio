@@ -23,7 +23,7 @@ const LINK_ICONS = {
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "selected", label: "Selected Works" },
+  { id: "selected", label: "Featured" },
   { id: "gamejam", label: "Game Jams" },
   { id: "internship", label: "Internships" },
   { id: "personal", label: "Personal Projects" },
@@ -32,24 +32,53 @@ const FILTERS: { id: Filter; label: string }[] = [
 const PIC_BG = ["var(--bio)", "var(--org)", "var(--experience)", "var(--home)"];
 const MON_COLOR = ["var(--home)", "var(--projects)", "var(--bio)", "var(--paper)"];
 
-function Clip({ src, poster, title }: { src: string; poster?: string; title: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
+function Preview({ item, index }: { item: ListItem; index: number }) {
+  const [playing, setPlaying] = useState(false);
+  const pointer = useRef("");
 
   useEffect(() => {
-    const video = ref.current;
-    if (!video) return;
-    video.muted = true;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.controls = true;
-      return;
-    }
-    video.play().catch(() => {
-      video.controls = true;
-    });
-  }, [src]);
+    if (item.featured && item.clip && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+  }, [item.featured, item.clip]);
 
   return (
-    <video ref={ref} src={src} poster={poster} loop muted playsInline preload="metadata" aria-label={`Gameplay of ${title}`} />
+    <div
+      className="pic"
+      style={{ background: PIC_BG[index % PIC_BG.length] }}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse" || !item.clip) return;
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse" && !item.featured) setPlaying(false);
+      }}
+    >
+      {item.thumbnail ? (
+        <img src={item.thumbnail} alt={`Screenshot of ${item.title}`} loading="lazy" />
+      ) : (
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#mon" style={{ color: MON_COLOR[index % MON_COLOR.length] }} />
+        </svg>
+      )}
+      {item.clip && playing && (
+        <video src={item.clip} autoPlay muted loop playsInline aria-hidden="true" />
+      )}
+      {item.clip && (
+        <button
+          type="button"
+          className="clip-btn"
+          aria-label={`${playing ? "Stop" : "Play"} clip: ${item.title}`}
+          onPointerDown={(e) => {
+            pointer.current = e.pointerType;
+          }}
+          onClick={(e) => {
+            const mouseClick = e.detail > 0 && pointer.current === "mouse";
+            setPlaying((value) => (mouseClick && !item.featured ? true : !value));
+          }}
+        >
+          {playing ? "❚❚" : "▶"}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -57,17 +86,7 @@ function Card({ item, index, animate }: { item: ListItem; index: number; animate
   return (
     <article className={`card${animate ? " draw" : ""}`}>
       {item.status && <span className={`badge ${item.status}`}>{STATUS_LABELS[item.status]}</span>}
-      <div className="pic" style={{ background: PIC_BG[index % PIC_BG.length] }}>
-        {item.featured && item.clip ? (
-          <Clip src={item.clip} poster={item.thumbnail} title={item.title} />
-        ) : item.thumbnail ? (
-          <img src={item.thumbnail} alt={`Screenshot of ${item.title}`} loading="lazy" />
-        ) : (
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <use href="#mon" style={{ color: MON_COLOR[index % MON_COLOR.length] }} />
-          </svg>
-        )}
-      </div>
+      <Preview item={item} index={index} />
       <div className="body">
         <h3>{item.title}</h3>
         <p>{item.summary}</p>
@@ -115,7 +134,7 @@ export function Projects({ selected, others }: { selected: ListItem[]; others: L
 
   const status =
     filter === "selected"
-      ? "Showing selected works."
+      ? "Showing featured projects."
       : filter === "all"
         ? `Showing all ${all.length} projects.`
         : shown.length > 0

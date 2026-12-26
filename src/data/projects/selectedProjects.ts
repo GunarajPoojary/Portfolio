@@ -4,7 +4,6 @@ export const selectedProjects: Project[] = [
   {
     slug: "pixel-stomp",
     featured: true,
-    clip: "/videos/pixel-stomp.mp4",
     built: "placeholder",
     title: "Pixel Stomp",
     summary: "A Side Scroll Platformer",

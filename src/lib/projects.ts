@@ -15,7 +15,6 @@ function fromProject(p: Project): ListItem {
   return {
     key: p.slug,
     featured: p.featured,
-    clip: isMissing(p.clip) ? undefined : asset(p.clip!),
     built: isMissing(p.built) ? undefined : p.built,
     title: p.title,
     summary: p.summary,
