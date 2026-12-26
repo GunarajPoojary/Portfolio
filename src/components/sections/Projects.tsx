@@ -2,7 +2,7 @@
 
 import { GithubIcon, GooglePlayIcon, ItchIcon, UnityIcon } from "@/components/ui/Icons";
 import type { ListItem, ProjectCategory, ProjectStatus } from "@/types";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import "./featured.css";
 
 type Filter = "selected" | "all" | ProjectCategory;
@@ -34,23 +34,25 @@ const MON_COLOR = ["var(--home)", "var(--projects)", "var(--bio)", "var(--paper)
 
 function Preview({ item, index }: { item: ListItem; index: number }) {
   const [playing, setPlaying] = useState(false);
-  const pointer = useRef("");
-
-  useEffect(() => {
-    if (item.featured && item.clip && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
-  }, [item.featured, item.clip]);
 
   return (
     <div
       className="pic"
       style={{ background: PIC_BG[index % PIC_BG.length] }}
+      tabIndex={item.clip ? 0 : undefined}
       onPointerEnter={(e) => {
-        if (e.pointerType !== "mouse" || !item.clip) return;
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+        if (e.pointerType === "mouse") setPlaying(true);
       }}
       onPointerLeave={(e) => {
-        if (e.pointerType === "mouse" && !item.featured) setPlaying(false);
+        if (e.pointerType === "mouse") setPlaying(false);
       }}
+      onPointerUp={(e) => {
+        if (e.pointerType !== "mouse") setPlaying((value) => !value);
+      }}
+      onFocus={(e) => {
+        if (e.currentTarget.matches(":focus-visible")) setPlaying(true);
+      }}
+      onBlur={() => setPlaying(false)}
     >
       {item.thumbnail ? (
         <img src={item.thumbnail} alt={`Screenshot of ${item.title}`} loading="lazy" />
@@ -61,22 +63,6 @@ function Preview({ item, index }: { item: ListItem; index: number }) {
       )}
       {item.clip && playing && (
         <video src={item.clip} autoPlay muted loop playsInline aria-hidden="true" />
-      )}
-      {item.clip && (
-        <button
-          type="button"
-          className="clip-btn"
-          aria-label={`${playing ? "Stop" : "Play"} clip: ${item.title}`}
-          onPointerDown={(e) => {
-            pointer.current = e.pointerType;
-          }}
-          onClick={(e) => {
-            const mouseClick = e.detail > 0 && pointer.current === "mouse";
-            setPlaying((value) => (mouseClick && !item.featured ? true : !value));
-          }}
-        >
-          {playing ? "❚❚" : "▶"}
-        </button>
       )}
     </div>
   );

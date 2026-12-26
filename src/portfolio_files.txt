@@ -1,4 +1,4 @@
-﻿===== app\globals.css =====
+===== app/globals.css =====
 :root{--page:#1f1f1f;--text:#f4f1ec;--muted:#a8a8a8;--divider:#3a3a3a;--card:#ece7e1;--card-line:#8c8c8c;--ink:#151515;--paper:#f2eee8;--pill:#151515;--pill-text:#dedcd9;--chip:#151515;--org:#8a2e2e;--home:#9061ff;--projects:#ff4d4d;--experience:#ff8a3d;--bio:#b8b8b8;--resume:#ff8a3d;--hello:#00afdb;--tagline:#b0b0b0;--st-shipped:#61c83c;--st-ongoing:#e2d436;--st-hold:#f4f1ec;--st-canceled:#ff4d4d;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
 --f-title:var(--font-marker),"Permanent Marker","Comic Sans MS",cursive;--f-role:var(--font-gochi),"Gochi Hand","Comic Sans MS",cursive;--f-body:var(--font-patrick),"Patrick Hand","Comic Sans MS",cursive;--f-label:"Trebuchet MS",system-ui,sans-serif;--f-read:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
 *{box-sizing:border-box}
@@ -175,8 +175,65 @@ h1 em{font-style:normal;color:var(--home)}
 .pp-field span{display:flex;flex-direction:column;gap:1px}
 .pp-field small{font-weight:400;font-size:.75rem;color:#b9b3c0}
 
+.hand .pic{height:auto;aspect-ratio:16/9}
+.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip-btn{position:absolute;right:6px;bottom:6px;z-index:2;width:44px;height:44px;border:3px solid #000;border-radius:50%;background:var(--paper);color:#151515;cursor:pointer}
+.stop .card::before,
+.bio-card::before {
+  border-width: 2px;
+  box-shadow: 2px 3px 0 #0006;
+}
 
-===== app\layout.tsx =====
+.stop .card::after,
+.bio-card::after {
+  display: none;
+}
+
+.stop .card,
+.stop:nth-child(even) .card,
+.bio-card {
+  transform: none;
+}
+
+.facts li {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+.chips li,
+.when {
+  box-shadow: none;
+}
+
+.hand .card {
+  transition: transform 0.15s;
+}
+
+.hand .card::before {
+  box-shadow: 8px 9px 0 #000;
+}
+
+.hand .card:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+
+.hand .card:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+@media (hover: hover) {
+  .hand .card:hover {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hand .card {
+    transition: none;
+  }
+}
+
+===== app/layout.tsx =====
 import { author } from "@/data/author";
 import type { Metadata, Viewport } from "next";
 import { Gochi_Hand, Patrick_Hand, Permanent_Marker } from "next/font/google";
@@ -191,6 +248,7 @@ const patrick = Patrick_Hand({ variable: "--font-patrick", subsets: ["latin"], w
 export const metadata: Metadata = {
   title: `${author.name} | ${author.title} Portfolio`,
   description: author.bio,
+  other: { "darkreader-lock": "true" },
 };
 
 export const viewport: Viewport = {
@@ -212,8 +270,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 }
 
 
-
-===== app\page.tsx =====
+===== app/page.tsx =====
 import { Footer } from "@/components/layout/Footer";
 import { NavBar, type NavItem } from "@/components/layout/NavBar";
 import { Bio } from "@/components/sections/Bio";
@@ -259,8 +316,7 @@ export default function HomePage() {
 }
 
 
-
-===== components\layout\Footer.tsx =====
+===== components/layout/Footer.tsx =====
 import {
   ArrowUpIcon,
   ExternalIcon,
@@ -324,9 +380,10 @@ export function Footer() {
   );
 }
 
-
-===== components\layout\NavBar.tsx =====
+===== components/layout/NavBar.tsx =====
 "use client";
+
+import { asset } from "@/lib/asset";
 
 import {
   DownloadIcon,
@@ -373,7 +430,7 @@ export function NavBar({ links, resumeUrl }: NavBarProps) {
     return () => io.disconnect();
   }, [ids]);
 
-  const href = encodeURI(resumeUrl);
+  const href = asset(encodeURI(resumeUrl));
 
   return (
     <header className="nav">
@@ -414,8 +471,8 @@ export function NavBar({ links, resumeUrl }: NavBarProps) {
   );
 }
 
-
-===== components\sections\Bio.tsx =====
+===== components/sections/Bio.tsx =====
+import { asset } from "@/lib/asset";
 import Image from "next/image";
 import { author } from "@/data/author";
 import { skills } from "@/data/skills";
@@ -434,7 +491,7 @@ export function Bio() {
             <i className="tape l" />
             <i className="tape r" />
             <div className="pic">
-              <Image src={author.avatar} alt={`Portrait of ${author.name}`} width={340} height={340} />
+              <Image src={asset(author.avatar)} alt={`Portrait of ${author.name}`} width={340} height={340} />
             </div>
             <figcaption>{author.name}</figcaption>
           </div>
@@ -467,8 +524,7 @@ export function Bio() {
 }
 
 
-
-===== components\sections\Experience.tsx =====
+===== components/sections/Experience.tsx =====
 import { experience } from "@/data/experience";
 
 export function Experience() {
@@ -507,8 +563,23 @@ export function Experience() {
   );
 }
 
+===== components/sections/featured.css =====
+.hand .card .body{display:flex;flex-direction:column;flex:1}
+.hand.featured{grid-template-columns:minmax(0,968px)}
+.hand.featured + .hand{padding-top:8px}
+.hand.featured .card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;padding:8px}
+.hand.featured .pic{height:auto;aspect-ratio:16/9;filter:none}
+.hand.featured .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hand.featured .pic img,.hand.featured .pic video{image-rendering:pixelated}
+.hand.featured h3{font-size:1.9rem}
+.hand.featured .acts{margin-top:8px}
+@media(max-width:760px){
+.hand.featured{grid-template-columns:minmax(0,600px)}
+.hand.featured .card{grid-template-columns:minmax(0,1fr);padding:0 0 16px}
+}
 
-===== components\sections\Hero.tsx =====
+
+===== components/sections/Hero.tsx =====
 import { author } from "@/data/author";
 
 export function Hero() {
@@ -531,13 +602,13 @@ export function Hero() {
   );
 }
 
-
-===== components\sections\Projects.tsx =====
+===== components/sections/Projects.tsx =====
 "use client";
 
 import { GithubIcon, GooglePlayIcon, ItchIcon, UnityIcon } from "@/components/ui/Icons";
 import type { ListItem, ProjectCategory, ProjectStatus } from "@/types";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import "./featured.css";
 
 type Filter = "selected" | "all" | ProjectCategory;
 
@@ -557,7 +628,7 @@ const LINK_ICONS = {
 
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
-  { id: "selected", label: "Selected Works" },
+  { id: "selected", label: "Featured" },
   { id: "gamejam", label: "Game Jams" },
   { id: "internship", label: "Internships" },
   { id: "personal", label: "Personal Projects" },
@@ -565,6 +636,91 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 const PIC_BG = ["var(--bio)", "var(--org)", "var(--experience)", "var(--home)"];
 const MON_COLOR = ["var(--home)", "var(--projects)", "var(--bio)", "var(--paper)"];
+
+function Preview({ item, index }: { item: ListItem; index: number }) {
+  const [playing, setPlaying] = useState(false);
+  const pointer = useRef("");
+
+  useEffect(() => {
+    if (item.featured && item.clip && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+  }, [item.featured, item.clip]);
+
+  return (
+    <div
+      className="pic"
+      style={{ background: PIC_BG[index % PIC_BG.length] }}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse" || !item.clip) return;
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse" && !item.featured) setPlaying(false);
+      }}
+    >
+      {item.thumbnail ? (
+        <img src={item.thumbnail} alt={`Screenshot of ${item.title}`} loading="lazy" />
+      ) : (
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <use href="#mon" style={{ color: MON_COLOR[index % MON_COLOR.length] }} />
+        </svg>
+      )}
+      {item.clip && playing && (
+        <video src={item.clip} autoPlay muted loop playsInline aria-hidden="true" />
+      )}
+      {item.clip && (
+        <button
+          type="button"
+          className="clip-btn"
+          aria-label={`${playing ? "Stop" : "Play"} clip: ${item.title}`}
+          onPointerDown={(e) => {
+            pointer.current = e.pointerType;
+          }}
+          onClick={(e) => {
+            const mouseClick = e.detail > 0 && pointer.current === "mouse";
+            setPlaying((value) => (mouseClick && !item.featured ? true : !value));
+          }}
+        >
+          {playing ? "❚❚" : "▶"}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Card({ item, index, animate }: { item: ListItem; index: number; animate: boolean }) {
+  return (
+    <article className={`card${animate ? " draw" : ""}`}>
+      {item.status && <span className={`badge ${item.status}`}>{STATUS_LABELS[item.status]}</span>}
+      <Preview item={item} index={index} />
+      <div className="body">
+        <h3>{item.title}</h3>
+        <p>{item.summary}</p>
+        {item.featured && item.built && <p className="built">{item.built}</p>}
+
+        {item.links.length > 0 && (
+          <div className="acts">
+            {item.links.map((l) => {
+              const Icon = LINK_ICONS[l.icon];
+              return (
+                <a
+                  key={`${l.icon}-${l.href}`}
+                  className={`mini ${l.kind}`}
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${l.label}: ${item.title}`}
+                >
+                  <Icon />
+                  {l.label}
+                </a>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
 
 export function Projects({ selected, others }: { selected: ListItem[]; others: ListItem[] }) {
   const [filter, setFilter] = useState<Filter>("selected");
@@ -577,9 +733,13 @@ export function Projects({ selected, others }: { selected: ListItem[]; others: L
         ? all
         : all.filter((item) => item.categories.includes(filter));
 
+  const featured = shown.find((item) => item.featured);
+  const rest = shown.filter((item) => item !== featured);
+  const animate = filter !== "selected";
+
   const status =
     filter === "selected"
-      ? "Showing selected works."
+      ? "Showing featured projects."
       : filter === "all"
         ? `Showing all ${all.length} projects.`
         : shown.length > 0
@@ -607,51 +767,25 @@ export function Projects({ selected, others }: { selected: ListItem[]; others: L
         ))}
       </div>
 
-      <div className="hand">
-        {shown.map((item, i) => (
-          <article key={item.key} className={`card${filter === "selected" ? "" : " draw"}`}>
-            {item.status && <span className={`badge ${item.status}`}>{STATUS_LABELS[item.status]}</span>}
-            <div className="pic" style={{ background: PIC_BG[i % PIC_BG.length] }}>
-              {item.thumbnail ? (
-                <img src={item.thumbnail} alt={`Screenshot of ${item.title}`} loading="lazy" />
-              ) : (
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <use href="#mon" style={{ color: MON_COLOR[i % MON_COLOR.length] }} />
-                </svg>
-              )}
-            </div>
-            <h3>{item.title}</h3>
-            <p>{item.summary}</p>
+      {featured && (
+        <div className="hand featured">
+          <Card key={featured.key} item={featured} index={0} animate={animate} />
+        </div>
+      )}
 
-            {item.links.length > 0 && (
-              <div className="acts">
-                {item.links.map((l) => {
-                  const Icon = LINK_ICONS[l.icon];
-                  return (
-                    <a
-                      key={`${l.icon}-${l.href}`}
-                      className={`mini ${l.kind}`}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${l.label}: ${item.title}`}
-                    >
-                      <Icon />
-                      {l.label}
-                    </a>
-                  );
-                })}
-              </div>
-            )}
-          </article>
-        ))}
-      </div>
+      {rest.length > 0 && (
+        <div className="hand">
+          {rest.map((item, i) => (
+            <Card key={item.key} item={item} index={i} animate={animate} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
 
 
-===== components\ui\Icons.tsx =====
+===== components/ui/Icons.tsx =====
 type IconProps = { className?: string; strokeWidth?: number };
 
 function Stroke({ children, strokeWidth = 2.6, className }: IconProps & { children: React.ReactNode }) {
@@ -748,8 +882,7 @@ export const UnityIcon = (p: IconProps) => (
   </Stroke>
 );
 
-
-===== components\ui\PalettePanel.tsx =====
+===== components/ui/PalettePanel.tsx =====
 "use client";
 
 import { useEffect, useState } from "react";
@@ -938,8 +1071,7 @@ export function PalettePanel() {
   );
 }
 
-
-===== components\ui\SketchDefs.tsx =====
+===== components/ui/SketchDefs.tsx =====
 export function SketchDefs() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
@@ -948,20 +1080,19 @@ export function SketchDefs() {
         <feDisplacementMap in="SourceGraphic" in2="n" scale="4" />
       </filter>
       <symbol id="mon" viewBox="0 0 100 100">
-        <path d="M8 56C4 24 28 6 50 6s46 18 42 50z" fill="currentColor" stroke="#1b0f1f" strokeWidth="4" strokeLinejoin="round" />
-        <circle cx="28" cy="28" r="6" style={{ fill: "var(--card)" }} stroke="#1b0f1f" strokeWidth="3" />
-        <circle cx="70" cy="22" r="4" style={{ fill: "var(--card)" }} stroke="#1b0f1f" strokeWidth="3" />
-        <path d="M28 54h44v26c0 10-9 16-22 16s-22-6-22-16z" style={{ fill: "var(--card)" }} stroke="#1b0f1f" strokeWidth="4" strokeLinejoin="round" />
-        <circle cx="50" cy="68" r="12" fill="#fff" stroke="#1b0f1f" strokeWidth="3" />
-        <circle cx="53" cy="70" r="5.5" fill="#1b0f1f" />
-        <path d="M38 87q12 8 24 0" fill="none" stroke="#1b0f1f" strokeWidth="3" strokeLinecap="round" />
+        <path d="M50 30V20q0-6 8-8t8-8" fill="none" stroke="#1b0f1f" strokeWidth="4" strokeLinecap="round" />
+        <path d="M30 28h40c16 0 24 16 26 38 2 16-4 24-12 24-9 0-13-12-22-16H38c-9 4-13 16-22 16-8 0-14-8-12-24 2-22 10-38 26-38z" fill="currentColor" stroke="#1b0f1f" strokeWidth="4" strokeLinejoin="round" />
+        <path d="M24 42h8v8h8v8h-8v8h-8v-8h-8v-8h8z" style={{ fill: "var(--card)" }} stroke="#1b0f1f" strokeWidth="3" strokeLinejoin="round" />
+        <circle cx="70" cy="43" r="5.5" style={{ fill: "var(--card)" }} stroke="#1b0f1f" strokeWidth="3" />
+        <circle cx="70" cy="65" r="5.5" style={{ fill: "var(--card)" }} stroke="#1b0f1f" strokeWidth="3" />
+        <circle cx="59" cy="54" r="5.5" style={{ fill: "var(--card)" }} stroke="#1b0f1f" strokeWidth="3" />
+        <circle cx="81" cy="54" r="5.5" style={{ fill: "var(--card)" }} stroke="#1b0f1f" strokeWidth="3" />
       </symbol>
     </svg>
   );
 }
 
-
-===== data\author.ts =====
+===== data/author.ts =====
 import type { Author } from "@/types/types";
 
 export const author: Author = {
@@ -990,8 +1121,7 @@ export const author: Author = {
   ],
 };
 
-
-===== data\experience.ts =====
+===== data/experience.ts =====
 import type { Experience } from "@/types/types";
 
 export const experience: Experience[] = [
@@ -1019,57 +1149,7 @@ export const experience: Experience[] = [
 ];
 
 
-
-===== data\skills.ts =====
-import type { SkillCategory } from "@/types/types";
-
-export const skills: SkillCategory[] = [
-  {
-    category: "Game Development",
-    skills: [
-      { name: "Unity 2D/3D" },
-      { name: "C#" },
-      { name: "Gameplay Systems Development" },
-      { name: "ScriptableObjects" },
-      { name: "State Machines" },
-      { name: "Coroutines" },
-      { name: "Physics & Collision Systems" },
-      { name: "Unity UGUI" },
-    ],
-  },
-  {
-    category: "Architecture & Programming",
-    skills: [
-      { name: "Object-Oriented Programming" },
-      { name: "SOLID Principles" },
-      { name: "Design Patterns" },
-      { name: "Component-Based Architecture" },
-    ],
-  },
-  {
-    category: "Optimization & Performance",
-    skills: [
-      { name: "Object Pooling" },
-      { name: "Memory Management" },
-      { name: "Build Size Optimization" },
-    ],
-  },
-  {
-    category: "Tools & Workflow",
-    skills: [
-      { name: "Git" },
-      { name: "GitHub" },
-      { name: "Visual Studio" },
-      { name: "Jira" },
-      { name: "Figma" },
-      { name: "AI-Assisted Development" },
-    ],
-  },
-];
-
-
-
-===== data\projects\otherProjects.ts =====
+===== data/projects/otherProjects.ts =====
 import type { Project } from "@/types";
 
 export const otherProjects: Project[] = [
@@ -1156,26 +1236,80 @@ export const otherProjects: Project[] = [
 ];
 
 
-
-===== data\projects\selectedProjects.ts =====
+===== data/projects/selectedProjects.ts =====
 import type { Project } from "@/types";
 
 export const selectedProjects: Project[] = [
   {
     slug: "pixel-stomp",
+    featured: true,
+    built: "placeholder",
     title: "Pixel Stomp",
     summary: "A Side Scroll Platformer",
     thumbnail: "/images/projects/pixelstomp/pixelstomp.png",
     categories: ["personal"],
-    status: "ongoing",
+    status: "shipped",
     github: "https://github.com/GunarajPoojary/Unity2D-Pixel-Platformer",
     itch: "placeholder",
     unityplay: "placeholder",
+    clip: "/videos/pixelstomp.mp4",
   }
 ];
 
+===== data/skills.ts =====
+import type { SkillCategory } from "@/types/types";
 
-===== lib\projects.ts =====
+export const skills: SkillCategory[] = [
+  {
+    category: "Game Development",
+    skills: [
+      { name: "Unity 2D/3D" },
+      { name: "C#" },
+      { name: "Gameplay Systems Development" },
+      { name: "ScriptableObjects" },
+      { name: "State Machines" },
+      { name: "Coroutines" },
+      { name: "Physics & Collision Systems" },
+      { name: "Unity UGUI" },
+    ],
+  },
+  {
+    category: "Architecture & Programming",
+    skills: [
+      { name: "Object-Oriented Programming" },
+      { name: "SOLID Principles" },
+      { name: "Design Patterns" },
+      { name: "Component-Based Architecture" },
+    ],
+  },
+  {
+    category: "Optimization & Performance",
+    skills: [
+      { name: "Object Pooling" },
+      { name: "Memory Management" },
+      { name: "Build Size Optimization" },
+    ],
+  },
+  {
+    category: "Tools & Workflow",
+    skills: [
+      { name: "Git" },
+      { name: "GitHub" },
+      { name: "Visual Studio" },
+      { name: "Jira" },
+      { name: "Figma" },
+      { name: "AI-Assisted Development" },
+    ],
+  },
+];
+
+
+===== lib/asset.ts =====
+export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH || ""}${path}`;
+
+
+===== lib/projects.ts =====
+import { asset } from "@/lib/asset";
 import { otherProjects } from "@/data/projects/otherProjects";
 import { selectedProjects } from "@/data/projects/selectedProjects";
 import type { ListItem, Project } from "@/types";
@@ -1191,9 +1325,12 @@ function fromProject(p: Project): ListItem {
 
   return {
     key: p.slug,
+    featured: p.featured,
+    built: isMissing(p.built) ? undefined : p.built,
     title: p.title,
     summary: p.summary,
-    thumbnail: isMissing(p.thumbnail) ? undefined : p.thumbnail,
+    thumbnail: isMissing(p.thumbnail) ? undefined : asset(p.thumbnail),
+    clip: isMissing(p.clip) ? undefined : asset(p.clip!),
     categories: p.categories,
     status: p.status,
     links,
@@ -1204,13 +1341,11 @@ export const getSelectedItems = (): ListItem[] => selectedProjects.map(fromProje
 
 export const getOtherItems = (): ListItem[] => otherProjects.map(fromProject);
 
-
-===== types\index.ts =====
+===== types/index.ts =====
 export * from "./types";
 
 
-
-===== types\types.ts =====
+===== types/types.ts =====
 export interface Author {
   name: string;
   title: string;
@@ -1256,10 +1391,13 @@ export type ProjectCategory = "internship" | "gamejam" | "personal";
 export type ProjectStatus = "shipped" | "ongoing" | "canceled" | "onhold";
 
 export interface Project {
+  featured?: boolean;
+  built?: string;
   slug: string;
   title: string;
   summary: string;
   thumbnail: string;
+  clip?: string;
   categories: ProjectCategory[];
   status?: ProjectStatus;
   github?: string;
@@ -1269,13 +1407,15 @@ export interface Project {
 }
 
 export interface ListItem {
+  featured?: boolean;
+  built?: string;
   key: string;
   title: string;
   summary: string;
   thumbnail?: string;
+  clip?: string;
   categories: ProjectCategory[];
   status?: ProjectStatus;
   links: { label: string; href: string; icon: "github" | "itch" | "unity" | "googleplay"; kind: "demo" | "src" }[];
 }
-
 
