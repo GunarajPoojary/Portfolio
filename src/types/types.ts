@@ -40,7 +40,7 @@ export interface Skill {
 
 export type ProjectCategory = "internship" | "gamejam" | "personal" | "freelance";
 
-export type ProjectStatus = "shipped" | "ongoing" | "canceled" | "onhold";
+export type ProjectStatus = "featured" | "shipped" | "ongoing" | "canceled" | "onhold";
 
 export interface Project {
   featured?: boolean;

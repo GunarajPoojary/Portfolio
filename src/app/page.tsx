@@ -6,7 +6,7 @@ import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { author } from "@/data/author";
 import { experience } from "@/data/experience";
-import { getOtherItems, getSelectedItems } from "@/lib/projects";
+import { getProjectItems } from "@/lib/projects";
 
 const Divider = () => <div className="dv" role="separator" aria-hidden="true" />;
 
@@ -27,7 +27,7 @@ export default function HomePage() {
           scroll down<span>↓</span>
         </a>
         <Divider />
-        <Projects selected={getSelectedItems()} others={getOtherItems()} />
+        <Projects items={getProjectItems()} />
         {experience.length > 0 && (
           <>
             <Divider />

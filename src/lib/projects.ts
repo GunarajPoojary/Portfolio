@@ -1,6 +1,5 @@
 import { asset } from "@/lib/asset";
-import { otherProjects } from "@/data/projects/otherProjects";
-import { selectedProjects } from "@/data/projects/selectedProjects";
+import { projects } from "@/data/projects";
 import type { ListItem, Project } from "@/types";
 
 const isMissing = (value?: string) => !value || /placeholder/i.test(value);
@@ -26,6 +25,4 @@ function fromProject(p: Project): ListItem {
   };
 }
 
-export const getSelectedItems = (): ListItem[] => selectedProjects.map(fromProject);
-
-export const getOtherItems = (): ListItem[] => otherProjects.map(fromProject);
+export const getProjectItems = (): ListItem[] => projects.map(fromProject);

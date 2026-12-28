@@ -8,6 +8,7 @@ import "./featured.css";
 type Filter = "selected" | "all" | ProjectCategory;
 
 const STATUS_LABELS: Record<ProjectStatus, string> = {
+  featured: "Featured",
   shipped: "Shipped",
   ongoing: "On going",
   canceled: "Canceled",
@@ -104,9 +105,10 @@ function Card({ item, index, animate }: { item: ListItem; index: number; animate
   );
 }
 
-export function Projects({ selected, others }: { selected: ListItem[]; others: ListItem[] }) {
+export function Projects({ items }: { items: ListItem[] }) {
   const [filter, setFilter] = useState<Filter>("selected");
-  const all = [...selected, ...others];
+  const selected = items.filter((item) => item.featured);
+  const all = items;
 
   const shown =
     filter === "selected"
